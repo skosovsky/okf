@@ -21,6 +21,8 @@ Go-библиотека и инструменты для работы с баз�
 ## Окружение
 Linux amd64/arm64, Bash, Make, Git, curl, tar, CA, Node 18+. Установка Go 1.27.5 и golangci-lint 2.14.0 локальная. На macOS заранее поставь Go 1.27.5. Опции кэша в .env.example. Внешних сервисов и ключей для check нет.
 
+Для Linux-контейнера под root установи util-linux и выполняй проверки через `setpriv --bounding-set=-dac_override,-dac_read_search make check`. С полными правами root тест bundle.TestTraversalErrors не может воспроизвести отказ чтения. Для make test и make integration используй тот же префикс. Сценарий установки приведён в [аудите](docs/ai-native-audit.md).
+
 ## Задачи
 В docs/tasks/ выстави status: in-progress при старте. После проверки укажи done и ссылку на коммит отдельной правкой. Формат в docs/README.md.
 

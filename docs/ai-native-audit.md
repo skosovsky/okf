@@ -50,7 +50,9 @@
 
 Первая проверка исходной версии на нагруженном Mac превысила стандартные 10 минут на пакет в bundle, internal/mcpserver и store/fs. Таймаут относится к пакету целиком. В Makefile он увеличен до 25 минут. Один промежуточный Linux-запуск столкнулся с параллельным экземпляром golangci-lint. Не запускай два make check одновременно в одном окружении.
 
-Проверка документации прошла отдельно. В Debian после установки отключена сеть. Статус проверок конкретного коммита доступен в [CI](https://github.com/skosovsky/okf/actions/workflows/ci.yml). Для релиза нужны права Git на публикацию тега и авторизованный gh для чтения Actions. Проверка на грязной main отклонила публикацию. Команда make release patch требует успешных CI и Action integration на том же SHA. Целевой тег — v0.3.1. Отдельный GitHub Release не запрашивался.
+Проверка документации прошла отдельно. В Debian после установки отключена сеть. Статус проверок конкретного коммита доступен в [CI](https://github.com/skosovsky/okf/actions/workflows/ci.yml). Для релиза нужны права Git на публикацию тега и авторизованный gh для чтения Actions. Проверка на грязной main отклонила публикацию. Команда make release patch требует успешных CI и Action integration на том же SHA. Команда опубликована в Makefile. После успешных [CI](https://github.com/skosovsky/okf/actions/runs/50958062875) и [Action integration](https://github.com/skosovsky/okf/actions/runs/50958063102) команда make release patch опубликовала аннотированный тег [v0.3.1](https://github.com/skosovsky/okf/releases/tag/v0.3.1) на bdd1dfc. На момент публикации удалённая main и тег совпадали. Следующая правка уточняет инструкции облака. Отдельный GitHub Release не запрашивался.
+
+На Debian с полными правами root автономный make check выявил одну ошибку в TestTraversalErrors. Каталог с правами 000 оставался доступным. С отключёнными DAC_OVERRIDE и DAC_READ_SEARCH тот же тест прошёл. Для обычного пользователя достаточно make check. Если агент продолжает работать под root, запускай проверки через setpriv, как ниже. Никакие тесты не пропускаются.
 
 ## Облачная среда
 
@@ -60,7 +62,7 @@
 | Описание | Разработка библиотеки, CLI, MCP и документации OKF на Linux | Для задач docs/tasks и проверок изменений |
 | Репозиторий | skosovsky/okf, main, полный клон | Нужна история до 19a8fb3 для линтера |
 | Установка | Bash ниже, из корня Debian 12 под root | Повторная установка проверяет версии |
-| Навык запуска | Прочитать AGENTS.md и локальные инструкции, проверить git status -sb, выполнить make check, открыть docs/README.md | Отдельный навык не требуется |
+| Навык запуска | Прочитать AGENTS.md и локальные инструкции, проверить git status -sb, выполнить проверку из скрипта ниже с учётом прав, открыть docs/README.md | Отдельный навык не требуется |
 | Git | Ограничить skosovsky/okf, по умолчанию чтение | Запись только при поручении на публикацию |
 | Сеть установки | deb.debian.org и security.debian.org для apt, go.dev и dl.google.com для Go, proxy.golang.org и storage.googleapis.com для модулей, sum.golang.org для сумм, github.com и release-assets.githubusercontent.com для линтера | Произвольный интернет не нужен. Политика Git должна допускать HTTPS-загрузку архива линтера |
 | Сеть работы | Отключить после установки | make check использует локальные модули с GOPROXY=off |
@@ -73,9 +75,9 @@
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
-apt-get install -y --no-install-recommends bash ca-certificates curl git make tar gzip nodejs gcc libc6-dev
+apt-get install -y --no-install-recommends bash ca-certificates curl git make tar gzip nodejs gcc libc6-dev util-linux
 make setup
-make check
+setpriv --bounding-set=-dac_override,-dac_read_search make check
 ```
 
-Для непривилегированного пользователя подготовь образ с этими пакетами. Рабочая папка и домашние кэши должны сохраняться между установкой и запуском.
+Для непривилегированного пользователя подготовь образ с этими пакетами и выполни make setup && make check. Рабочая папка и домашние кэши должны сохраняться между установкой и запуском.
