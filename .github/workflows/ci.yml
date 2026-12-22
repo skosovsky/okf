@@ -30,7 +30,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         with:
-          go-version-file: go.mod
+          go-version: '1.27.5'
           cache: false
       - name: Verify downloaded modules
         run: go mod verify
@@ -52,10 +52,10 @@ jobs:
           MAIN_REF: refs/remotes/origin/main
           REF_TYPE: ${{ github.ref_type }}
         run: bash .github/scripts/check-whitespace.sh
-      - name: Vet packages
-        run: go vet ./...
-      - name: Test packages
-        run: go test ./...
+      - name: Install pinned tools
+        run: make setup
+      - name: Build, lint and test
+        run: make check
       - name: Validate repository knowledge bundle
         run: go run ./cmd/okf validate --path knowledge --spec auto --strict --check-links --check-orphans --as-of 2026-09-26 --max-warnings=0 --json
       - name: Verify published knowledge viewer snapshot
@@ -82,8 +82,6 @@ jobs:
           name: knowledge-viewer
           path: ${{ runner.temp }}/knowledge-view.html
           if-no-files-found: error
-      - name: Build Linux packages
-        run: go build ./...
 
   race:
     name: Race detector (Linux)

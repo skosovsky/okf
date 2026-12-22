@@ -27,3 +27,9 @@ integration:
 .PHONY: lint-full
 lint-full:
 	.tools/golangci-lint run --new-from-rev= ./...
+
+.PHONY: release patch
+release: check
+	@test "$(MAKECMDGOALS)" = "release patch" || { echo 'Usage: make release patch'; exit 2; }
+	bash scripts/release-patch.sh
+patch: release
