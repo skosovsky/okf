@@ -1791,6 +1791,10 @@
   ],
   "exclusions": [
     {
+      "path": "docs/tasks/0051-attribution-cancellation.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
       "path": "docs/ai-native-audit.md",
       "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
     },
