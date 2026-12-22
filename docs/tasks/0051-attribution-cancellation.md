@@ -1,7 +1,7 @@
 ---
 id: 0051
 title: Разобрать нестабильную проверку отмены AttributionsContext
-status: todo
+status: in-progress
 priority: medium
 created: 2026-12-22
 ---

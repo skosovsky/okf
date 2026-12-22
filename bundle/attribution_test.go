@@ -327,11 +327,15 @@ func TestDocumentAttributionsContextHighCardinalityFamiliesAreInterruptible(t *t
 
 			// Assert.
 			if got != nil || !errors.Is(err, context.Canceled) {
-				t.Fatalf("high-cardinality AttributionsContext() = (%#v, %v), want no partial canceled result", got, err)
+				t.Fatalf("AttributionsContext() returned %d groups (nil=%t), err=%v after %d checks, cancel after %d", len(got), got == nil, err, cancelNearMaterialization.checks.Load(), cancelNearMaterialization.allowed)
 			}
-			again, againErr := document.AttributionsContext(context.Background())
+			replay := &cancelAfterErrChecksContext{allowed: 1 << 60}
+			again, againErr := document.AttributionsContext(replay)
+			if checks := replay.checks.Load(); checks != totalChecks {
+				t.Fatalf("identical input changed cancellation checkpoints: %d then %d", totalChecks, checks)
+			}
 			if againErr != nil || !reflect.DeepEqual(again, want) || !reflect.DeepEqual(document.Attributions(), want) {
-				t.Fatalf("background/legacy parity failed: againErr=%v contextEqual=%v legacyEqual=%v", againErr, reflect.DeepEqual(again, want), reflect.DeepEqual(document.Attributions(), want))
+				t.Fatalf("replay/legacy parity failed: againErr=%v contextEqual=%v legacyEqual=%v", againErr, reflect.DeepEqual(again, want), reflect.DeepEqual(document.Attributions(), want))
 			}
 		})
 	}

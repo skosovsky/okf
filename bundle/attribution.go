@@ -49,6 +49,9 @@ func (d Document) AttributionsContext(ctx context.Context) ([]Attribution, error
 		value  Attribution
 		rawIDs []string
 	}
+	// Collect keys on first encounter. Iterating the map would randomize the
+	// merge order and the number of cancellation checks between identical reads.
+	var normalizedIDs []string
 	byID := make(map[[sha256.Size]byte][]*group)
 	ensure := func(id string) (*group, error) {
 		if id == "" {
@@ -80,6 +83,7 @@ func (d Document) AttributionsContext(ctx context.Context) ([]Attribution, error
 			rawIDs: []string{id},
 		}
 		byID[key] = append(byID[key], created)
+		normalizedIDs = append(normalizedIDs, normalized)
 		return created, ctx.Err()
 	}
 
@@ -172,15 +176,6 @@ func (d Document) AttributionsContext(ctx context.Context) ([]Attribution, error
 		})
 	}
 
-	var normalizedIDs []string
-	for _, groups := range byID {
-		if err := ctx.Err(); err != nil {
-			return nil, err
-		}
-		for _, group := range groups {
-			normalizedIDs = append(normalizedIDs, group.value.NormalizedID)
-		}
-	}
 	if err := sortCompareContext(ctx, normalizedIDs, compareStringsContext); err != nil {
 		return nil, err
 	}
