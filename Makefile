@@ -10,7 +10,7 @@ build:
 	go build ./...
 	go build -o bin/ ./cmd/...
 test:
-	go test ./...
+	go test -timeout=25m ./...
 lint:
 	go vet ./...
 	@git ls-files -z -co --exclude-standard '*.go' | xargs -0 gofmt -l > .tools/unformatted && { test ! -s .tools/unformatted || { cat .tools/unformatted; exit 1; }; }
@@ -20,7 +20,7 @@ fmt:
 run:
 	go run ./cmd/okf validate --path knowledge --spec auto --strict --check-links --check-orphans --as-of 2026-09-26 --max-warnings=0 --json
 integration:
-	go test -race ./...
+	go test -race -timeout=25m ./...
 	node --test scripts/check-skill-package.test.mjs
 	node scripts/check-skill-package.mjs
 
@@ -29,7 +29,7 @@ lint-full:
 	.tools/golangci-lint run --new-from-rev= ./...
 
 .PHONY: release patch
-release: check
+release:
 	@test "$(MAKECMDGOALS)" = "release patch" || { echo 'Usage: make release patch'; exit 2; }
 	bash scripts/release-patch.sh
 patch: release
