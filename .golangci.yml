@@ -1,0 +1,11 @@
+version: "2"
+linters:
+  default: none
+  enable:
+    - ineffassign
+    - unused
+# Keep existing findings visible via make lint-full. Gate changes since v0.3.0.
+issues:
+  new-from-rev: 19a8fb3b4e136c175169d0902af2d36d77fb3cfe
+  max-issues-per-linter: 0
+  max-same-issues: 0
