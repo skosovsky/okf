@@ -1791,6 +1791,66 @@
   ],
   "exclusions": [
     {
+      "path": "AGENTS.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "backfill/AGENTS.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "bundle/AGENTS.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "cmd/AGENTS.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/AGENTS.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "graph/AGENTS.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "internal/mcpserver/AGENTS.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "internal/okfcli/AGENTS.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "mutation/AGENTS.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "retrieval/AGENTS.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "setup/AGENTS.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "store/AGENTS.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "upkeep/AGENTS.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "validator/AGENTS.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "viewer/AGENTS.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
       "path": ".cursor/tasks/README.md",
       "reason": "acceptance-record"
     },
