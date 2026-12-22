@@ -26,3 +26,12 @@ defaults:
       lang: ru
       title: OKF — знания проекта
       description: Правила и решения проекта в Markdown со ссылками на источники.
+
+# Internal contributor material should not become GitHub Pages routes.
+exclude:
+  - AGENTS.md
+  - README.md
+  - architecture.md
+  - ai-native-audit.md
+  - tasks/
+  - decisions/

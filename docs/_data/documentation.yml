@@ -1791,6 +1791,218 @@
   ],
   "exclusions": [
     {
+      "path": "docs/README.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/architecture.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/decisions/0004-agent-workflow.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0001-validator.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0002-mermaid.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0003-json-ld.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0004-n-triples.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0005-relations.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0006-toolkit.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0007-packages.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0008-mcp.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0009-contract.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0010-model.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0011-validation.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0012-graph.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0013-yaml.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0014-mutations.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0015-migration.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0016-store.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0017-durability.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0018-journal.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0019-cli.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0020-server.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0021-guidance.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0022-transactional-mutation-api.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0023-parser-backed-lossless-mutations.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0024-harden-v0-2-x-release-engineering.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0025-align-upstream-v02-temporal-contract.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0026-okf-interoperability-corpus.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0027-go-bundle-init.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0028-repository-knowledge-bundle.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0029-mcp-search-and-neighbors.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0030-go-html-knowledge-viewer.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0031-go-history-backfill.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0032-go-validator-github-action.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0033-go-agent-behavior-evals.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0034-go-knowledge-upkeep.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0035-go-migration-assisted-inputs.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0036-go-toolkit-benchmarks-after-fixes.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0037-product-onboarding-retrieval-and-viewer.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0038-human-documentation-and-viewer-localization.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0039-v03-contract.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0040-v03-documents.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0041-v03-knowledge.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0042-v03-paths.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0043-v03-computations.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0044-v03-writes.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0045-v03-migrate.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0046-v03-clients.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0047-v03-workflows.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0048-v03-viewer.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0049-v03-site.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
+      "path": "docs/tasks/0050-v03-acceptance.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
       "path": "AGENTS.md",
       "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
     },
