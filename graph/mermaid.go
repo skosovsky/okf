@@ -212,11 +212,6 @@ func (a *mermaidNodeAllocator) nodeContext(ctx context.Context, label string) (s
 	return node.String(), nil
 }
 
-func mermaidLabel(label string) string {
-	value, _ := mermaidLabelContext(context.Background(), label)
-	return value
-}
-
 func mermaidLabelContext(ctx context.Context, label string) (string, error) {
 	if err := checkGraphContext(ctx); err != nil {
 		return "", err

@@ -892,11 +892,6 @@ func strictSpecRef(code string) string {
 	}
 }
 
-func nonEmptyString(node *yaml.Node) (string, bool) {
-	value, valid, _ := nonEmptyStringContext(context.Background(), node)
-	return value, valid
-}
-
 func nonEmptyStringContext(ctx context.Context, node *yaml.Node) (string, bool, error) {
 	valid, err := nonEmptyScalarContext(ctx, node)
 	if err != nil || !valid {
@@ -1000,11 +995,6 @@ func validRFC3339ScalarContext(ctx context.Context, node *yaml.Node) (bool, erro
 	return err == nil, nil
 }
 
-func validDateScalarContext(ctx context.Context, node *yaml.Node) (bool, error) {
-	_, valid, err := parseDateScalarContext(ctx, node)
-	return valid, err
-}
-
 func parseDateScalarContext(ctx context.Context, node *yaml.Node) (time.Time, bool, error) {
 	if err := ctx.Err(); err != nil {
 		return time.Time{}, false, err
@@ -1050,10 +1040,6 @@ func parseTemporalScalarContext(ctx context.Context, node *yaml.Node, profile bu
 	return value, err == nil, nil
 }
 
-func validNonNegativeIntegerContext(ctx context.Context, node *yaml.Node) (bool, error) {
-	return validNonNegativeIntegerForVersionContext(ctx, node, false)
-}
-
 func validNonNegativeIntegerForVersionContext(ctx context.Context, node *yaml.Node, coreV03 bool) (bool, error) {
 	if err := ctx.Err(); err != nil {
 		return false, err
@@ -1081,16 +1067,6 @@ func validNonNegativeIntegerPostParseContext(ctx context.Context) error {
 	return ctx.Err()
 }
 
-func nonEmptyStringNode(node *yaml.Node) bool {
-	valid, _ := nonEmptyScalarContext(context.Background(), node)
-	return valid
-}
-
-func nonEmptyScalar(node *yaml.Node) bool {
-	valid, _ := nonEmptyScalarContext(context.Background(), node)
-	return valid
-}
-
 func validActorScalar(node *yaml.Node) bool {
 	valid, _ := validActorScalarContext(context.Background(), node)
 	return valid
@@ -1099,23 +1075,4 @@ func validActorScalar(node *yaml.Node) bool {
 func validRFC3339Scalar(node *yaml.Node) bool {
 	valid, _ := validRFC3339ScalarContext(context.Background(), node)
 	return valid
-}
-
-func validDateScalar(node *yaml.Node) bool {
-	valid, _ := validDateScalarContext(context.Background(), node)
-	return valid
-}
-
-func parseDateScalar(node *yaml.Node) (time.Time, bool) {
-	value, valid, _ := parseDateScalarContext(context.Background(), node)
-	return value, valid
-}
-
-func validNonNegativeInteger(node *yaml.Node) bool {
-	valid, _ := validNonNegativeIntegerContext(context.Background(), node)
-	return valid
-}
-
-func civilDate(value time.Time) time.Time {
-	return time.Date(value.Year(), value.Month(), value.Day(), 0, 0, 0, 0, time.UTC)
 }

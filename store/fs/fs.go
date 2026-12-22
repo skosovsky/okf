@@ -1813,10 +1813,6 @@ func readVisibleRootWithClose(ctx context.Context, root *os.Root, closeFile func
 	return out, nil
 }
 
-func walkVisibleRoot(ctx context.Context, root *os.Root, directory, prefix string, out map[string][]byte) (err error) {
-	return walkVisibleRootWithClose(ctx, root, directory, prefix, out, func(file *os.File) error { return file.Close() })
-}
-
 func walkVisibleRootWithClose(ctx context.Context, root *os.Root, directory, prefix string, out map[string][]byte, closeFile func(*os.File) error) (err error) {
 	dir, err := openRootReadNoFollow(root, directory, true)
 	if err != nil {

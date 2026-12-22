@@ -70,10 +70,6 @@ func renderNTriplesWithOptionsContext(ctx context.Context, w io.Writer, b *bundl
 	return renderLegacyNTriplesContext(ctx, w, b, options)
 }
 
-func renderLegacyNTriples(w io.Writer, b *bundle.Bundle, options Options) error {
-	return renderLegacyNTriplesContext(context.Background(), w, b, options)
-}
-
 func renderLegacyNTriplesContext(ctx context.Context, w io.Writer, b *bundle.Bundle, options Options) error {
 	if err := checkGraphContext(ctx); err != nil {
 		return err
@@ -277,10 +273,6 @@ func renderLegacyNTriplesContext(ctx context.Context, w io.Writer, b *bundle.Bun
 	return checkGraphContext(ctx)
 }
 
-func renderToolkitNTriples(w io.Writer, b *bundle.Bundle, options Options) error {
-	return renderToolkitNTriplesContext(context.Background(), w, b, options)
-}
-
 func renderToolkitNTriplesContext(ctx context.Context, w io.Writer, b *bundle.Bundle, options Options) error {
 	projection, err := buildToolkitProjectionContext(ctx, b, options)
 	if err != nil {
@@ -372,11 +364,6 @@ func renderToolkitNTriplesContext(ctx context.Context, w io.Writer, b *bundle.Bu
 	return checkGraphContext(ctx)
 }
 
-func toolkitNTriplesValue(value projectionValue) string {
-	encoded, _ := toolkitNTriplesValueContext(context.Background(), value)
-	return encoded
-}
-
 func toolkitNTriplesValueContext(ctx context.Context, value projectionValue) (string, error) {
 	if err := checkGraphContext(ctx); err != nil {
 		return "", err
@@ -413,11 +400,6 @@ func toolkitNTriplesValueContext(ctx context.Context, value projectionValue) (st
 	}
 }
 
-func ntriplesConceptIRI(id bundle.ConceptID) string {
-	value, _ := ntriplesConceptIRIContext(context.Background(), id)
-	return value
-}
-
 func ntriplesConceptIRIContext(ctx context.Context, id bundle.ConceptID) (string, error) {
 	identity, err := graphConceptIDContext(ctx, id)
 	if err != nil {
@@ -432,11 +414,6 @@ func ntriplesConceptIRIContext(ctx context.Context, id bundle.ConceptID) (string
 		return "", err
 	}
 	return ntriplesIRIContext(ctx, value)
-}
-
-func ntriplesRelationRefIRI(ref bundle.RelationRef) string {
-	value, _ := ntriplesRelationRefIRIContext(context.Background(), ref)
-	return value
 }
 
 func ntriplesRelationRefIRIContext(ctx context.Context, ref bundle.RelationRef) (string, error) {

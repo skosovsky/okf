@@ -1616,11 +1616,6 @@ func (v *validator) addRelationDiagnostics(relations []bundle.RelationDiagnostic
 	return v.check()
 }
 
-func semanticRelationFieldPath(relation bundle.RelationDiagnostic) string {
-	path, _ := semanticRelationFieldPathContext(context.Background(), relation)
-	return path
-}
-
 func semanticRelationFieldPathContext(ctx context.Context, relation bundle.RelationDiagnostic) (string, error) {
 	if err := ctx.Err(); err != nil {
 		return "", err
@@ -1659,11 +1654,6 @@ func semanticRelationFieldPathContext(ctx context.Context, relation bundle.Relat
 		return fragmentPath, ctx.Err()
 	}
 	return "frontmatter.semantic_relations", ctx.Err()
-}
-
-func (v *validator) rel(path string) string {
-	rel, _ := v.relContext(path)
-	return rel
 }
 
 func (v *validator) relContext(path string) (string, error) {
@@ -1799,19 +1789,6 @@ func (v *validator) sortDiagnosticRecordsContext(records []diagnosticRecord) err
 	return compareErr
 }
 
-func lessDiagnosticRecord(left, right diagnosticRecord) bool {
-	return compareDiagnosticRecord(left, right) < 0
-}
-
-func equalDiagnosticRecord(left, right diagnosticRecord) bool {
-	return compareDiagnosticRecord(left, right) == 0
-}
-
-func compareDiagnosticRecord(left, right diagnosticRecord) int {
-	result, _ := compareDiagnosticRecordContext(context.Background(), left, right)
-	return result
-}
-
 func compareDiagnosticRecordContext(ctx context.Context, left, right diagnosticRecord) (int, error) {
 	if err := ctx.Err(); err != nil {
 		return 0, err
@@ -1856,11 +1833,6 @@ func compareDiagnosticRecordContext(ctx context.Context, left, right diagnosticR
 		return 0, err
 	}
 	return compareOrdered(len(left.refs), len(right.refs)), nil
-}
-
-func compareRelationRef(left, right bundle.RelationRef) int {
-	result, _ := compareRelationRefContext(context.Background(), left, right)
-	return result
 }
 
 func compareRelationRefContext(ctx context.Context, left, right bundle.RelationRef) (int, error) {

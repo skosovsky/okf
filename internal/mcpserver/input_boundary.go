@@ -8,9 +8,8 @@ import (
 
 type validatedToolInputContextKey struct{}
 
-type validatedToolInputSeal struct {
-	private byte
-}
+// Keep a non-zero size so distinct seals always have distinct addresses.
+type validatedToolInputSeal byte
 
 type validatedToolInputMarker struct {
 	tool string

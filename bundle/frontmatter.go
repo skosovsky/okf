@@ -1133,11 +1133,6 @@ func isStandardFrontmatterKey(key string) bool {
 	}
 }
 
-func standardSemanticFamilyNodes(root *yaml.Node) map[*yaml.Node]struct{} {
-	excluded, _ := standardSemanticFamilyNodesContext(context.Background(), root)
-	return excluded
-}
-
 func standardSemanticFamilyNodesContext(
 	ctx context.Context,
 	root *yaml.Node,
@@ -1219,11 +1214,6 @@ func standardSemanticFamilyNodesContext(
 	return excluded, nil
 }
 
-func (f Frontmatter) stringState(key string) ScalarValueState {
-	node, present := f.SemanticGet(key)
-	return strictStringNodeState(node, present)
-}
-
 func (f Frontmatter) semanticStringStateContext(
 	ctx context.Context,
 	key string,
@@ -1233,18 +1223,6 @@ func (f Frontmatter) semanticStringStateContext(
 		return ScalarValueState{}, err
 	}
 	return strictStringNodeStateContext(ctx, node, present)
-}
-
-func strictStringNodeState(node *yaml.Node, present bool) ScalarValueState {
-	if !present {
-		return ScalarValueState{}
-	}
-	state := ScalarValueState{Present: true, Raw: rawScalar(node)}
-	value, valid := nonBlankString(node)
-	if valid {
-		state.Valid, state.Value = true, value
-	}
-	return state
 }
 
 func strictStringNodeStateContext(
@@ -1455,17 +1433,6 @@ func cloneYAMLNodeContext(ctx context.Context, node *yaml.Node) (yaml.Node, erro
 	return *root, nil
 }
 
-func semanticMappingValue(node *yaml.Node, key string, active map[*yaml.Node]bool) (*yaml.Node, bool) {
-	state := semanticMappingValueState(node, key, active)
-	if !state.Present {
-		return nil, false
-	}
-	if state.Value == nil {
-		return &yaml.Node{}, true
-	}
-	return state.Value, true
-}
-
 func semanticMappingValueState(node *yaml.Node, key string, active map[*yaml.Node]bool) SemanticValueState {
 	_ = active
 	selection, err := newYAMLSemanticResolver(context.Background()).mappingValue(node, key)
@@ -1479,75 +1446,7 @@ func semanticMappingValueState(node *yaml.Node, key string, active map[*yaml.Nod
 	}
 }
 
-func semanticValueNode(node *yaml.Node, active map[*yaml.Node]bool) (*yaml.Node, bool) {
-	_ = active
-	value, err := newYAMLSemanticResolver(context.Background()).value(node)
-	return value.node, err == nil && value.resolved
-}
-
-func semanticMergedValue(node *yaml.Node, key string, active map[*yaml.Node]bool) (*yaml.Node, bool) {
-	state := semanticMergedValueState(node, key, active)
-	if !state.Present {
-		return nil, false
-	}
-	if state.Value == nil {
-		return &yaml.Node{}, true
-	}
-	return state.Value, true
-}
-
-func semanticMergedValueState(node *yaml.Node, key string, active map[*yaml.Node]bool) SemanticValueState {
-	_ = active
-	selection, err := newYAMLSemanticResolver(context.Background()).mergedValue(node, key)
-	if err != nil {
-		return SemanticValueState{}
-	}
-	return SemanticValueState{
-		Present:   selection.present,
-		Value:     selection.resolved,
-		Ambiguous: selection.ambiguous,
-	}
-}
-
 func isMergeKey(node *yaml.Node) bool {
 	return node != nil && node.Kind == yaml.ScalarNode &&
 		(node.Tag == "!!merge" || node.Value == "<<")
-}
-
-func validateYAMLAliasIntegrity(root *yaml.Node) error {
-	reachable := make(map[*yaml.Node]bool)
-	anchors := make(map[string]*yaml.Node)
-	var aliases []*yaml.Node
-	var visit func(*yaml.Node) error
-	visit = func(node *yaml.Node) error {
-		if node == nil || reachable[node] {
-			return nil
-		}
-		reachable[node] = true
-		if node.Anchor != "" {
-			if previous := anchors[node.Anchor]; previous != nil && previous != node {
-				return fmt.Errorf("%w: duplicate YAML anchor %q", ErrInvalidFrontmatter, node.Anchor)
-			}
-			anchors[node.Anchor] = node
-		}
-		if node.Kind == yaml.AliasNode {
-			aliases = append(aliases, node)
-		}
-		for _, child := range node.Content {
-			if err := visit(child); err != nil {
-				return err
-			}
-		}
-		return nil
-	}
-	if err := visit(root); err != nil {
-		return err
-	}
-	for _, alias := range aliases {
-		if alias.Alias == nil || !reachable[alias.Alias] || alias.Alias.Anchor == "" ||
-			alias.Value != "" && alias.Value != alias.Alias.Anchor {
-			return fmt.Errorf("%w: dangling YAML alias %q", ErrInvalidFrontmatter, alias.Value)
-		}
-	}
-	return nil
 }

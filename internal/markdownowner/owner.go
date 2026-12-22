@@ -393,11 +393,6 @@ func fencedContentContext(ctx context.Context, source []byte, fence *ast.FencedC
 	return content.String(), nil
 }
 
-func collectASTOpaque(source []byte, document ast.Node) []Span {
-	out, _ := collectASTOpaqueContext(context.Background(), source, document)
-	return out
-}
-
 func collectASTOpaqueContext(ctx context.Context, source []byte, document ast.Node) ([]Span, error) {
 	if err := ctx.Err(); err != nil {
 		return nil, err

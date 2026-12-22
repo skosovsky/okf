@@ -432,35 +432,3 @@ func TestValidateStrictV02HasNoLegacyCitationsFalsePositive(t *testing.T) {
 		}
 	}
 }
-
-func runParseAuditJSON(
-	t *testing.T,
-	frontmatter string,
-	body string,
-) (int, parseResponse) {
-	t.Helper()
-	path := filepath.Join(t.TempDir(), "concept.md")
-	writeFixtureFile(t, path, "---\n"+frontmatter+"---\n"+body)
-	var stdout, stderr bytes.Buffer
-	code := Run([]string{"parse", path, "--spec", "0.2", "--json"}, &stdout, &stderr)
-	var response parseResponse
-	if err := json.Unmarshal(stdout.Bytes(), &response); err != nil || stderr.Len() != 0 {
-		t.Fatalf("Run(parse audit) code/stderr/decode = %d/%q/%v; stdout=%q",
-			code, stderr.String(), err, stdout.String())
-	}
-	return code, response
-}
-
-func runParseJSON(t *testing.T, path string) parseResponse {
-	t.Helper()
-	var stdout, stderr bytes.Buffer
-	code := Run([]string{"parse", path, "--json"}, &stdout, &stderr)
-	if code != 0 || stderr.Len() != 0 {
-		t.Fatalf("Run(parse %s) code/stderr = %d/%q", path, code, stderr.String())
-	}
-	var response parseResponse
-	if err := json.Unmarshal(stdout.Bytes(), &response); err != nil {
-		t.Fatalf("json.Unmarshal() error = %v; output = %q", err, stdout.String())
-	}
-	return response
-}

@@ -503,13 +503,6 @@ func relationRefKeyOf(ref bundle.RelationRef) relationRefKey {
 	return relationRefKey{id: ref.ID.String(), fragment: ref.Fragment}
 }
 
-func (left relationRefKey) less(right relationRefKey) bool {
-	if left.id != right.id {
-		return left.id < right.id
-	}
-	return left.fragment < right.fragment
-}
-
 type relationKey struct {
 	source relationRefKey
 	typ    string

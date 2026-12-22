@@ -806,21 +806,3 @@ func TestDocumentV2RestartPrivateEvidenceCutsPreserveResidue(t *testing.T) {
 		})
 	}
 }
-
-func documentV2StateForPhaseForTest(
-	t *testing.T,
-	phase documentV2RecoveryPhase,
-) documentV2RecoveryState {
-	if t != nil {
-		t.Helper()
-	}
-	for _, row := range documentV2RecoveryStates {
-		if row.phase == phase {
-			return row.state
-		}
-	}
-	if t != nil {
-		t.Fatalf("no document v2 contract state for phase %v", phase)
-	}
-	return documentV2RecoveryState{target: documentV2TargetForeign}
-}

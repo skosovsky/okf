@@ -808,33 +808,6 @@ func relationRefStringContext(ctx context.Context, ref RelationRef) (string, err
 	return out.String(), ctx.Err()
 }
 
-func splitRelationRef(raw string) (string, string, error) {
-	var concept strings.Builder
-	concept.Grow(len(raw))
-	fragment := ""
-
-	for index := 0; index < len(raw); index++ {
-		switch raw[index] {
-		case '\\':
-			if index+1 >= len(raw) || raw[index+1] != '#' {
-				return "", "", fmt.Errorf("%w: invalid concept escape", ErrInvalidRelationRef)
-			}
-			concept.WriteByte('#')
-			index++
-		case '#':
-			fragment = raw[index+1:]
-			if err := ValidateRelationFragment(fragment); err != nil {
-				return "", "", fmt.Errorf("%w: invalid fragment", ErrInvalidRelationRef)
-			}
-			return concept.String(), fragment, nil
-		default:
-			concept.WriteByte(raw[index])
-		}
-	}
-
-	return concept.String(), fragment, nil
-}
-
 // ValidateRelationRef validates a constructed canonical relation reference.
 func ValidateRelationRef(ref RelationRef) error {
 	if err := ValidateConceptID(ref.ID); err != nil {
@@ -945,10 +918,6 @@ func validateRelationFragmentContext(ctx context.Context, value string) error {
 		index += size
 	}
 	return ctx.Err()
-}
-
-func validRelationType(value string) bool {
-	return ValidateRelationType(value) == nil
 }
 
 func validRelationTypeContext(ctx context.Context, value string) (bool, error) {

@@ -15,7 +15,6 @@ import (
 )
 
 const documentRollbackAnchorPrefix = documentTransactionPrefix + "anchor-"
-const documentOriginalWitnessPrefix = documentTransactionPrefix + "witness-"
 
 func documentBoundArtifactName(
 	kind string,
@@ -49,22 +48,6 @@ func documentBoundArtifactNameForContract(
 			size,
 			payloadDigest,
 		)
-}
-
-func documentBoundArtifactBinding(
-	kind string,
-	target string,
-	mode fs.FileMode,
-	data []byte,
-) string {
-	sum := sha256.Sum256(data)
-	return documentBoundArtifactBindingForContract(
-		kind,
-		target,
-		mode,
-		uint64(len(data)),
-		hex.EncodeToString(sum[:]),
-	)
 }
 
 func documentBoundArtifactBindingForContract(
@@ -140,22 +123,6 @@ func documentRollbackAnchorNameForContract(
 		)
 }
 
-func documentRollbackAnchorBinding(
-	target string,
-	mode fs.FileMode,
-	data []byte,
-	slot int,
-) string {
-	sum := sha256.Sum256(data)
-	return documentRollbackAnchorBindingForContract(
-		target,
-		mode,
-		uint64(len(data)),
-		hex.EncodeToString(sum[:]),
-		slot,
-	)
-}
-
 func documentRollbackAnchorBindingForContract(
 	target string,
 	mode fs.FileMode,
@@ -210,22 +177,6 @@ func documentOriginalWitnessName(
 	data []byte,
 ) string {
 	return documentBoundArtifactName("witness", target, mode, data)
-}
-
-func documentOriginalWitnessBinding(
-	target string,
-	mode fs.FileMode,
-	data []byte,
-) string {
-	return documentBoundArtifactBinding("witness", target, mode, data)
-}
-
-func parseDocumentOriginalWitnessName(name string) (binding string, ok bool) {
-	if !strings.HasPrefix(name, documentOriginalWitnessPrefix) {
-		return "", false
-	}
-	kind, binding, ok := parseDocumentBoundArtifactName(name)
-	return binding, ok && kind == "witness"
 }
 
 func exactDocumentRollbackAnchor(

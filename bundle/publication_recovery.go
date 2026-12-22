@@ -540,11 +540,6 @@ func privateDetachedDocumentArtifactCandidate(
 	return matches[0].kind, matches[0].name, nil
 }
 
-func documentManifestDigestMust(manifest documentTransactionManifest) string {
-	data, _ := json.Marshal(manifest)
-	return documentManifestDigest(data)
-}
-
 func normalizePrivateClaim(
 	discovery *publicationNamespaceDiscovery,
 	namespace string,

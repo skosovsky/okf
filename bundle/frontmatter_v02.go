@@ -1090,11 +1090,6 @@ func (f Frontmatter) EffectiveContentChangeTimeValueContext(ctx context.Context)
 	return dateTimeValueFromNodeContext(ctx, node, present)
 }
 
-func computationParameterState(node *yaml.Node) ComputationParameterState {
-	state, _ := computationParameterStateContext(context.Background(), newYAMLSemanticResolver(context.Background()), node)
-	return state
-}
-
 func computationParameterStateContext(
 	ctx context.Context,
 	resolver *yamlSemanticResolver,
@@ -1132,11 +1127,6 @@ func computationParameterStateContext(
 		return ComputationParameterState{}, err
 	}
 	return state, nil
-}
-
-func executorContractState(node *yaml.Node, present bool) ExecutorContractState {
-	state, _ := executorContractStateContext(context.Background(), newYAMLSemanticResolver(context.Background()), node, present)
-	return state
 }
 
 func executorContractStateContext(
@@ -1177,11 +1167,6 @@ func executorContractStateContext(
 	return state, nil
 }
 
-func attesterContractState(node *yaml.Node, present bool) AttesterContractState {
-	state, _ := attesterContractStateContext(context.Background(), newYAMLSemanticResolver(context.Background()), node, present)
-	return state
-}
-
 func attesterContractStateContext(
 	ctx context.Context,
 	resolver *yamlSemanticResolver,
@@ -1210,11 +1195,6 @@ func attesterContractStateContext(
 	return state, nil
 }
 
-func mappingBooleanState(node *yaml.Node, key string) BooleanValueState {
-	state, _ := mappingBooleanStateContext(context.Background(), newYAMLSemanticResolver(context.Background()), node, key)
-	return state
-}
-
 func mappingBooleanStateContext(ctx context.Context, resolver *yamlSemanticResolver, node *yaml.Node, key string) (BooleanValueState, error) {
 	value, present, err := semanticMappingNodeContext(resolver, node, key)
 	if err != nil || !present {
@@ -1239,11 +1219,6 @@ func mappingBooleanStateContext(ctx context.Context, resolver *yamlSemanticResol
 		return BooleanValueState{}, err
 	}
 	return state, nil
-}
-
-func mappingStringSequenceState(node *yaml.Node, key string) StringSequenceState {
-	state, _ := mappingStringSequenceStateContext(context.Background(), newYAMLSemanticResolver(context.Background()), node, key)
-	return state
 }
 
 func mappingStringSequenceStateContext(ctx context.Context, resolver *yamlSemanticResolver, node *yaml.Node, key string) (StringSequenceState, error) {
@@ -1280,33 +1255,6 @@ func mappingStringSequenceStateContext(ctx context.Context, resolver *yamlSemant
 		return StringSequenceState{}, err
 	}
 	return state, nil
-}
-
-func usageWindowState(node *yaml.Node, present bool) UsageWindowState {
-	if !present {
-		return UsageWindowState{}
-	}
-	state := UsageWindowState{Present: true}
-	if node == nil || node.Kind != yaml.MappingNode {
-		return state
-	}
-	state.Mapping = true
-	state.From = mappingDateValue(node, "from")
-	state.To = mappingDateValue(node, "to")
-	if state.From.State == TemporalValid {
-		state.Value.From, state.HasValue = state.From.Raw, true
-	}
-	if state.To.State == TemporalValid {
-		state.Value.To, state.HasValue = state.To.Raw, true
-	}
-	state.Valid = state.From.State == TemporalValid && state.To.State == TemporalValid &&
-		!state.From.Time.After(state.To.Time)
-	return state
-}
-
-func mappingUsageWindowState(node *yaml.Node, key string) UsageWindowState {
-	value := firstMappingValue(node, key)
-	return usageWindowState(value, value != nil)
 }
 
 func semanticSelectionNode(selection yamlSemanticSelection) (*yaml.Node, bool) {
@@ -1569,41 +1517,6 @@ func copyUsageWindowStateContext(ctx context.Context, state UsageWindowState) (U
 	return state, nil
 }
 
-func mappingStringState(node *yaml.Node, key string) ScalarValueState {
-	value := firstMappingValue(node, key)
-	return strictStringNodeState(value, value != nil)
-}
-
-func mappingUint64State(node *yaml.Node, key string) Uint64ValueState {
-	value := firstMappingValue(node, key)
-	if value == nil {
-		return Uint64ValueState{}
-	}
-	state := Uint64ValueState{Present: true, Raw: rawScalar(value)}
-	if value.Kind != yaml.ScalarNode || value.Tag != "!!int" {
-		return state
-	}
-	parsed, err := ParseNonNegativeYAMLUint64(value.Value)
-	if err != nil {
-		return state
-	}
-	state.Valid, state.Value = true, parsed
-	return state
-}
-
-func mappingDateValue(node *yaml.Node, key string) DateValue {
-	value := firstMappingValue(node, key)
-	if value == nil {
-		return DateValue{State: TemporalAbsent}
-	}
-	raw := rawScalar(value)
-	typed, validTag := dateScalar(value)
-	if !validTag {
-		return DateValue{Raw: raw, State: TemporalMalformed}
-	}
-	return parseDateValue(typed, true)
-}
-
 func sourceStateFieldsValid(state ProvenanceSourceState) bool {
 	for _, scalar := range []ScalarValueState{state.ID, state.Resource, state.Title, state.Author} {
 		if scalar.Present && !scalar.Valid {
@@ -1617,16 +1530,6 @@ func sourceStateFieldsValid(state ProvenanceSourceState) bool {
 		return false
 	}
 	return !state.UsageWindow.Present || state.UsageWindow.Valid
-}
-
-func firstMappingValue(node *yaml.Node, key string) *yaml.Node {
-	value, _ := semanticMappingValue(node, key, make(map[*yaml.Node]bool))
-	return value
-}
-
-func mappingNonBlankString(node *yaml.Node, key string) string {
-	value, _ := nonBlankString(firstMappingValue(node, key))
-	return value
 }
 
 func nonBlankString(node *yaml.Node) (string, bool) {
@@ -1651,24 +1554,11 @@ func rawScalarContext(ctx context.Context, node *yaml.Node) (string, error) {
 	return stringFromStringContext(ctx, node.Value)
 }
 
-func mappingRawScalar(node *yaml.Node, key string) string {
-	return rawScalar(firstMappingValue(node, key))
-}
-
-func mappingDateTimeScalar(node *yaml.Node, key string) string {
-	value, _ := dateTimeScalar(firstMappingValue(node, key))
-	return value
-}
-
 func dateScalar(node *yaml.Node) (string, bool) {
 	if node == nil || node.Kind != yaml.ScalarNode || (node.Tag != "!!str" && node.Tag != "!!timestamp") || strings.TrimSpace(node.Value) == "" {
 		return "", false
 	}
 	return node.Value, true
-}
-
-func dateTimeScalar(node *yaml.Node) (string, bool) {
-	return dateScalar(node)
 }
 
 func parseDateValue(raw string, present bool) DateValue {

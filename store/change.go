@@ -902,10 +902,6 @@ func validateDocumentActor(actor string) error {
 	return nil
 }
 
-func validateProvenanceSource(source ProvenanceSource) error {
-	return validateProvenanceSourceForProfile(source, bundle.TemporalProfileDate)
-}
-
 func validateProvenanceSourceForProfile(source ProvenanceSource, profile bundle.TemporalProfile) error {
 	if source.ID != "" {
 		if err := validateSourceID(source.ID); err != nil {
@@ -941,10 +937,6 @@ func validateProvenanceSourceForProfile(source ProvenanceSource, profile bundle.
 	return nil
 }
 
-func validateUsageWindow(window UsageWindow) error {
-	return validateUsageWindowForProfile(window, bundle.TemporalProfileDate)
-}
-
 func validateUsageWindowForProfile(window UsageWindow, profile bundle.TemporalProfile) error {
 	if err := validateTemporalForProfile("usage_window.from", window.From, profile); err != nil {
 		return err
@@ -966,10 +958,6 @@ func validateUsageWindowForProfile(window UsageWindow, profile bundle.TemporalPr
 		return invalidOperation("usage window starts after it ends")
 	}
 	return nil
-}
-
-func validateLifecycle(lifecycle Lifecycle) error {
-	return validateLifecycleForProfile(lifecycle, bundle.TemporalProfileDate)
 }
 
 func validateLifecycleForProfile(lifecycle Lifecycle, profile bundle.TemporalProfile) error {

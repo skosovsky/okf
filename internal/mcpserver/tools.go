@@ -575,14 +575,6 @@ func projectDocumentForProfileContext(ctx context.Context, document bundle.Docum
 	return projection, nil
 }
 
-func projectDocumentCollectionsContext(
-	ctx context.Context,
-	document bundle.Document,
-	collections readConceptProjectionCollections,
-) (conceptProjectionDTO, error) {
-	return projectDocumentCollectionsForProfileContext(ctx, document, collections, bundle.TemporalProfileDate, bundle.VersionResolution{})
-}
-
 func projectDocumentCollectionsForProfileContext(ctx context.Context, document bundle.Document, collections readConceptProjectionCollections, profile bundle.TemporalProfile, version bundle.VersionResolution) (conceptProjectionDTO, error) {
 	if err := ctx.Err(); err != nil {
 		return conceptProjectionDTO{}, err
@@ -769,10 +761,6 @@ func projectDocumentCollectionsForProfileContext(ctx context.Context, document b
 		return conceptProjectionDTO{}, err
 	}
 	return projection, nil
-}
-
-func projectSource(source bundle.ProvenanceSource) sourceDTO {
-	return projectSourceForProfile(source, bundle.TemporalProfileDate)
 }
 
 func projectSourceForProfile(source bundle.ProvenanceSource, profile bundle.TemporalProfile) sourceDTO {

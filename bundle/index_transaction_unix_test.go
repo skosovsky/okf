@@ -2410,49 +2410,6 @@ func indexCreateCrossDestinationCuts() []string {
 	}
 }
 
-func indexCleanupCrossDestinationCuts(kinds []string) []string {
-	cuts := make([]string, 0, len(kinds)*2)
-	for _, cut := range []string{"before remove", "after remove"} {
-		for _, kind := range kinds {
-			cuts = append(cuts, cut+" on "+kind)
-		}
-	}
-	return cuts
-}
-
-func indexRecoveryCleanupCrossDestinationMutationKinds(cut string) []string {
-	removeCut, currentKind, ok := strings.Cut(cut, " on ")
-	if !ok {
-		panic("invalid recovery cleanup cross-destination cut " + cut)
-	}
-	allPeerKinds := []string{"target", "stage", "backup", "claim", "witness", "anchor", "manifest"}
-	if removeCut == "before remove" {
-		if currentKind == "manifest" {
-			return []string{"target", "stage", "backup", "claim", "witness", "anchor"}
-		}
-		return allPeerKinds
-	}
-	if removeCut != "after remove" {
-		panic("unknown recovery cleanup cross-destination cut " + cut)
-	}
-	switch currentKind {
-	case "manifest":
-		return []string{"target", "stage", "backup", "claim", "witness", "anchor"}
-	case "restore":
-		return []string{"target", "stage", "backup", "claim", "witness", "anchor"}
-	case "backup":
-		return []string{"target", "stage", "backup", "witness", "anchor"}
-	case "stage":
-		return []string{"target", "stage", "witness", "anchor"}
-	case "witness":
-		return []string{"target", "witness", "anchor"}
-	case "anchor":
-		return []string{"target", "anchor"}
-	default:
-		panic("unknown recovery cleanup current kind " + currentKind)
-	}
-}
-
 func configureIndexCreateCrossDestinationCut(
 	hooks *indexPublishHooks,
 	cut string,
@@ -2592,43 +2549,6 @@ func configureIndexRecoveryInstallCrossDestinationCut(
 		}
 	default:
 		panic("unknown recovery install cross-destination cut " + cut)
-	}
-}
-
-func configureIndexCleanupCrossDestinationCut(
-	hooks *indexPublishHooks,
-	cut string,
-	relative string,
-	attack func() error,
-) {
-	removeCut, currentKind, ok := strings.Cut(cut, " on ")
-	if !ok {
-		panic("invalid cleanup cross-destination cut " + cut)
-	}
-	currentRelative := relative
-	if currentKind == "manifest" {
-		currentRelative = indexFilename
-	}
-	match := func(gotRelative, kind string) bool {
-		return gotRelative == currentRelative && kind == currentKind
-	}
-	switch removeCut {
-	case "before remove":
-		hooks.beforeCleanup = func(gotRelative string, _ *os.Root, kind, _ string) error {
-			if !match(gotRelative, kind) {
-				return nil
-			}
-			return attack()
-		}
-	case "after remove":
-		hooks.afterCleanup = func(gotRelative string, _ *os.Root, kind, _ string) error {
-			if !match(gotRelative, kind) {
-				return nil
-			}
-			return attack()
-		}
-	default:
-		panic("unknown cleanup cross-destination cut " + cut)
 	}
 }
 
@@ -5767,27 +5687,6 @@ func captureReservedPublicationTree(
 		}
 	}
 	return reserved
-}
-
-func soleIndexArtifactOfKind(
-	t *testing.T,
-	root string,
-	kind indexArtifactKind,
-) string {
-	t.Helper()
-	var matches []string
-	for _, relative := range indexTransactionArtifacts(t, root) {
-		if _, ok := parseIndexArtifactName(
-			filepath.Base(filepath.FromSlash(relative)),
-			kind,
-		); ok {
-			matches = append(matches, relative)
-		}
-	}
-	if len(matches) != 1 {
-		t.Fatalf("%s artifacts=%#v, want one", kind, matches)
-	}
-	return matches[0]
 }
 
 func recoverIndexBatchFixture(rootPath string) error {

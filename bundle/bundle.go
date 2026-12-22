@@ -478,11 +478,6 @@ func (b *Bundle) ConceptPathContext(ctx context.Context, id ConceptID) (path str
 	return b.concepts[index].Path, true, nil
 }
 
-func cloneConceptID(id ConceptID) ConceptID {
-	owned, _ := cloneConceptIDContext(context.Background(), id)
-	return owned
-}
-
 func cloneConceptIDContext(ctx context.Context, id ConceptID) (ConceptID, error) {
 	if err := ctx.Err(); err != nil {
 		return ConceptID{}, err
@@ -908,14 +903,6 @@ func (b *Bundle) VersionDeclarationStateForSelectorContext(ctx context.Context, 
 	return document.Frontmatter.rootVersionDeclarationStateContext(ctx, selector)
 }
 
-func (b *Bundle) rootIndexDocument() (Document, bool, error) {
-	return b.rootIndexDocumentContext(context.Background())
-}
-
-func (b *Bundle) rootIndexDocumentContext(ctx context.Context) (Document, bool, error) {
-	return b.rootIndexDocumentForSelectorContext(ctx, "")
-}
-
 func (b *Bundle) rootIndexDocumentForSelectorContext(ctx context.Context, selector string) (Document, bool, error) {
 	if err := ctx.Err(); err != nil {
 		return Document{}, false, err
@@ -1099,11 +1086,6 @@ func (b *Bundle) buildGraphContext(ctx context.Context) error {
 		}
 	}
 	return ctx.Err()
-}
-
-func containsConceptID(ids []ConceptID, target ConceptID) bool {
-	contains, _ := containsConceptIDContext(context.Background(), ids, target)
-	return contains
 }
 
 func containsConceptIDContext(ctx context.Context, ids []ConceptID, target ConceptID) (bool, error) {

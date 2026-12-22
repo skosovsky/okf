@@ -261,15 +261,6 @@ func ExtractCitations(body string) []Citation {
 	return out
 }
 
-func isExternalLink(target string) bool {
-	lower := strings.ToLower(target)
-	return strings.HasPrefix(lower, "//") ||
-		strings.Contains(lower, "://") ||
-		strings.HasPrefix(lower, "mailto:") ||
-		strings.HasPrefix(lower, "tel:") ||
-		strings.HasPrefix(lower, "data:")
-}
-
 func isExternalLinkContext(ctx context.Context, target string) bool {
 	if ctx.Err() != nil {
 		return false
@@ -341,50 +332,11 @@ func trimSpaceStringContext(ctx context.Context, value string) (string, error) {
 	return value[start:end], ctx.Err()
 }
 
-func resolveAbsoluteLink(target string) (ConceptID, bool) {
-	trimmed := stripLinkSuffix(target)
-	if strings.HasSuffix(trimmed, "/") {
-		return ConceptID{}, false
-	}
-	segments := normalizeConceptPathSegments(strings.Split(strings.TrimLeft(trimmed, "/"), "/"), nil)
-	return conceptIDFromNormalizedSegments(segments)
-}
-
-func resolveRelativeLink(target string, source ConceptID) (ConceptID, bool) {
-	trimmed := stripLinkSuffix(target)
-	if trimmed == "" || strings.HasSuffix(trimmed, "/") {
-		return ConceptID{}, false
-	}
-	var base []string
-	if parent, ok := source.Parent(); ok {
-		base = parent.Segments()
-	}
-	segments := normalizeConceptPathSegments(strings.Split(trimmed, "/"), base)
-	return conceptIDFromNormalizedSegments(segments)
-}
-
 func stripLinkSuffix(target string) string {
 	if i := strings.IndexAny(target, "?#"); i >= 0 {
 		return target[:i]
 	}
 	return target
-}
-
-func normalizeConceptPathSegments(parts []string, base []string) []string {
-	segments := append([]string(nil), base...)
-	for _, part := range parts {
-		switch part {
-		case "", ".":
-			continue
-		case "..":
-			if len(segments) > 0 {
-				segments = segments[:len(segments)-1]
-			}
-		default:
-			segments = append(segments, part)
-		}
-	}
-	return segments
 }
 
 func conceptIDFromNormalizedSegments(segments []string) (ConceptID, bool) {
@@ -398,26 +350,6 @@ func conceptIDFromNormalizedSegments(segments []string) (ConceptID, bool) {
 		return ConceptID{}, false
 	}
 	return id, true
-}
-
-func scanLineLinks(line string, out *[]Link) {
-	runes := []rune(line)
-	for i := 0; i < len(runes); {
-		if runes[i] == '[' && !escapedRune(runes, i) {
-			text, dest, next, ok := parseInlineLink(runes, i)
-			if ok {
-				target := stripLinkTitle(dest)
-				*out = append(*out, Link{
-					Text:   text,
-					Target: target,
-					Kind:   ClassifyLink(target),
-				})
-				i = next
-				continue
-			}
-		}
-		i++
-	}
 }
 
 func scanLineLinksContext(ctx context.Context, line string, out *[]Link) error {
@@ -570,72 +502,4 @@ func escapedRune(runes []rune, at int) bool {
 		at--
 	}
 	return backslashes%2 == 1
-}
-
-func parseInlineLink(runes []rune, start int) (text string, dest string, next int, ok bool) {
-	i := start + 1
-	depth := 1
-	textStart := i
-	for i < len(runes) {
-		switch runes[i] {
-		case '\\':
-			i++
-		case '[':
-			depth++
-		case ']':
-			depth--
-			if depth == 0 {
-				goto textDone
-			}
-		}
-		i++
-	}
-textDone:
-	if depth != 0 || i >= len(runes) {
-		return "", "", 0, false
-	}
-
-	text = string(runes[textStart:i])
-	j := i + 1
-	if j >= len(runes) || runes[j] != '(' {
-		return "", "", 0, false
-	}
-
-	j++
-	destStart := j
-	paren := 1
-	for j < len(runes) {
-		switch runes[j] {
-		case '\\':
-			j++
-		case '(':
-			paren++
-		case ')':
-			paren--
-			if paren == 0 {
-				goto destDone
-			}
-		}
-		j++
-	}
-destDone:
-	if paren != 0 || j >= len(runes) {
-		return "", "", 0, false
-	}
-
-	return text, string(runes[destStart:j]), j + 1, true
-}
-
-func stripLinkTitle(dest string) string {
-	trimmed := strings.TrimSpace(dest)
-	for i, r := range trimmed {
-		if r == ' ' || r == '\t' {
-			rest := strings.TrimLeft(trimmed[i:], " \t")
-			if strings.HasPrefix(rest, "\"") || strings.HasPrefix(rest, "'") {
-				return trimmed[:i]
-			}
-			return trimmed
-		}
-	}
-	return trimmed
 }

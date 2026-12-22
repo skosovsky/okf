@@ -97,11 +97,6 @@ func containsStringContext(ctx context.Context, value string, target byte) (bool
 	return false, ctx.Err()
 }
 
-func canonicalVersionComponent(value string) bool {
-	valid, _ := canonicalVersionComponentContext(context.Background(), value)
-	return valid
-}
-
 func canonicalVersionComponentContext(ctx context.Context, value string) (bool, error) {
 	if value == "" || len(value) > 1 && value[0] == '0' {
 		return false, ctx.Err()

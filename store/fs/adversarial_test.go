@@ -633,32 +633,6 @@ func adversarialRewriteLivePostState(t *testing.T, root, journalName string, raw
 	adversarialRewriteSameInode(t, filepath.Join(root, filepath.FromSlash(journalName)), mutated)
 }
 
-func adversarialV5JournalFixture(t *testing.T, root string, resultFiles map[string][]byte, id string) journal {
-	t.Helper()
-	baseFiles, err := readVisibleRoot(context.Background(), mustOpenRoot(t, root))
-	if err != nil {
-		t.Fatal(err)
-	}
-	base, err := newSnapshot(context.Background(), baseFiles)
-	if err != nil {
-		t.Fatal(err)
-	}
-	next, err := newSnapshot(context.Background(), resultFiles)
-	if err != nil {
-		t.Fatal(err)
-	}
-	receipt := testJournalReceipt(base.Revision(), next.Revision(), id, "")
-	raw, err := encodeJournalFixture(t, root, next, receipt)
-	if err != nil {
-		t.Fatal(err)
-	}
-	var j journal
-	if err := json.Unmarshal(raw, &j); err != nil {
-		t.Fatal(err)
-	}
-	return j
-}
-
 func adversarialSnapshot(t *testing.T, s *Store) store.Snapshot {
 	t.Helper()
 	snap, err := s.Snapshot(context.Background())

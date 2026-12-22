@@ -664,10 +664,6 @@ func ioReadAllContext(ctx context.Context, reader io.Reader) ([]byte, error) {
 	}
 }
 
-func normalizeSourcePath(name string) (string, error) {
-	return normalizeSourcePathContext(context.Background(), name)
-}
-
 func normalizeSourcePathContext(ctx context.Context, name string) (string, error) {
 	if err := ValidateRevisionPathContext(ctx, name); err != nil {
 		if ctx.Err() != nil {

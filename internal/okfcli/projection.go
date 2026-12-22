@@ -38,10 +38,6 @@ func resolveBundleVersion(loaded *bundle.Bundle, selector string) (bundle.Versio
 	return resolution, nil
 }
 
-func parseReferenceDate(raw string) (*time.Time, error) {
-	return parseTemporalReference(raw, bundle.TemporalProfileDate)
-}
-
 func parseTemporalReference(raw string, profile bundle.TemporalProfile) (*time.Time, error) {
 	profile, err := bundle.NormalizeTemporalProfile(profile)
 	if err != nil {

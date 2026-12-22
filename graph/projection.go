@@ -264,10 +264,6 @@ func buildToolkitProjectionContext(ctx context.Context, b *bundle.Bundle, option
 	return projection, nil
 }
 
-func projectLifecycle(node *projectionNode, document bundle.Document, options Options) {
-	_ = projectLifecycleContext(context.Background(), node, document, options, bundle.VersionResolution{})
-}
-
 func projectLifecycleContext(ctx context.Context, node *projectionNode, document bundle.Document, options Options, version bundle.VersionResolution) error {
 	trustTier, err := document.TrustTierForVersionContext(ctx, version)
 	if err != nil {
@@ -330,11 +326,6 @@ func projectLifecycleContext(ctx context.Context, node *projectionNode, document
 	return checkGraphContext(ctx)
 }
 
-func projectGeneration(id bundle.ConceptID, document bundle.Document) []projectionNode {
-	nodes, _ := projectGenerationContext(context.Background(), id, document)
-	return nodes
-}
-
 func projectGenerationContext(ctx context.Context, id bundle.ConceptID, document bundle.Document, versions ...bundle.VersionResolution) ([]projectionNode, error) {
 	if err := checkGraphContext(ctx); err != nil {
 		return nil, err
@@ -385,11 +376,6 @@ func projectGenerationContext(ctx context.Context, id bundle.ConceptID, document
 	}
 	node.addIRI("generationOf", conceptIRI)
 	return []projectionNode{node}, checkGraphContext(ctx)
-}
-
-func projectVerifications(id bundle.ConceptID, document bundle.Document) []projectionNode {
-	nodes, _ := projectVerificationsContext(context.Background(), id, document)
-	return nodes
 }
 
 func projectVerificationsContext(ctx context.Context, id bundle.ConceptID, document bundle.Document, versions ...bundle.VersionResolution) ([]projectionNode, error) {
@@ -456,22 +442,6 @@ func projectVerificationsContext(ctx context.Context, id bundle.ConceptID, docum
 		nodes = append(nodes, node)
 	}
 	return nodes, checkGraphContext(ctx)
-}
-
-func projectSources(
-	b *bundle.Bundle,
-	concept bundle.Concept,
-) ([]projectionNode, []projectionNode, normalizedSourceLookup) {
-	nodes, assets, byID, _ := projectSourcesContext(context.Background(), b, concept)
-	return nodes, assets, byID
-}
-
-func projectSourcesContext(
-	ctx context.Context,
-	b *bundle.Bundle,
-	concept bundle.Concept,
-) ([]projectionNode, []projectionNode, normalizedSourceLookup, error) {
-	return projectSourcesContextProfile(ctx, b, concept, Options{Profile: ProjectionProfileToolkitV02})
 }
 
 func projectSourcesContextProfile(
@@ -616,14 +586,6 @@ func projectSourcesContextProfile(
 	return nodes, assets, byID, checkGraphContext(ctx)
 }
 
-func projectLegacyCitations(
-	b *bundle.Bundle,
-	concept bundle.Concept,
-) ([]projectionNode, []projectionNode, normalizedSourceLookup) {
-	nodes, assets, byID, _ := projectLegacyCitationsContext(context.Background(), b, concept)
-	return nodes, assets, byID
-}
-
 func projectLegacyCitationsContext(
 	ctx context.Context,
 	b *bundle.Bundle,
@@ -701,15 +663,6 @@ func projectLegacyCitationsContext(
 	return nodes, assets, nil, checkGraphContext(ctx)
 }
 
-func projectAttributions(
-	id bundle.ConceptID,
-	document bundle.Document,
-	sourcesByNormalizedID normalizedSourceLookup,
-) []projectionNode {
-	nodes, _ := projectAttributionsContext(context.Background(), id, document, sourcesByNormalizedID)
-	return nodes
-}
-
 func projectAttributionsContext(
 	ctx context.Context,
 	id bundle.ConceptID,
@@ -769,11 +722,6 @@ func projectAttributionsContext(
 		nodes = append(nodes, node)
 	}
 	return nodes, checkGraphContext(ctx)
-}
-
-func projectAttestedComputation(b *bundle.Bundle, concept bundle.Concept) []projectionNode {
-	nodes, _ := projectAttestedComputationContext(context.Background(), b, concept)
-	return nodes
 }
 
 func projectAttestedComputationContext(ctx context.Context, b *bundle.Bundle, concept bundle.Concept) ([]projectionNode, error) {
@@ -932,11 +880,6 @@ func projectAttestedComputationContext(ctx context.Context, b *bundle.Bundle, co
 	return nodes, checkGraphContext(ctx)
 }
 
-func projectPathValue(id bundle.ConceptID, resolved bundle.ResolvedPathValue, role string) (projectionNode, bool) {
-	node, ok, _ := projectPathValueContext(context.Background(), id, resolved, role)
-	return node, ok
-}
-
 func projectPathValueContext(ctx context.Context, id bundle.ConceptID, resolved bundle.ResolvedPathValue, role string) (projectionNode, bool, error) {
 	if err := checkGraphContext(ctx); err != nil {
 		return projectionNode{}, false, err
@@ -972,11 +915,6 @@ func projectPathValueContext(ctx context.Context, id bundle.ConceptID, resolved 
 	}
 	node.addIRI("referencedBy", conceptIRI)
 	return node, true, checkGraphContext(ctx)
-}
-
-func projectExtensionRelations(b *bundle.Bundle, conceptID bundle.ConceptID) []projectionNode {
-	nodes, _ := projectExtensionRelationsContext(context.Background(), b, conceptID)
-	return nodes
 }
 
 func projectExtensionRelationsContext(ctx context.Context, b *bundle.Bundle, conceptID bundle.ConceptID) ([]projectionNode, error) {
@@ -1042,11 +980,6 @@ func projectExtensionRelationsContext(ctx context.Context, b *bundle.Bundle, con
 	return nodes, checkGraphContext(ctx)
 }
 
-func compareRelationRefs(left, right bundle.RelationRef) int {
-	comparison, _ := compareRelationRefsContext(context.Background(), left, right)
-	return comparison
-}
-
 func compareRelationRefsContext(ctx context.Context, left, right bundle.RelationRef) (int, error) {
 	leftIdentity, err := graphConceptIDContext(ctx, left.ID)
 	if err != nil {
@@ -1110,11 +1043,6 @@ func toolkitConceptIRIContext(ctx context.Context, id bundle.ConceptID) (string,
 		return "", err
 	}
 	return concatGraphStringsContext(ctx, toolkitBundlePrefix, escaped)
-}
-
-func toolkitRelationRefIRI(ref bundle.RelationRef) string {
-	value, _ := toolkitRelationRefIRIContext(context.Background(), ref)
-	return value
 }
 
 func toolkitRelationRefIRIContext(ctx context.Context, ref bundle.RelationRef) (string, error) {
@@ -1185,11 +1113,6 @@ func toolkitSyntheticIRIContext(ctx context.Context, kind string, components ...
 	return value.String(), nil
 }
 
-func provenanceSourceStateLess(left, right bundle.ProvenanceSourceState) bool {
-	less, _ := provenanceSourceStateLessContext(context.Background(), left, right)
-	return less
-}
-
 func provenanceSourceStateLessContext(
 	ctx context.Context,
 	left, right bundle.ProvenanceSourceState,
@@ -1240,10 +1163,6 @@ func provenanceSourceStateLessContext(
 		}
 	}
 	return left.LastModified.State < right.LastModified.State, checkGraphContext(ctx)
-}
-
-func sortProjection(projection *toolkitProjection) {
-	_ = sortProjectionContext(context.Background(), projection)
 }
 
 func sortProjectionContext(ctx context.Context, projection *toolkitProjection) error {
@@ -1376,11 +1295,6 @@ func cloneProjectionNodesContext(ctx context.Context, nodes []projectionNode) ([
 	return cloned, nil
 }
 
-func compactSortedStrings(values []string) []string {
-	out, _ := compactSortedStringsContext(context.Background(), values)
-	return out
-}
-
 func compactSortedStringsContext(ctx context.Context, values []string) ([]string, error) {
 	out := values[:0]
 	for index, value := range values {
@@ -1402,11 +1316,6 @@ func compactSortedStringsContext(ctx context.Context, values []string) ([]string
 		}
 	}
 	return out, checkGraphContext(ctx)
-}
-
-func compactProjectionValues(values []projectionValue) []projectionValue {
-	out, _ := compactProjectionValuesContext(context.Background(), values)
-	return out
 }
 
 func compactProjectionValuesContext(ctx context.Context, values []projectionValue) ([]projectionValue, error) {

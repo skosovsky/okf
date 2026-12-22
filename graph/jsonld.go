@@ -7,11 +7,6 @@ import (
 	"github.com/skosovsky/okf/bundle"
 )
 
-type jsonldDocument struct {
-	Context map[string]any   `json:"@context"`
-	Graph   []map[string]any `json:"@graph"`
-}
-
 type jsonldReference struct {
 	Kind   string `json:"@type"`
 	Target string `json:"target"`
@@ -64,10 +59,6 @@ func renderJSONLDWithOptionsContext(ctx context.Context, w io.Writer, b *bundle.
 		return err
 	}
 	return renderLegacyJSONLDContext(ctx, w, b, options)
-}
-
-func renderLegacyJSONLD(w io.Writer, b *bundle.Bundle, options Options) error {
-	return renderLegacyJSONLDContext(context.Background(), w, b, options)
 }
 
 func renderLegacyJSONLDContext(ctx context.Context, w io.Writer, b *bundle.Bundle, options Options) error {
@@ -270,10 +261,6 @@ func renderLegacyJSONLDContext(ctx context.Context, w io.Writer, b *bundle.Bundl
 		}
 	}
 	return writeOrderedJSONLDDocumentContext(ctx, w, contextObject, graphObjects)
-}
-
-func renderToolkitJSONLD(w io.Writer, b *bundle.Bundle, options Options) error {
-	return renderToolkitJSONLDContext(context.Background(), w, b, options)
 }
 
 func renderToolkitJSONLDContext(ctx context.Context, w io.Writer, b *bundle.Bundle, options Options) error {

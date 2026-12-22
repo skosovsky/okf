@@ -287,11 +287,6 @@ func (b *Bundle) ResolvePathValueForContext(
 	return resolved, true, ctx.Err()
 }
 
-func (b *Bundle) resolvePathValueForOwned(documentPath, value string, field PathValueField) (ResolvedPathValue, bool) {
-	resolved, ok, _ := b.resolvePathValueForOwnedContext(context.Background(), documentPath, value, field)
-	return resolved, ok
-}
-
 func (b *Bundle) resolvePathValueForOwnedContext(ctx context.Context, documentPath, value string, field PathValueField) (ResolvedPathValue, bool, error) {
 	switch field {
 	case PathFieldConceptResource,
@@ -378,11 +373,6 @@ func (b *Bundle) resolvePathValueForOwnedContext(ctx context.Context, documentPa
 	return classified, true, err
 }
 
-func classifyUncapturedLocalPath(field PathValueField, pathValue string, local ResolvedPathValue, raw, suffix string) ResolvedPathValue {
-	result, _ := classifyUncapturedLocalPathContext(context.Background(), field, pathValue, local, raw, suffix)
-	return result
-}
-
 func classifyUncapturedLocalPathContext(ctx context.Context, field PathValueField, pathValue string, local ResolvedPathValue, raw, suffix string) (ResolvedPathValue, error) {
 	if field != PathFieldSourceResource {
 		return local, ctx.Err()
@@ -398,11 +388,6 @@ func classifyUncapturedLocalPathContext(ctx context.Context, field PathValueFiel
 		return ResolvedPathValue{Raw: raw, Suffix: suffix, Kind: PathValueScope}, ctx.Err()
 	}
 	return ResolvedPathValue{Raw: raw, Suffix: suffix, Kind: PathValueAmbiguous}, ctx.Err()
-}
-
-func (b *Bundle) resolveLocalPathValue(documentPath, raw, value, suffix string) ResolvedPathValue {
-	resolved, _ := b.resolveLocalPathValueContext(context.Background(), documentPath, raw, value, suffix)
-	return resolved
 }
 
 func (b *Bundle) resolveLocalPathValueContext(ctx context.Context, documentPath, raw, value, suffix string) (ResolvedPathValue, error) {
@@ -481,19 +466,6 @@ func splitPathValueSuffixContext(ctx context.Context, value string) (string, str
 		}
 	}
 	return value, "", ctx.Err()
-}
-
-func splitPathValueSuffix(value string) (string, string) {
-	index := strings.IndexAny(value, "?#")
-	if index < 0 {
-		return value, ""
-	}
-	return value[:index], value[index:]
-}
-
-func (b *Bundle) bundleRelativePath(filename string) string {
-	value, _ := b.bundleRelativePathContext(context.Background(), filename)
-	return value
 }
 
 func (b *Bundle) bundleRelativePathContext(ctx context.Context, filename string) (string, error) {
@@ -633,11 +605,6 @@ func prefixStringContext(ctx context.Context, value, prefix string) (bool, error
 	return true, ctx.Err()
 }
 
-func looksLikeScopeDescriptor(value string) bool {
-	result, _ := looksLikeScopeDescriptorContext(context.Background(), value)
-	return result
-}
-
 func looksLikeScopeDescriptorContext(ctx context.Context, value string) (bool, error) {
 	if strings.HasPrefix(value, "./") || strings.HasPrefix(value, "../") || strings.HasPrefix(value, "/") {
 		return false, ctx.Err()
@@ -663,11 +630,6 @@ func looksLikeScopeDescriptorContext(ctx context.Context, value string) (bool, e
 	return space && !slash && !dotAfterSlash, ctx.Err()
 }
 
-func looksLikeWindowsPath(value string) bool {
-	result, _ := looksLikeWindowsPathContext(context.Background(), value)
-	return result
-}
-
 func looksLikeWindowsPathContext(ctx context.Context, value string) (bool, error) {
 	for index := range value {
 		if index%(64<<10) == 0 {
@@ -683,11 +645,6 @@ func looksLikeWindowsPathContext(ctx context.Context, value string) (bool, error
 		(value[0] >= 'A' && value[0] <= 'Z' || value[0] >= 'a' && value[0] <= 'z') &&
 		value[1] == ':' &&
 		(len(value) == 2 || value[2] == '/' || value[2] == '\\'), ctx.Err()
-}
-
-func looksURLLike(value string) bool {
-	result, _ := looksURLLikeContext(context.Background(), value)
-	return result
 }
 
 func looksURLLikeContext(ctx context.Context, value string) (bool, error) {
@@ -726,11 +683,6 @@ func looksURLLikeContext(ctx context.Context, value string) (bool, error) {
 	return true, ctx.Err()
 }
 
-func hasMalformedPercentEscape(value string) bool {
-	result, _ := hasMalformedPercentEscapeContext(context.Background(), value)
-	return result
-}
-
 func hasMalformedPercentEscapeContext(ctx context.Context, value string) (bool, error) {
 	for index := 0; index < len(value); index++ {
 		if index%(64<<10) == 0 {
@@ -753,11 +705,6 @@ func isHexDigit(value byte) bool {
 	return value >= '0' && value <= '9' ||
 		value >= 'A' && value <= 'F' ||
 		value >= 'a' && value <= 'f'
-}
-
-func isExplicitURL(value string, sourceResource bool) bool {
-	result, _ := isExplicitURLContext(context.Background(), value, sourceResource)
-	return result
 }
 
 func isExplicitURLContext(ctx context.Context, value string, sourceResource bool) (bool, error) {

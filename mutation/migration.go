@@ -1584,11 +1584,6 @@ func migrationPostCommitContext(ctx context.Context) context.Context {
 	return context.WithoutCancel(ctx)
 }
 
-func equalMigrationCommitReceipts(left, right store.CommitReceipt) bool {
-	equal, _ := equalMigrationCommitReceiptsContext(context.Background(), left, right)
-	return equal
-}
-
 func equalMigrationCommitReceiptsContext(ctx context.Context, left, right store.CommitReceipt) (bool, error) {
 	if err := ctx.Err(); err != nil {
 		return false, err
@@ -1706,11 +1701,6 @@ func equalMigrationReceiptStringContext(ctx context.Context, left, right string)
 	}
 	order, err := compareStringsContext(ctx, left, right)
 	return order == 0, err
-}
-
-func equalMigrationFileChanges(left, right []store.FileChange) bool {
-	equal, _ := equalMigrationFileChangesContext(context.Background(), left, right)
-	return equal
 }
 
 func equalMigrationFileChangesContext(ctx context.Context, left, right []store.FileChange) (bool, error) {

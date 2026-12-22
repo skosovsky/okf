@@ -7,7 +7,6 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
-	"unicode/utf8"
 
 	"github.com/skosovsky/okf/internal/documentlayout"
 	"github.com/skosovsky/okf/internal/markdownlimit"
@@ -1351,15 +1350,4 @@ func unionSpan(left, right Span) Span {
 		return left
 	}
 	return Span{Start: min(left.Start, right.Start), End: max(left.End, right.End)}
-}
-
-func firstInvalidUTF8(source []byte) int {
-	for offset := 0; offset < len(source); {
-		_, size := utf8.DecodeRune(source[offset:])
-		if size == 1 && source[offset] >= utf8.RuneSelf {
-			return offset
-		}
-		offset += size
-	}
-	return len(source)
 }

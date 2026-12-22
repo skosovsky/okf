@@ -749,30 +749,6 @@ func (s *Store) authenticateReceiptPruneBinding(ctx context.Context, record dire
 	return key, target, claimed, nil
 }
 
-func (s *Store) restoreForeignClaim(key artifactClaimKey, foreign fs.FileInfo, wantDir bool) error {
-	if err := s.runDescriptorBarrier("claim_before_restore"); err != nil {
-		return err
-	}
-	if wantDir {
-		_, err := s.fdRenameOwnedNoReplace(key.claimPath(), key.Path, foreign, true)
-		if err != nil {
-			return errors.Join(errArtifactClaimConflict, err)
-		}
-	} else {
-		if err := s.fdLinkOwnedNoReplace(key.claimPath(), key.Path, foreign); err != nil {
-			return errors.Join(errArtifactClaimConflict, err)
-		}
-		if err := s.syncDirAt(path.Dir(key.Path)); err != nil {
-			return err
-		}
-		removed, err := s.fdRemoveClaimOwned(claimZonePath(key.claimPath()), foreign, false)
-		if err != nil || !removed {
-			return errors.Join(errArtifactClaimConflict, err)
-		}
-	}
-	return errors.Join(s.syncDirAt(path.Dir(key.Path)), s.syncDirAt(claimDirectory), errArtifactClaimConflict)
-}
-
 // prepareOwnedClaim is the live-attempt half of owned deletion. It may create
 // proof only from the caller's pinned inode and publishes the canonical name
 // into the trusted claim namespace with NOREPLACE.

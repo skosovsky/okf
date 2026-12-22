@@ -39,14 +39,6 @@ func (c *migrationPhaseCheckpointContext) Err() error {
 	return c.Context.Err()
 }
 
-type migrationDirectCheckpointContext struct {
-	context.Context
-	function  string
-	remaining int
-	matches   int
-	canceled  bool
-}
-
 type migrationCheckpointSite struct {
 	direct string
 	line   int
@@ -153,57 +145,6 @@ func (c *migrationCheckpointTraceContext) Err() error {
 	direct, stack := migrationCheckpointStack(3)
 	if migrationCheckpointSiteMatches(migrationCheckpointSite{direct: c.direct, chain: c.chain}, direct, stack) {
 		c.lines = append(c.lines, direct.Line)
-	}
-	return c.Context.Err()
-}
-
-func (c *migrationDirectCheckpointContext) Err() error {
-	if c.canceled {
-		return context.Canceled
-	}
-	callers := make([]uintptr, 24)
-	count := runtime.Callers(2, callers)
-	frames := runtime.CallersFrames(callers[:count])
-	frame, _ := frames.Next()
-	if strings.HasSuffix(frame.Function, c.function) {
-		c.matches++
-		if c.matches >= c.remaining {
-			c.canceled = true
-			return context.Canceled
-		}
-	}
-	return c.Context.Err()
-}
-
-type migrationNestedCheckpointContext struct {
-	context.Context
-	direct    string
-	outer     string
-	remaining int
-	matches   int
-	canceled  bool
-}
-
-func (c *migrationNestedCheckpointContext) Err() error {
-	if c.canceled {
-		return context.Canceled
-	}
-	callers := make([]uintptr, 24)
-	count := runtime.Callers(2, callers)
-	frames := runtime.CallersFrames(callers[:count])
-	frame, more := frames.Next()
-	direct := strings.HasSuffix(frame.Function, c.direct)
-	outer := false
-	for more {
-		frame, more = frames.Next()
-		outer = outer || strings.HasSuffix(frame.Function, c.outer)
-	}
-	if direct && outer {
-		c.matches++
-		if c.matches >= c.remaining {
-			c.canceled = true
-			return context.Canceled
-		}
 	}
 	return c.Context.Err()
 }

@@ -37,18 +37,6 @@ func (spool *transactionalGraphSpool) Write(data []byte) (int, error) {
 	return len(data), nil
 }
 
-func writeString(w io.Writer, text string) error {
-	return writeStringContext(context.Background(), w, text)
-}
-
-func writef(w io.Writer, format string, args ...any) error {
-	return writefContext(context.Background(), w, format, args...)
-}
-
-func writeln(w io.Writer, text string) error {
-	return writelnContext(context.Background(), w, text)
-}
-
 func writefContext(ctx context.Context, w io.Writer, format string, args ...any) error {
 	if err := checkGraphContext(ctx); err != nil {
 		return err

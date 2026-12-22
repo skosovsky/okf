@@ -2123,14 +2123,6 @@ func verifyRestoredIndexDestination(destination *indexDestination, restoreInfo o
 	return nil
 }
 
-func rollbackIndexDestinations(destinations []*indexDestination, hooks indexPublishHooks) error {
-	var rollbackErr error
-	for index := len(destinations) - 1; index >= 0; index-- {
-		rollbackErr = errors.Join(rollbackErr, rollbackIndexDestination(destinations[index], hooks))
-	}
-	return rollbackErr
-}
-
 func rollbackIndexDestination(destination *indexDestination, hooks indexPublishHooks) error {
 	if !destination.published {
 		return restoreUnpublishedIndexDestination(destination, hooks)
@@ -2472,10 +2464,6 @@ func ensureVerifiedIndexRecoveryBackup(
 
 func indexBackupRelativePath(destination *indexDestination) string {
 	return pathJoin(destination.directory, destination.backup)
-}
-
-func indexBackupNameFor(relative string, mode fs.FileMode, data []byte, slot int) string {
-	return indexArtifactNameFor(indexArtifactBackup, relative, mode, data, slot)
 }
 
 func indexArtifactNameFor(

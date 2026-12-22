@@ -444,11 +444,6 @@ func validateProofRefsContext(ctx context.Context, values []bundle.RelationRef) 
 	return ctx.Err()
 }
 
-func compareMigrationRelationRef(left, right bundle.RelationRef) int {
-	order, _ := compareMigrationRelationRefContext(context.Background(), left, right)
-	return order
-}
-
 func compareMigrationRelationRefContext(ctx context.Context, left, right bundle.RelationRef) (int, error) {
 	if err := ctx.Err(); err != nil {
 		return 0, err
