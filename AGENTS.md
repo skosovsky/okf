@@ -11,12 +11,12 @@ Go-библиотека и инструменты для работы с баз�
 - fixtures/ — контрактные данные. docs/ — [карта и задачи](docs/README.md).
 
 ## Команды
-Работай из корня полного клона с историей v0.3.0. Сначала прочитай ближайший AGENTS.md. На новом месте выполни make setup, затем make check.
+Работай из корня репозитория. Сначала прочитай ближайший AGENTS.md. На новом месте выполни make setup, затем make check.
 - Установка — make setup. Сборка пяти программ в bin/ — make build.
 - Запуск проверки базы knowledge/ — make run. Справка после сборки — bin/okf -h.
 - Тесты — make test. Линтер — make lint. Форматирование — make fmt.
 - Перед коммитом — make check. Дополнительно make integration (race и Node, нужен C-компилятор). Отдельно CI проверяет GitHub Action.
-- make lint-full показывает и старые замечания. Обычный lint проверяет gofmt и vet целиком, golangci-lint по изменениям с v0.3.0.
+- make lint проверяет весь модуль через gofmt, go vet и golangci-lint. Для отдельного запуска golangci-lint используй make lint-full.
 
 ## Окружение
 Linux amd64/arm64, Bash, Make, Git, curl, tar, CA, Node 18+. Установка Go 1.27.5 и golangci-lint 2.14.0 локальная. На macOS заранее поставь Go 1.27.5. Опции кэша в .env.example. Внешних сервисов и ключей для check нет.

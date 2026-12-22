@@ -11,10 +11,9 @@ build:
 	go build -o bin/ ./cmd/...
 test:
 	go test -timeout=25m ./...
-lint:
+lint: lint-full
 	go vet ./...
 	@git ls-files -z -co --exclude-standard '*.go' | xargs -0 gofmt -l > .tools/unformatted && { test ! -s .tools/unformatted || { cat .tools/unformatted; exit 1; }; }
-	.tools/golangci-lint run ./...
 fmt:
 	git ls-files -z -co --exclude-standard '*.go' | xargs -0 gofmt -w
 run:
@@ -26,7 +25,7 @@ integration:
 
 .PHONY: lint-full
 lint-full:
-	.tools/golangci-lint run --new-from-rev= ./...
+	.tools/golangci-lint run ./...
 
 .PHONY: release patch
 release:
