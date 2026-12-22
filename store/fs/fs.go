@@ -912,7 +912,7 @@ func (r replaceReplay) validation() (validator.Report, error) {
 	}
 	report := validator.Report{ScannedFiles: r.Validation.ScannedFiles, Diagnostics: make([]validator.Diagnostic, len(r.Validation.Diagnostics))}
 	for i, d := range r.Validation.Diagnostics {
-		severity := validator.SeverityError
+		var severity validator.Severity
 		switch d.Severity {
 		case "ERROR":
 			severity = validator.SeverityError
@@ -4406,7 +4406,6 @@ func (s *Store) cleanupScratchAttempt(key artifactClaimKey, name string, owned, 
 			if removeErr := compensation.removePartialBinding(currentBinding); removeErr != nil {
 				return removeErr
 			}
-			binding = nil
 		}
 		if witness == nil {
 			var prepareErr error
@@ -4902,9 +4901,8 @@ func (s *Store) cleanupOrphanStages(ctx context.Context) error {
 		if keyErr != nil {
 			return keyErr
 		}
-		payloadDir := path.Join(root, entry.Name(), "payload")
+		payloadDir := path.Join(stageDir, "payload")
 		pd, err := openPinnedMetadataDir(s.rootFD, payloadDir)
-		stageDir = path.Dir(payloadDir)
 		// A crash may have happened after payload rmdir but before the parent
 		// fsync. That is an expected partial cleanup state, not corruption.
 		if errors.Is(err, os.ErrNotExist) {

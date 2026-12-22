@@ -684,7 +684,7 @@ func inspectAncestorIndex(
 			documentConflict("ancestor root index observation changed during discovery", err)
 	}
 	document, parseErr := parseRootIndexVersionProbeContext(ctx, string(data), "")
-	state := VersionDeclarationState{Valid: true}
+	var state VersionDeclarationState
 	if parseErr != nil {
 		if ctxErr := ctx.Err(); ctxErr != nil {
 			return documentAbsoluteIndexGuard{}, VersionDeclarationState{}, ctxErr

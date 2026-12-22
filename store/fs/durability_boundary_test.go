@@ -439,6 +439,9 @@ func TestPreBoundaryCleanupPreservesForeignPrivateArtifactInodes(t *testing.T) {
 			var afterBytes []byte
 			if len(foreignBytes) != 0 {
 				afterBytes, err = os.ReadFile(filepath.Join(root, filepath.FromSlash(foreignName)))
+				if err != nil {
+					t.Fatal(err)
+				}
 			}
 			raw, rawErr := readVisibleRoot(context.Background(), s.rootFD)
 

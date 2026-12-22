@@ -28,7 +28,6 @@ func TestSemanticRefsLargeMarkdownFrontmatterDoesNotAllocateDocumentCopies(t *te
 	if err != nil {
 		t.Fatal(err)
 	}
-	document = nil
 	runtime.GC()
 	var before runtime.MemStats
 	runtime.ReadMemStats(&before)

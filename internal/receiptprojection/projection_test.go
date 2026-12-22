@@ -271,7 +271,6 @@ func TestDerive_LargeCapturedPayloadDoesNotAllocateCorpusCopies(t *testing.T) {
 	payload := bytes.Repeat([]byte{0x5a}, payloadSize)
 	base := loadProjectionBundle(t, projectionSource{"large.asset": payload})
 	target := loadProjectionBundle(t, projectionSource{"large.asset": payload})
-	payload = nil
 	runtime.GC()
 	var before runtime.MemStats
 	runtime.ReadMemStats(&before)
@@ -305,7 +304,6 @@ func TestDerive_LargeMarkdownFrontmatterDoesNotAllocateDocumentCopies(t *testing
 	document = append(document, "\n---\nBody\n"...)
 	base := loadProjectionBundle(t, projectionSource{"large.md": document})
 	target := loadProjectionBundle(t, projectionSource{"large.md": document})
-	document = nil
 	runtime.GC()
 	var before runtime.MemStats
 	runtime.ReadMemStats(&before)

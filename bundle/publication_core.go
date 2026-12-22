@@ -1226,7 +1226,6 @@ func guardedInstallPublicationLeaf(
 	if err := parent.Link(stageName, leaf); err != nil {
 		return false, err
 	}
-	installed = true
 	convergence := context.WithoutCancel(ctx)
 	if hooks.afterInstall != nil {
 		if err := runPublicationBarrier(hooks, hooks.afterInstall); err != nil {
@@ -1316,7 +1315,6 @@ func guardedConsumePublicationInstallLeaf(
 	if err := renamePublicationNoReplace(parent, installName, leaf); err != nil {
 		return false, err
 	}
-	installed = true
 	convergence := context.WithoutCancel(ctx)
 	operationCtx = convergence
 	if hooks.afterInstall != nil {
@@ -1484,7 +1482,6 @@ func guardedRemovePublicationFileWithIdentityDigest(
 	if err := renamePublicationNoReplace(parent, physicalName, privateClaim); err != nil {
 		return false, err
 	}
-	removed = true
 	convergence := context.WithoutCancel(ctx)
 	claimed, captureErr := capturePublicationFile(convergence, parent, privateClaim)
 	if captureErr != nil {
@@ -1515,7 +1512,6 @@ func guardedRemovePublicationFileWithIdentityDigest(
 		if err := parent.Link(privateClaim, physicalName); err != nil {
 			return true, publicationConflict("foreign artifact could not be restored", err)
 		}
-		removed = false
 		if err := verifyPublicationFile(convergence, parent, physicalName, claimed, true); err != nil {
 			return false, publicationConflict("restored foreign artifact is not exact", err)
 		}

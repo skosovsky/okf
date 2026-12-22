@@ -359,8 +359,8 @@ func (s *planState) setBundleVersion(op store.SetBundleVersion, operationName st
 	if err != nil {
 		return invalid("missing_root_index", nil, errors.New("root index.md does not exist"))
 	}
-	updated, err := appendBytesContext(s.ctx, nil, data)
-	if err != nil {
+	var updated []byte
+	if err := s.ctx.Err(); err != nil {
 		return err
 	}
 	if documentlayout.HasOpeningDelimiter(data) {

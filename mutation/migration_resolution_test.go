@@ -220,7 +220,7 @@ func TestResolveMigrationSource_ContextErrorsBeforeTerminalReturnExactZero(t *te
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
 			// Arrange.
-			ctx := context.Context(context.Background())
+			var ctx context.Context
 			if test.context != nil {
 				ctx = test.context()
 			} else {

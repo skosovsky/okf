@@ -31,8 +31,7 @@ func TestAvailableSemanticRefsUsesDeterministicDefensiveProjection(t *testing.T)
 		t.Fatal(err)
 	}
 	got := semanticRefStrings(first)
-	first[0] = bundle.RelationRef{}
-	first = append(first, bundle.RelationRef{})
+	clear(first)
 	second, secondErr := availableSemanticRefsFromBundle(context.Background(), loaded)
 
 	// Assert.

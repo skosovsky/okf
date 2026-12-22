@@ -759,12 +759,6 @@ func sequenceIdentityContext(ctx context.Context, value yamlRenderValue, route s
 				}
 				identity.fields = append(identity.fields, yamlSelector(key, cloned))
 			}
-			if identity.kind == route {
-				canonical, err := sequenceIdentityCanonicalContext(ctx, identity)
-				identity.canonical = canonical
-				identity.canonicalDigest, err = stringFingerprintContext(ctx, canonical)
-				return identity, err
-			}
 		}
 	}
 	if identity.kind == "" {

@@ -115,7 +115,7 @@ func desiredIndexes(ctx context.Context, snapshot store.Snapshot, active []Candi
 			if depth > 0 {
 				indexPath = strings.Join(segments[:depth], "/") + "/index.md"
 			}
-			entry := indexEntry{}
+			var entry indexEntry
 			if depth == len(segments)-1 {
 				entry = indexEntry{Target: segments[depth] + ".md", Title: c.Title, Description: c.Description}
 			} else {
