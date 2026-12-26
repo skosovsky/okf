@@ -10,7 +10,7 @@ permalink: /toolkit/
 
 # Work with project knowledge {#page-top}
 
-This guide covers everyday operations: create a bundle, validate it, find a rule, prepare ordinary Markdown, and inspect links. Run from the checkout root; you need Git and Go 1.25.5 or newer.
+Start at the root of an [OKF checkout]({{ '/quickstart/' | relative_url }}#prerequisites). Use Go 1.25.5 or newer and a POSIX shell. All examples use a temporary directory in the same session.
 
 ## Create a bundle {#create}
 
@@ -31,26 +31,26 @@ cp -R examples/project-knowledge/en "$work_dir/knowledge"
 ## Validate, search, and open {#read}
 
 ```sh
-"$work_dir/okf" validate --path "$work_dir/knowledge" --spec auto --strict --check-links --check-orphans --max-warnings=0
-"$work_dir/okf" search "$work_dir/knowledge" --query "delivery operator" --limit 5
-"$work_dir/okf" view "$work_dir/knowledge" --output "$work_dir/knowledge.html" --lang en
+"$work_dir/okf" validate --path "$work_dir/knowledge" --spec auto --strict --check-links --check-orphans --as-of 2026-11-27 --max-warnings=1
+"$work_dir/okf" search "$work_dir/knowledge" --query "48 hours operator" --limit 5
+"$work_dir/okf" view "$work_dir/knowledge" --output "$work_dir/knowledge.html" --as-of 2026-11-27 --lang en
 "$work_dir/okf" info "$work_dir/knowledge" --spec auto
-"$work_dir/okf" parse "$work_dir/knowledge/retry-policy.md" --format json
+"$work_dir/okf" parse "$work_dir/knowledge/retry-policy-current.md" --format json
 ```
 
-Expect a clean report, delivery/operator sections, an offline HTML file, a bundle summary, and a parsed note. `search` returns snippets and lines; its score reflects word matches. Words absent from the text in the same language produce no matches.
+Expect `PASS` and one warning. On the example date the previous rule is due for review. Search returns the current rule and its source. Open `knowledge.html` in the temporary folder and follow the source. The last two commands show a bundle summary and the parsed note.
 
 `--spec auto` uses the root declaration and defaults to 0.3. Use `--spec 0.2` to read an undeclared bundle with the older rules. An unknown declaration stays visible and is read on a best-effort basis using 0.3.
 
 ## Prepare existing Markdown {#setup}
 
-`setup` copies selected Markdown into a new bundle. First create two ordinary files in a temporary folder:
+Run the [first block](#create) to set `work_dir` and build the CLI. Create two ordinary notes and preview the plan. Try this example before using your own source folder.
 
 ```sh
 mkdir "$work_dir/team-notes"
 cat > "$work_dir/team-notes/retries.md" <<'EOF'
 # Retry policy
-Retry failed delivery for 24 hours, then involve an operator.
+Retry failed delivery for 48 hours, then involve an operator.
 [Operator steps](operator.md)
 EOF
 cat > "$work_dir/team-notes/operator.md" <<'EOF'
@@ -65,6 +65,11 @@ This is a preview: the target folder has not been created. Expect two documents,
 ```sh
 printf 'Paste the reviewed plan digest: '
 read -r plan_digest
+```
+
+After entering the reviewed digest, run this block to create the new folder, validate it and export HTML.
+
+```sh
 "$work_dir/okf" setup --source "$work_dir/team-notes" --target "$work_dir/imported-knowledge" --type Guide --spec 0.3 --apply --plan-digest "$plan_digest"
 "$work_dir/okf" validate --path "$work_dir/imported-knowledge" --spec 0.3 --strict --check-links --check-orphans --max-warnings=0
 "$work_dir/okf" view "$work_dir/imported-knowledge" --output "$work_dir/imported-knowledge.html" --lang en
@@ -74,9 +79,12 @@ Expect `published=true`, a clean validation report, and two linked documents in 
 
 ## Inspect links and format files {#graph}
 
+Use the [training copy](#create). The impact report shows why a change to the requirements prompts a review of three notes. The last command regenerates the index in the copy.
+
 ```sh
 "$work_dir/okf" graph "$work_dir/knowledge" --format mermaid
-"$work_dir/okf" fmt "$work_dir/knowledge/retry-policy.md"
+"$work_dir/okf" impact "$work_dir/knowledge" --id source-material --depth 2
+"$work_dir/okf" fmt "$work_dir/knowledge/retry-policy-current.md"
 "$work_dir/okf" index "$work_dir/knowledge" --spec auto
 ```
 

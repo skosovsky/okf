@@ -23,7 +23,7 @@ printf '\n' >> "$model_demo/knowledge/models/delivery.ossie.yaml"
 
 ## Архитектура репозитория
 
-[knowledge/](../knowledge/index.md) описывает устройство этого репозитория и ссылается на реальные исходники. Заметки остаются на английском языке. Начните с [Package boundaries](https://skosovsky.github.io/okf/demo/knowledge.html#architecture). [Руководство по чтению и обновлению](../docs/ru/knowledge.md).
+[knowledge/](../knowledge/index.md) описывает устройство этого репозитория и ссылается на реальные исходники. Заметки остаются на английском языке. Начните с [Package boundaries](https://skosovsky.github.io/okf/demo/knowledge.html#architecture). [Руководство по чтению и обновлению](https://skosovsky.github.io/okf/ru/knowledge/).
 
 ## Данные для проверки реализации
 
@@ -34,4 +34,4 @@ printf '\n' >> "$model_demo/knowledge/models/delivery.ossie.yaml"
 - `compat/*`: чтение 0.1, смешанных сведений об источниках и будущих версий.
 - `adversarial/optional-shapes`: неправильные формы необязательных полей.
 
-Эти наборы проверяют реализацию; они не заменяют пользовательское руководство. URL вроде `example.invalid` — условные тестовые адреса. Ресурсы computation, executor и attester — неисполняемые тестовые данные. Для преобразования старых документов используйте [руководство миграции](../docs/ru/migration.md).
+Эти наборы проверяют реализацию; они не заменяют пользовательское руководство. URL вроде `example.invalid` — условные тестовые адреса. Ресурсы computation, executor и attester — неисполняемые тестовые данные. Для преобразования старых документов используйте [руководство миграции](https://skosovsky.github.io/okf/ru/migration/).

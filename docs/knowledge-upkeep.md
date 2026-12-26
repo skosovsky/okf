@@ -10,6 +10,8 @@ permalink: /knowledge-upkeep/
 
 # Review knowledge after a change {#page-top}
 
+Start with the [incoming links example]({{ '/quickstart/' | relative_url }}#impact). For your own files, run `okf impact knowledge --id ID` with the source ID without `.md`. Read each candidate. Check uncited repetitions of the rule separately. To record the decision with `okf-upkeep`, follow the steps below.
+
 When code or requirements change, review related notes. For example, changing delivery from 24 to 48 hours requires updating the source and rule, as in the quickstart. `okf-upkeep` helps record that this review happened.
 
 ## Prerequisites {#prerequisites}

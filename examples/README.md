@@ -23,7 +23,7 @@ printf '\n' >> "$model_demo/knowledge/models/delivery.ossie.yaml"
 
 ## Repository architecture
 
-[knowledge/](../knowledge/index.md) describes this repository and cites real sources. Notes remain in English. Start with [Package boundaries](https://skosovsky.github.io/okf/demo/knowledge.html#architecture). [Reading and upkeep guide](../docs/knowledge.md).
+[knowledge/](../knowledge/index.md) describes this repository and cites real sources. Notes remain in English. Start with [Package boundaries](https://skosovsky.github.io/okf/demo/knowledge.html#architecture). [Reading and upkeep guide](https://skosovsky.github.io/okf/knowledge/).
 
 ## Implementation test data
 
@@ -34,4 +34,4 @@ printf '\n' >> "$model_demo/knowledge/models/delivery.ossie.yaml"
 - `compat/*`: 0.1, mixed provenance, and future-version reading.
 - `adversarial/optional-shapes`: malformed optional fields.
 
-These fixtures test the implementation rather than replace the user guide. URLs such as `example.invalid` are synthetic test addresses. Computation, executor, and attester resources are inert test data. For old documents use the [migration guide](../docs/migration.md).
+These fixtures test the implementation rather than replace the user guide. URLs such as `example.invalid` are synthetic test addresses. Computation, executor, and attester resources are inert test data. For old documents use the [migration guide](https://skosovsky.github.io/okf/migration/).

@@ -59,6 +59,8 @@ printf '%s\n' "$demo_dir/my-knowledge.html"
 
 ## Какие ещё заметки перепроверить {#impact}
 
+Если вы открыли этот раздел по ссылке, сначала [соберите CLI и скопируйте пример](#prerequisites). В той же оболочке найдите все заметки, которые ссылаются на требования через одно или два звена.
+
 ```sh
 "$demo_dir/okf" impact "$demo_dir/my-knowledge" --id source-material --depth 2
 ```

@@ -8,7 +8,7 @@ permalink: /ru/reference/
 
 # Справочник OKF {#page-top}
 
-Здесь собраны точные правила команд, библиотек и MCP. Начните с [первого запуска]({{ "/ru/quickstart/" | relative_url }}), если хотите попробовать OKF; этот раздел нужен для проверки деталей и ограничений.
+Найдите [команду CLI](#cli), [инструмент MCP](#mcp) или [пакет Go](#go). Для нового проекта начните с [первого запуска]({{ "/ru/quickstart/" | relative_url }}). Поиск по `/` работает и по именам флагов.
 
 - [Формат и выбор версии](#versions)
 - [Установка и первые файлы](#installation)
@@ -49,13 +49,20 @@ permalink: /ru/reference/
 
 ## Установка и первые файлы {#installation}
 
+Установите CLI и, если он нужен, MCP-сервер. Нужен Go 1.25.5 или новее.
+
 ```sh
 go install github.com/skosovsky/okf/cmd/okf@latest
 go install github.com/skosovsky/okf/cmd/okf-mcp@latest
-okf version
+```
+
+Проверьте, что каталог из `go env GOBIN` входит в `PATH`. Если переменная пуста, используйте `$(go env GOPATH)/bin`. Создайте учебный набор во временной папке.
+
+```sh
 okf version --json
-okf init ./my-knowledge
-okf validate --path ./my-knowledge --spec auto
+okf_demo=$(mktemp -d)
+okf init "$okf_demo/my-knowledge"
+okf validate --path "$okf_demo/my-knowledge" --spec auto
 ```
 
 `init` требует отсутствующий каталог с существующим родителем. Команда не перезаписывает существующий файл, каталог или символическую ссылку. См. [контракт создания набора](https://github.com/skosovsky/okf/blob/main/docs/contracts/cli-init.md) (оригинал на английском). Для формата 0.3, выбранного по умолчанию, метаданные набора задаются флагами `--title`, `--description` и `--license`. Для создания набора 0.2 передайте `--spec 0.2`.
@@ -142,19 +149,26 @@ type: Unknown Producer Type
 | `version` | Показать версию программы и поддерживаемые версии документов. |
 | `help` | Показать справку CLI. |
 
+Команды ниже только читают файлы. Нужны [клон репозитория]({{ '/ru/quickstart/' | relative_url }}#prerequisites) и [установленный CLI](#installation).
+
 ```sh
-okf search ./knowledge --query "срок повтора" --limit 5 --json
-okf setup --source ./notes --target ./prepared-knowledge --type Note --json
-okf validate --path ./knowledge --spec auto --strict --as-of 2026-07-29
-okf validate --path ./knowledge --check-links --check-orphans
+notes=examples/project-knowledge/ru
+okf search "$notes" --query "48 часов оператор" --limit 5 --json
+okf validate --path "$notes" --spec 0.3 --strict --check-links --check-orphans --as-of 2026-11-27 --max-warnings=1
+okf info "$notes" --spec auto
+okf parse "$notes/retry-policy-current.md" --format json
+okf fmt "$notes/retry-policy-current.md"
+okf graph "$notes" --format mermaid
+```
+
+**Запись файлов.** `okf fmt -w` меняет исходный файл, `okf index` обновляет индексы. Сначала [попробуйте на копии]({{ '/ru/toolkit/' | relative_url }}#graph). Для новых файлов доступны [предпросмотр импорта]({{ '/ru/toolkit/' | relative_url }}#setup) и [выгрузка HTML]({{ '/ru/quickstart/' | relative_url }}#validate).
+
+Для проектов на специальном профиле времени OKF 0.2 с часовым смещением используйте `--temporal-profile instant-0b87c52`. Пример проверки для папки `knowledge/` с этим профилем приведён ниже. Это отдельная конфигурация.
+
+```sh
 okf validate --path ./knowledge --spec 0.2 --strict --temporal-profile instant-0b87c52 --as-of 2026-09-23T11:00:00Z
-okf info ./knowledge --spec auto --as-of 2026-07-29
 okf parse ./knowledge/minimal.md --temporal-profile instant-0b87c52 --as-of 2026-09-23T11:00:00Z --format json
-okf fmt ./knowledge/minimal.md
-okf fmt ./knowledge/minimal.md -w
-okf index ./knowledge --spec auto
 okf graph ./knowledge --profile skosovsky/okf-v0.2-instant --format ntriples --as-of 2026-09-23T11:00:00Z
-okf view ./knowledge --output ./knowledge.html --lang ru
 ```
 
 Для воспроизводимой оценки устаревания явно задавайте `--as-of`. Разбор, форматирование, индексация и построение графа не мигрируют происхождение данных, не добавляют автора или время, не создают проверки и не повышают `okf_version`. Неизвестные данные сохраняются без потерь в поддерживаемых изменениях, опирающихся на парсер. Законченные сценарии приведены в [руководстве по инструментам]({{ '/ru/toolkit/' | relative_url }}).
@@ -207,6 +221,8 @@ if !report.IsConformant() {
 ```sh
 okf impact examples/project-knowledge/ru --id source-material --depth 2 --limit 20 --json
 ```
+
+В MCP передайте абсолютный `bundle_path`, `concept_id`, `depth` и `limit` инструменту [`get_impact`]({{ '/ru/getting-started-mcp/' | relative_url }}#diagnostics). Для этого примера в `items` будут две прямые ссылки и одна цепочка из двух шагов.
 
 Читайте `chain` от найденной заметки к изменённой. Для каждого перехода указано поле OKF 0.3, например `sources[0].resource`, тип объявленной связи или ссылка Markdown. Обход учитывает только существующие заметки. Ссылка даёт повод проверить текст. Команда не устанавливает причинность и не находит неявные зависимости.
 
@@ -445,9 +461,11 @@ okf temporal-upgrade ./knowledge --id temporal-2026-09 --actor human:reviewer --
 
 ## Проверки при разработке {#development}
 
+Для разработки нужны Go 1.27.5, Node.js 18+, Bash, Make и Git. На Linux `make setup` ставит закреплённые версии Go и линтера. Подробности, включая контейнеры под root, в [AGENTS.md](https://github.com/skosovsky/okf/blob/main/AGENTS.md).
+
 ```sh
-go test ./...
-go vet ./...
+make setup
+make check
 git diff --check
 node scripts/update-skills-lock.mjs --check
 node scripts/check-skill-package.mjs

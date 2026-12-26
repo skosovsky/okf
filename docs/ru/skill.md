@@ -18,6 +18,8 @@ permalink: /ru/skill/
 
 ## Установка в проект {#install}
 
+Запустите из корня [клона]({{ '/ru/quickstart/' | relative_url }}#prerequisites). В любом клиенте с поддержкой навыков переносите каталог `skills/open-knowledge-format` целиком, включая `references/`. Ниже показан пример для Codex CLI.
+
 ```sh
 codex --version
 repo_root=$(pwd)
@@ -31,7 +33,7 @@ cd "$skill_demo_dir"
 codex
 ```
 
-Выполняйте команды из корня клона; переменная `repo_root` хранит путь для возврата. Копируйте весь каталог навыка: его ссылки ведут на вложенные инструкции и спецификацию. В Codex откройте список навыков через `/skills` и найдите `open-knowledge-format`. Если его нет, начните новую сессию из `skill_demo_dir` и проверьте `.agents/skills/open-knowledge-format/SKILL.md`.
+После выхода можно вернуться в клон командой `cd "$repo_root"`. В Codex откройте список навыков через `/skills` и найдите `open-knowledge-format`. Если его нет, начните новую сессию из `skill_demo_dir` и проверьте `.agents/skills/open-knowledge-format/SKILL.md`.
 
 ## Первое применение {#use}
 

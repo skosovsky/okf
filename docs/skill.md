@@ -18,6 +18,8 @@ You need the OKF checkout, Go 1.25.5 or newer, and an authenticated Codex CLI su
 
 ## Install into a project {#install}
 
+Start at the root of the [checkout]({{ '/quickstart/' | relative_url }}#prerequisites). For any client that supports skills, copy the whole `skills/open-knowledge-format` directory including `references/`. This example uses Codex CLI.
+
 ```sh
 codex --version
 repo_root=$(pwd)
@@ -31,7 +33,7 @@ cd "$skill_demo_dir"
 codex
 ```
 
-Run from the checkout root; `repo_root` stores the path for returning later. Copy the whole skill directory: its references point to nested instructions and the specification. In Codex, open `/skills` and find `open-knowledge-format`. If it is missing, start a fresh session from `skill_demo_dir` and check `.agents/skills/open-knowledge-format/SKILL.md`.
+Use `cd "$repo_root"` after exiting to return to the checkout. In Codex, open `/skills` and find `open-knowledge-format`. If it is missing, start a fresh session from `skill_demo_dir` and check `.agents/skills/open-knowledge-format/SKILL.md`.
 
 ## First use {#use}
 

@@ -8,7 +8,7 @@ permalink: /reference/
 
 # OKF reference {#page-top}
 
-This page collects exact command, library and MCP rules. Start with the [quickstart]({{ "/quickstart/" | relative_url }}) to try OKF; use this reference to check details and limits.
+Jump to a [CLI command](#cli), an [MCP tool](#mcp) or a [Go package](#go). For a new project try the [quickstart]({{ "/quickstart/" | relative_url }}). Press `/` to search for a flag by name.
 
 - [Format and version selection](#versions)
 - [Installation and first files](#installation)
@@ -49,13 +49,20 @@ Write `okf_version` only in root `index.md`. Two pinned upstream revisions both 
 
 ## Installation and first files {#installation}
 
+Install the CLI and, if needed, the MCP server. Use Go 1.25.5 or newer.
+
 ```sh
 go install github.com/skosovsky/okf/cmd/okf@latest
 go install github.com/skosovsky/okf/cmd/okf-mcp@latest
-okf version
+```
+
+Check that the directory printed by `go env GOBIN` is on your `PATH`. If empty, use `$(go env GOPATH)/bin`. Create a training bundle in a temporary folder.
+
+```sh
 okf version --json
-okf init ./my-knowledge
-okf validate --path ./my-knowledge --spec auto
+okf_demo=$(mktemp -d)
+okf init "$okf_demo/my-knowledge"
+okf validate --path "$okf_demo/my-knowledge" --spec auto
 ```
 
 `init` requires an absent directory with an existing parent. It never overwrites an existing file, directory or symlink. See the [init contract](https://github.com/skosovsky/okf/blob/main/docs/contracts/cli-init.md). Pass optional `--title`, `--description`, and `--license` to set root metadata in the default 0.3 format. Use `--spec 0.2` to create a 0.2 bundle.
@@ -142,19 +149,26 @@ Parser-owned Markdown processing has separate **16 MiB** limits for a complete d
 | `version` | Report program and supported document versions. |
 | `help` | Show CLI help. |
 
+These commands only read the example files. Use a [checkout]({{ '/quickstart/' | relative_url }}#prerequisites) and the [installed CLI](#installation).
+
 ```sh
-okf search ./knowledge --query "retry deadline" --limit 5 --json
-okf setup --source ./notes --target ./prepared-knowledge --type Note --json
-okf validate --path ./knowledge --spec auto --strict --as-of 2026-07-29
-okf validate --path ./knowledge --check-links --check-orphans
+notes=examples/project-knowledge/en
+okf search "$notes" --query "48 hours operator" --limit 5 --json
+okf validate --path "$notes" --spec 0.3 --strict --check-links --check-orphans --as-of 2026-11-27 --max-warnings=1
+okf info "$notes" --spec auto
+okf parse "$notes/retry-policy-current.md" --format json
+okf fmt "$notes/retry-policy-current.md"
+okf graph "$notes" --format mermaid
+```
+
+**Writing files.** `okf fmt -w` modifies a file and `okf index` updates indexes. [Try them on a copy]({{ '/toolkit/' | relative_url }}#graph) first. See also the [import preview]({{ '/toolkit/' | relative_url }}#setup) and [HTML export]({{ '/quickstart/' | relative_url }}#validate).
+
+For an OKF 0.2 folder using the offset-based time profile, use `--temporal-profile instant-0b87c52`. These commands assume you have such a folder named `knowledge/` with a `minimal.md` concept.
+
+```sh
 okf validate --path ./knowledge --spec 0.2 --strict --temporal-profile instant-0b87c52 --as-of 2026-09-23T11:00:00Z
-okf info ./knowledge --spec auto --as-of 2026-07-29
 okf parse ./knowledge/minimal.md --temporal-profile instant-0b87c52 --as-of 2026-09-23T11:00:00Z --format json
-okf fmt ./knowledge/minimal.md
-okf fmt ./knowledge/minimal.md -w
-okf index ./knowledge --spec auto
 okf graph ./knowledge --profile skosovsky/okf-v0.2-instant --format ntriples --as-of 2026-09-23T11:00:00Z
-okf view ./knowledge --output ./knowledge.html --lang en
 ```
 
 Use an explicit `--as-of` for reproducible staleness. Parsing, formatting, indexing and graph projection do not migrate provenance, stamp producers or timestamps, add verification, or bump `okf_version`. Unknown data remains lossless within supported parser-backed changes. See the [toolkit guide]({{ '/toolkit/' | relative_url }}) for complete workflows.
@@ -207,6 +221,8 @@ When a rule changes, start with its exact concept ID. For `guides/payments.md` u
 ```sh
 okf impact examples/project-knowledge/en --id source-material --depth 2 --limit 20 --json
 ```
+
+For MCP, pass the absolute `bundle_path`, `concept_id`, `depth` and `limit` to [`get_impact`]({{ '/getting-started-mcp/' | relative_url }}#diagnostics). This example returns two direct references and one two-hop path in `items`.
 
 Read each `chain` from the candidate back to the changed concept. A hop names an OKF 0.3 path field such as `sources[0].resource`, a declared relation type or a Markdown link. Only existing concepts count. A reference is a reason to review the text. The command cannot establish causality or find undeclared uses.
 
@@ -445,9 +461,11 @@ If MCP is missing, check installed CLI or source-checkout Go commands. If neithe
 
 ## Development checks {#development}
 
+For development use Go 1.27.5, Node.js 18+, Bash, Make and Git. On Linux `make setup` installs the pinned Go version and linter. See [AGENTS.md](https://github.com/skosovsky/okf/blob/main/AGENTS.md) for details including containers running as root.
+
 ```sh
-go test ./...
-go vet ./...
+make setup
+make check
 git diff --check
 node scripts/update-skills-lock.mjs --check
 node scripts/check-skill-package.mjs

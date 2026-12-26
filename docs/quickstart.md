@@ -59,6 +59,8 @@ The historical match comes from `retry-policy.md`. The line `Current replacement
 
 ## Review the other notes {#impact}
 
+Coming here directly? [Build the CLI and copy the example](#prerequisites) first. In the same shell, find notes that point to the requirements through one or two links.
+
 ```sh
 "$demo_dir/okf" impact "$demo_dir/my-knowledge" --id source-material --depth 2
 ```

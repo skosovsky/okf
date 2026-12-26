@@ -1,49 +1,46 @@
-# okf
+# OKF for Go
 
-Project knowledge beside your code, for your team and AI agents.
+Keep project rules and decisions in Markdown. Find the current answer, check its source and see which other notes to review when a requirement changes.
 
-Record a rule in Markdown, cite its source, and let an agent find the answer. The example shows how a delivery deadline moved from 24 to 48 hours.
+[Open the demo](https://skosovsky.github.io/okf/demo/project-en.html#retry-policy-current) · [Guides](https://skosovsky.github.io/okf/documentation/) · [CLI, Go and MCP](https://skosovsky.github.io/okf/reference/) · [Русский](README.ru.md)
 
-[Open the training example](https://skosovsky.github.io/okf/demo/project-en.html#retry-policy-current) · [Try it locally](docs/quickstart.md) · [Русский](README.ru.md)
+## Try it on a real folder
 
-## When to use it
+A fictional team doubled its delivery retry window from 24 to **48 hours**. In the demo, open the source under the current rule. **What to review** shows both rules and the operator procedure that refers to the current one. No installation is needed.
 
-- Find a constraint before changing a service and open its source.
-- Explain an architecture decision together with the material behind it.
-- Review affected knowledge after requirements or code change.
+For the terminal version, use Git, Go 1.25.5 or newer and a POSIX shell. Run this from any folder. The checkout and binary go into a new temporary directory.
 
-## How it works
+```sh
+demo_dir=$(mktemp -d)
+git clone --depth 1 https://github.com/skosovsky/okf.git "$demo_dir/src"
+cd "$demo_dir/src"
+go build -o "$demo_dir/okf" ./cmd/okf
+"$demo_dir/okf" search examples/project-knowledge/en --query "48 hours operator" --limit 5
+"$demo_dir/okf" impact examples/project-knowledge/en --id source-material --depth 2
+```
 
-A knowledge bundle is a folder of Markdown files with YAML metadata and a root `index.md`. Edit the files, keep them in Git, and review them in PRs. OKF adds shared metadata, source links, structural checks, search, and agent tools.
+The search finds `retry-policy-current.md` and its source. The impact report lists three notes. The two-hop path from `operator-handoff` explains why the handoff procedure deserves a second look. [Validate the bundle and export HTML](https://skosovsky.github.io/okf/quickstart/).
 
-Open Knowledge Format is the document specification. This repository is a Go implementation: libraries, the `okf` CLI, `okf-mcp` server, skills, and an offline HTML viewer. New bundles from `init` and `setup` declare 0.3. Auto-reading a bundle without a declaration still uses 0.2. Use `--spec 0.3` to read it as 0.3. The migration guide also covers 0.1.
-
-## Install and get a first result
-
-You need Git and Go **1.25.5 or newer** for the source walkthrough. To install the commands:
+## Install the tools
 
 ```sh
 go install github.com/skosovsky/okf/cmd/okf@latest
 go install github.com/skosovsky/okf/cmd/okf-mcp@latest
-okf version
 ```
 
-If commands are missing, add the `bin` subdirectory of `go env GOPATH` to `PATH`. For a reproducible first run, the [quickstart](docs/quickstart.md) builds from the checkout and copies the training example into a temporary folder. Then run:
+Add the directory printed by `go env GOBIN` to `PATH`. If it is empty, use `$(go env GOPATH)/bin`. Run `okf version --json` to check the program and document versions. Only the CLI is needed for the local walkthrough.
 
-```sh
-okf search examples/project-knowledge/en --query "delivery operator" --limit 5
-```
+## How it works
 
-Open `retry-policy-current.md` and follow its source link to check the 48-hour deadline.
+Open Knowledge Format defines a folder of Markdown files with metadata, links and a root `index.md`. This repository implements the format in Go, with a CLI, stdio MCP server, agent skills and a standalone HTML viewer. You can edit the files directly and review changes in Git.
 
-## What validation means
+New bundles and readers without a version declaration default to OKF 0.3. Use `--spec 0.2` for an older undeclared bundle. See the [migration guide](https://skosovsky.github.io/okf/migration/) before changing the declaration.
 
-The validator checks structure and links. Compare claims with sources. `sources` identifies material, `generated` a known producer, and `verified` an actual check. Successful validation does not create this metadata automatically. Embedded computations require a separately selected and authorized runtime.
+Validation checks structure and links. Compare the claim with the material in `sources` yourself. Record `generated` and `verified` only for known production and review events. The tools do not execute embedded computations or change a note's trust based on a link.
 
 ## Next steps
 
-- [File operations, search, and Markdown preparation](docs/toolkit.md).
-- [Install the agent skill](docs/skill.md) and [connect MCP](docs/getting-started-mcp.md): instructions and tools are connected separately.
-- [Knowledge review after changes](docs/knowledge-upkeep.md).
-- [Commands, Go APIs, and all MCP tools](docs/reference.md).
-- [Examples](examples/README.md) and [current releases](https://github.com/skosovsky/okf/releases).
+- [Prepare existing Markdown](https://skosovsky.github.io/okf/toolkit/#setup) or [connect an agent via MCP](https://skosovsky.github.io/okf/getting-started-mcp/).
+- [Install a skill](https://skosovsky.github.io/okf/skill/) and [review changes](https://skosovsky.github.io/okf/knowledge-upkeep/).
+- [Check a local semantic model](https://skosovsky.github.io/okf/reference/#models) or [validate knowledge in CI](https://skosovsky.github.io/okf/github-action/).
+- [Examples](examples/README.md) · [Releases](https://github.com/skosovsky/okf/releases) · [Contributor setup](AGENTS.md).
