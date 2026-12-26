@@ -1837,6 +1837,10 @@
       "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
     },
     {
+      "path": "docs/decisions/0006-site-review.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
       "path": "docs/decisions/0005-review-impact.md",
       "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
     },
