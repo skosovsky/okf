@@ -17,7 +17,7 @@ lint: lint-full
 fmt:
 	git ls-files -z -co --exclude-standard '*.go' | xargs -0 gofmt -w
 run:
-	go run ./cmd/okf validate --path knowledge --spec auto --strict --check-links --check-orphans --as-of 2026-09-26 --max-warnings=0 --json
+	go run ./cmd/okf validate --path knowledge --spec auto --strict --check-links --check-orphans --as-of 2026-12-26 --max-warnings=0 --json
 integration:
 	go test -race -timeout=25m ./...
 	node --test scripts/check-skill-package.test.mjs

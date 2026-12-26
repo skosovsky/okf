@@ -16,18 +16,18 @@ permalink: /ru/knowledge/
 
 Откройте [корневой индекс](https://github.com/skosovsky/okf/blob/main/knowledge/index.md). Для границы записи перейдите к `mutation` и `store`; для платформ — к `platforms`; для версий — к `versions`. Перед изменением проверьте связанный контракт или Go-файл.
 
-Начальные заметки имеют `status: draft`. Их источники закреплены за ревизией `ed7ddc28cd127682023bd150ee377906b817e099`; позднейшее обновление MCP также использует `0f15ab4091203f11caa7fb0b9e02da47d719a051`. Ссылка на ревизию показывает материал, использованный при написании; актуальность проверяйте по текущему коду.
+Заметки имеют статус `draft`. Откройте [заметку о версиях]({{ '/demo/knowledge.html#versions' | relative_url }}) и посмотрите, какие документы на неё ссылаются. Для версий, пакетов, MCP, графа и выпуска источники указаны на [ревизию 7ebcd84](https://github.com/skosovsky/okf/tree/7ebcd8478339f0f1798e22fa48f7183e8f4fc068). Сама база остаётся примером 0.2. Проверяйте актуальность ссылок по текущему коду.
 
 ## Проверить и посмотреть {#validate}
 
 Из корня репозитория:
 
 ```sh
-go run ./cmd/okf validate --path knowledge --spec auto --strict --check-links --check-orphans --as-of 2026-09-26 --max-warnings=0 --json
-go run ./cmd/okf view knowledge --output /tmp/okf-knowledge-view.html --spec auto --as-of 2026-09-26 --lang ru
+go run ./cmd/okf validate --path knowledge --spec auto --strict --check-links --check-orphans --as-of 2026-12-26 --max-warnings=0 --json
+go run ./cmd/okf view knowledge --output /tmp/okf-knowledge-view.html --spec auto --as-of 2026-12-26 --lang ru
 ```
 
-Ожидайте ноль ошибок и предупреждений, затем HTML с русским интерфейсом и исходными английскими заметками. Дата `2026-09-26` закреплена для воспроизводимого CI; меняйте её вместе с политикой проверки. Команда не загружает внешние источники. HTML сохраняйте вне `knowledge/`; для повторного экспорта выберите новый путь или явно добавьте `--overwrite`.
+Ожидайте ноль ошибок и предупреждений, затем HTML с русским интерфейсом и исходными английскими заметками. Дата `2026-12-26` закреплена для воспроизводимого CI; меняйте её вместе с политикой проверки. Команда не загружает внешние источники. HTML сохраняйте вне `knowledge/`; для повторного экспорта выберите новый путь или явно добавьте `--overwrite`.
 
 ## После изменения {#update}
 

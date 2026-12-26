@@ -16,18 +16,18 @@ permalink: /knowledge/
 
 Open the [root index](https://github.com/skosovsky/okf/blob/main/knowledge/index.md). For the write boundary, read `mutation` and `store`; for platforms, `platforms`; for versions, `versions`. Inspect the linked contract or Go file before making a change.
 
-Initial notes have `status: draft`. Their sources pin revision `ed7ddc28cd127682023bd150ee377906b817e099`; a later MCP update also uses `0f15ab4091203f11caa7fb0b9e02da47d719a051`. A revision link identifies the material used when writing; check current code for present accuracy.
+The notes have `status: draft`. Open [version resolution]({{ '/demo/knowledge.html#versions' | relative_url }}) to see which documents refer to it. The version, package, MCP, graph and release notes cite [revision 7ebcd84](https://github.com/skosovsky/okf/tree/7ebcd8478339f0f1798e22fa48f7183e8f4fc068). The bundle itself remains an OKF 0.2 example. Check the linked material against current code.
 
 ## Validate and view {#validate}
 
 From the repository root:
 
 ```sh
-go run ./cmd/okf validate --path knowledge --spec auto --strict --check-links --check-orphans --as-of 2026-09-26 --max-warnings=0 --json
-go run ./cmd/okf view knowledge --output /tmp/okf-knowledge-view.html --spec auto --as-of 2026-09-26 --lang en
+go run ./cmd/okf validate --path knowledge --spec auto --strict --check-links --check-orphans --as-of 2026-12-26 --max-warnings=0 --json
+go run ./cmd/okf view knowledge --output /tmp/okf-knowledge-view.html --spec auto --as-of 2026-12-26 --lang en
 ```
 
-Expect zero errors and warnings, then HTML with an English interface and the original English notes. `2026-09-26` is fixed for reproducible CI; change it together with the validation policy. The command does not fetch external sources. Store HTML outside `knowledge/`; for another export choose a new path or explicitly add `--overwrite`.
+Expect zero errors and warnings, then HTML with an English interface and the original English notes. `2026-12-26` is fixed for reproducible CI; change it together with the validation policy. The command does not fetch external sources. Store HTML outside `knowledge/`; for another export choose a new path or explicitly add `--overwrite`.
 
 ## After a change {#update}
 

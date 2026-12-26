@@ -5,29 +5,33 @@ description: Which stdio tools expose reading and safe writes.
 status: draft
 sources:
   - id: toolkit
-    resource: https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/toolkit.md
-    title: Toolkit MCP guide
+    resource: https://github.com/skosovsky/okf/blob/7ebcd8478339f0f1798e22fa48f7183e8f4fc068/docs/reference.md
+    title: Toolkit MCP reference
   - id: contracts
-    resource: https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/internal/mcpserver/contracts.go
+    resource: https://github.com/skosovsky/okf/blob/7ebcd8478339f0f1798e22fa48f7183e8f4fc068/internal/mcpserver/contracts.go
     title: MCP tool contracts
   - id: current-tools
-    resource: https://github.com/skosovsky/okf/blob/0f15ab4091203f11caa7fb0b9e02da47d719a051/internal/mcpserver/server.go
+    resource: https://github.com/skosovsky/okf/blob/7ebcd8478339f0f1798e22fa48f7183e8f4fc068/internal/mcpserver/server.go
     title: Current Go MCP tool registration
   - id: query-contract
-    resource: https://github.com/skosovsky/okf/blob/0f15ab4091203f11caa7fb0b9e02da47d719a051/docs/contracts/concept-queries.md
+    resource: https://github.com/skosovsky/okf/blob/7ebcd8478339f0f1798e22fa48f7183e8f4fc068/docs/contracts/concept-queries.md
     title: Current MCP concept query contract
   - id: upgrade-contract
-    resource: https://github.com/skosovsky/okf/blob/0f15ab4091203f11caa7fb0b9e02da47d719a051/internal/mcpserver/contracts/apply_temporal_upgrade.input.schema.json
+    resource: https://github.com/skosovsky/okf/blob/7ebcd8478339f0f1798e22fa48f7183e8f4fc068/internal/mcpserver/contracts/apply_temporal_upgrade.input.schema.json
     title: Current temporal upgrade apply contract
 ---
 
 # Which MCP operation should an agent call?
 
-The stdio server has thirteen tools.[^current-tools] The original five read/write operations (`list_concepts`, `read_concept`, `validate_bundle`, `get_semantic_graph`, `write_concept`) and the preview/apply pairs for concept patches and v0.2 migrations remain available.[^toolkit][^contracts] Two read-only operations add bounded concept search (`search_concepts`) and incoming/outgoing neighbors (`get_neighbors`). Search ranks literal matches in ID and metadata ahead of body matches. Neighbors keep Markdown navigation, typed relations, and provenance source links distinct. Both report truncation and use a declared temporal profile when freshness is requested.[^query-contract] A third preview/apply pair upgrades a pinned bundle from date to instant temporal semantics.[^current-tools][^upgrade-contract] Structured outputs follow checked-in schemas; apply operations require their respective preview evidence.[^contracts][^upgrade-contract]
+The stdio server registers 17 tools.[^current-tools] Include the absolute bundle path in every call. Start with the smallest response that can answer the question.[^toolkit]
+
+- Browse with `list_concepts`. Use `search_concepts` for a literal string in IDs, metadata or body, or `search_sections` for matching sections with source lines. Inspect a match with `read_concept`.[^query-contract][^toolkit]
+- Use `get_neighbors` for nearby links in either direction. When the rule itself changes, `get_impact` returns one shortest incoming [reference path](graph.md) per candidate. Inspect the linked documents before making a decision. Use `get_semantic_graph` for a full projection and `validate_bundle` for structural checks.[^toolkit]
+- For writes, use `write_concept` or the concept patch preview/apply pair. Separate preview/apply pairs support migration to 0.2, migration to 0.3 and a date-to-instant upgrade within 0.2. Apply the reviewed revision and plan evidence. The server checks structured responses against the registered schemas.[^contracts][^upgrade-contract][^toolkit]
 
 Use [Version resolution](versions.md) when selecting a reader contract and [Mutation boundary](mutation.md) for write safety.
 
-[^toolkit]: Toolkit guide, MCP tool list and proof rules.
+[^toolkit]: Toolkit reference, MCP tool list and proof rules.
 [^contracts]: MCP tool schema definitions.
 [^current-tools]: Go server registration at the pinned implementation commit.
 [^query-contract]: Query contract at the pinned implementation commit.

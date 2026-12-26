@@ -31,7 +31,7 @@ steps:
       strict: 'true'
       check-links: 'true'
       check-orphans: 'true'
-      as-of: '2026-09-26'
+      as-of: '2026-12-26'
       max-warnings: '0'
   - if: always() && steps.okf.outputs['report-path'] != ''
     uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -69,7 +69,7 @@ steps:
 ## Сравнить с локальным запуском {#troubleshooting}
 
 ```sh
-go run ./cmd/okf validate --path knowledge --spec auto --strict --check-links --check-orphans --as-of 2026-09-26 --max-warnings 0 --format json
+go run ./cmd/okf validate --path knowledge --spec auto --strict --check-links --check-orphans --as-of 2026-12-26 --max-warnings 0 --format json
 ```
 
 Используйте те же файлы, ревизию программы и флаги. Ошибка проверки всё равно выводит JSON в stdout; операционная ошибка пишет в stderr без JSON. В этом репозитории отдельный процесс CI проверяет `uses: ./` на семи наборах тестовых данных. Полный контракт параметров находится в [action.yml](https://github.com/skosovsky/okf/blob/main/action.yml).

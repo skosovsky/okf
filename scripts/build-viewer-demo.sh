@@ -23,6 +23,6 @@ if [ ! -d "$(dirname -- "$output")" ]; then
 fi
 
 cd "$repo"
-go run ./cmd/okf validate --path knowledge --spec auto --strict --check-links --check-orphans --as-of 2026-09-26 --max-warnings=0
-go run ./cmd/okf view knowledge --output "$output" --spec auto --temporal-profile date-3fcbb9f --as-of 2026-09-26
+go run ./cmd/okf validate --path knowledge --spec auto --strict --check-links --check-orphans --as-of 2026-12-26 --max-warnings=0
+go run ./cmd/okf view knowledge --output "$output" --spec auto --temporal-profile date-3fcbb9f --as-of 2026-12-26
 echo "prepared offline demo: $output"

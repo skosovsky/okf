@@ -7,6 +7,8 @@
 1. cmd/okf передаёт аргументы в internal/okfcli. cmd/okf-mcp обслуживает запросы stdio через internal/mcpserver. JSON Schema инструментов находятся в internal/mcpserver/contracts/.
 2. bundle разбирает документы, ссылки и версии. validator проверяет правила выбранной версии. cmd/okf-action переводит результат проверки в вывод GitHub Actions.
 3. graph строит проекции связей, retrieval ищет документы и разделы, viewer выводит автономный HTML. Примеры входа лежат в examples/, контрактные случаи в fixtures/.
+4. `internal/conceptgraph` перечисляет Markdown-ссылки, поля 0.3 и объявленные отношения. `graph.ImpactContext` обходит входящие ссылки для CLI и MCP. В автономном HTML такой же обход выполняется над экспортированными рёбрами.
+5. `okf check-models` использует контрольные суммы уже прочитанных файлов. Подробности и ограничения приведены в [решении 0005](decisions/0005-review-impact.md).
 
 ## Изменения
 

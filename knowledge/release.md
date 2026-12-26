@@ -5,18 +5,24 @@ description: What CI and a release record must prove.
 status: draft
 sources:
   - id: release
-    resource: https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/release-engineering.md
+    resource: https://github.com/skosovsky/okf/blob/7ebcd8478339f0f1798e22fa48f7183e8f4fc068/docs/release-engineering.md
     title: Release engineering contract
   - id: workflow
-    resource: https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/.github/workflows/ci.yml
+    resource: https://github.com/skosovsky/okf/blob/7ebcd8478339f0f1798e22fa48f7183e8f4fc068/.github/workflows/ci.yml
     title: CI workflow
+  - id: patch
+    resource: https://github.com/skosovsky/okf/blob/7ebcd8478339f0f1798e22fa48f7183e8f4fc068/scripts/release-patch.sh
+    title: Patch tag checks
 ---
 
 # What evidence is needed before release?
 
-The CI workflow supplies executable quality gates across supported Go targets and checks the release tag's relationship to `main` on version-tag pushes.[^release][^workflow] A release record must link the issue, reviewable diff, commits, CI run, existing annotated tag, verification evidence, and remaining follow-ups.[^release] A draft release page does not establish that its future tag exists.[^release]
+CI builds the toolkit, checks it across supported platforms and verifies the relationship between a version tag and `main`.[^workflow]
+
+For an authorized patch release, run `make release patch` from a clean published `main`. Both CI and Action integration must have passed for the exact commit. The script checks the latest version tag's ancestry and publishes the next annotated patch tag.[^patch] Link the change, checks, verified tag and open follow-ups in the separate GitHub Release. Install the binaries at that tag to verify publication.[^release]
 
 The platform matrix belongs to [Supported platforms](platforms.md); the OKF format version is covered by [Version resolution](versions.md).
 
 [^release]: Release engineering contract, CI and release-record requirements.
 [^workflow]: CI workflow implementation.
+[^patch]: Preconditions and tag publication in the patch script.
