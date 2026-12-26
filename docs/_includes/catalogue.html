@@ -1,0 +1,49 @@
+{% assign ru = false %}{% if include.locale == 'ru' %}{% assign ru = true %}{% endif %}
+{% assign groups = 'guides,automation,contracts,engineering,older' | split: ',' %}
+<div class="catalogue">
+{% for group in groups %}
+  {% assign count = 0 %}
+  {% capture items %}
+    {% for entry in site.data.documentation.documents %}
+      {% unless entry.status == 'current' %}{% continue %}{% endunless %}
+      {% if entry.id == 'history-index' or entry.id == 'documentation-index' %}{% continue %}{% endif %}
+      {% assign category = 'guides' %}
+      {% if entry.id contains 'v0-2' or entry.id contains 'v02' or entry.id contains 'spec-v02' %}
+        {% assign category = 'older' %}
+      {% elsif entry.id contains 'skills-' or entry.id contains 'docs-snippets-' or entry.id == 'backfill-protocol' %}
+        {% assign category = 'automation' %}
+      {% elsif entry.purpose == 'contract' %}
+        {% assign category = 'contracts' %}
+      {% elsif entry.id contains 'benchmarks-' or entry.id contains 'docs-adr-' or entry.id contains 'testdata-' or entry.id == 'docs-release-engineering' %}
+        {% assign category = 'engineering' %}
+      {% endif %}
+      {% unless group == category %}{% continue %}{% endunless %}
+      {% assign count = count | plus: 1 %}
+      {% assign edition = entry[include.locale] %}
+      {% assign source = site.pages | where: 'url', edition.url | first %}
+      {% assign name = source.title | default: edition.path %}
+      {% if entry.id == 'readme' %}{% if ru %}{% assign name = 'Обзор репозитория' %}{% else %}{% assign name = 'Repository overview' %}{% endif %}{% endif %}
+      {% if entry.id == 'examples-readme' %}{% if ru %}{% assign name = 'Примеры с исходными файлами' %}{% else %}{% assign name = 'Examples and source files' %}{% endif %}{% endif %}
+      <li>
+        <a href="{{ edition.url | relative_url }}">{{ name | escape }}{% if edition.url contains 'https://' %} ↗{% endif %}</a>
+        {% if entry.normative_source %}<small>{% if ru %}Контракт{% else %}Normative{% endif %}</small>{% endif %}
+      </li>
+    {% endfor %}
+  {% endcapture %}
+  {% if count > 0 %}
+  <details>
+    <summary>
+      {% case group %}
+        {% when 'guides' %}{% if ru %}Руководства и примеры{% else %}Guides and examples{% endif %}
+        {% when 'automation' %}{% if ru %}Работа с агентами{% else %}Agent workflows{% endif %}
+        {% when 'contracts' %}{% if ru %}Контракты CLI и MCP{% else %}CLI and MCP contracts{% endif %}
+        {% when 'engineering' %}{% if ru %}Разработка и выпуск{% else %}Development and releases{% endif %}
+        {% when 'older' %}{% if ru %}Совместимость с OKF 0.2{% else %}OKF 0.2 compatibility{% endif %}
+      {% endcase %}
+      <span>{{ count }}</span>
+    </summary>
+    <ul>{{ items | strip }}</ul>
+  </details>
+  {% endif %}
+{% endfor %}
+</div>

@@ -1,39 +1,33 @@
 ---
-title: Каталог документации
-description: Каталог документации
+title: "Руководства OKF"
+description: "Примеры, команды, подключение агентов и переход на OKF 0.3."
 lang: ru
 permalink: /ru/documentation/
 ---
 
-{% include nav_ru.html %}
+# Руководства OKF {#page-top}
 
-# Каталог документации {#page-top}
+Начните с задачи или откройте справочник по [CLI]({{ '/ru/reference/#cli' | relative_url }}), [Go]({{ '/ru/reference/#go' | relative_url }}) и [MCP]({{ '/ru/reference/#mcp' | relative_url }}).
 
-Выберите задачу: сначала попробуйте учебный пример, затем подготовьте свои заметки или подключите агента. Контракты и устройство библиотек доступны ниже.
+## Выберите задачу {#start}
 
-## С чего начать {#start}
+<div class="task-links">
+  <a href="{{ '/ru/quickstart/' | relative_url }}"><strong>Попробовать без установки</strong><span>От старого правила к действующему сроку</span></a>
+  <a href="{{ '/ru/toolkit/#setup' | relative_url }}"><strong>Подготовить свои файлы</strong><span>Предпросмотр и импорт в отдельную папку</span></a>
+  <a href="{{ '/ru/getting-started-mcp/' | relative_url }}"><strong>Подключить MCP</strong><span>Сборка сервера и четыре запроса для проверки</span></a>
+  <a href="{{ '/ru/skill/' | relative_url }}"><strong>Дать агенту инструкции</strong><span>Установка и первая задача на учебной базе</span></a>
+  <a href="{{ '/ru/quickstart/#impact' | relative_url }}"><strong>Найти связанные заметки</strong><span>Как объяснить прямые и косвенные связи</span></a>
+  <a href="{{ '/ru/migration/#upgrade-to-03' | relative_url }}"><strong>Перейти с 0.2 на 0.3</strong><span>Репетиция на копии и проверка плана</span></a>
+  <a href="{{ '/ru/reference/#models' | relative_url }}"><strong>Проверить версию модели</strong><span>Сверка с локальным файлом без запуска SQL</span></a>
+  <a href="{{ '/ru/github-action/' | relative_url }}"><strong>Добавить проверку в CI</strong><span>GitHub Action и отчёт в JSON</span></a>
+</div>
 
-- [Первый запуск]({{ '/ru/quickstart/' | relative_url }})
-- [Подготовка существующих Markdown]({{ '/ru/toolkit/#setup' | relative_url }})
-- [Установка и применение навыка агента]({{ '/ru/skill/' | relative_url }})
-- [Подключение MCP]({{ '/ru/getting-started-mcp/' | relative_url }})
-- [Поддержка знаний после изменений]({{ '/ru/knowledge-upkeep/' | relative_url }})
-- [Команды и API]({{ '/ru/reference/' | relative_url }})
+## Все материалы {#documents}
 
-## Руководства и технические материалы {#documents}
+[Спецификация OKF 0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md) задаёт правила для новых баз. Документы по версии 0.2 собраны отдельно.
 
-<ul class="documentation-index">
-{% for document in site.data.documentation.documents %}
-{% unless document.status == 'historical' or document.id == 'documentation-index' or document.id == 'history-index' %}
-  {% assign localized_document = document.ru %}
-  {% assign document_title = localized_document.path %}
-  {% for document_page in site.pages %}
-    {% if document_page.url == localized_document.url %}
-      {% assign document_title = document_page.title | default: localized_document.path %}
-      {% break %}
-    {% endif %}
-  {% endfor %}
-  <li><a href="{{ localized_document.url | relative_url }}">{{ document_title | escape }}</a>{% if document.normative_source %} <small>(нормативный контракт)</small>{% endif %}</li>
-{% endunless %}
-{% endfor %}
-</ul>
+{% include catalogue.html locale="ru" %}
+
+## История {#history}
+
+[Открыть архив]({{ '/ru/history/' | relative_url }}). Здесь собраны прошлые релизы, отчёты об испытаниях и результаты замеров с датами.

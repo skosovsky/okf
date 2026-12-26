@@ -344,3 +344,23 @@ body:has(dialog[open]) { overflow: hidden; }
   .sample-meta { font-size: .74rem; }
   .compare label { padding-inline: 13px; }
 }
+
+.task-links { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.task-links a {
+  display: block; padding: 1em; border: 1px solid var(--line); border-radius: 10px;
+  text-decoration: none; color: var(--ink); line-height: 1.4;
+}
+.task-links a:hover { border-color: #77a798; background: var(--wash); }
+.task-links strong { display: block; color: var(--accent); font-weight: 680; }
+.task-links span { display: block; font-size: .95rem; color: var(--muted); margin-top: .36em; }
+.catalogue details { border-top: 1px solid var(--line); }
+.catalogue details:last-child { border-bottom: 1px solid var(--line); }
+.catalogue summary { padding: 13px 4px; font-weight: 650; color: var(--ink); }
+.catalogue summary:hover { color: var(--accent); }
+.catalogue summary span { float: right; font-weight: normal; color: var(--muted); }
+.catalogue ul { padding-left: 1.4em; }
+.catalogue small { font-size: .81rem; margin-left: .5em; color: var(--muted); }
+@media (max-width: 620px) {
+  .task-links { grid-template-columns: 1fr; gap: 8px; }
+  .task-links a { padding: .85em 1em; }
+}
