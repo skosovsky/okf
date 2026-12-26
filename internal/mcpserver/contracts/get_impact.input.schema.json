@@ -11,7 +11,7 @@
     },
     "concept_id": {
       "type": "string", "minLength": 1, "maxLength": 4096,
-      "description": "Exact bundle-relative concept ID without .md. Use search_concepts to find it.",
+      "description": "Exact bundle-relative concept ID without .md or hidden segments. index and log can name folders, never the final segment. Use search_concepts to find it.",
       "examples": ["source-material"]
     },
     "depth": {

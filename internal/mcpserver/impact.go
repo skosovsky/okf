@@ -6,15 +6,16 @@ import (
 
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/skosovsky/okf/graph"
+	"github.com/skosovsky/okf/internal/conceptgraph"
 )
 
 func handleGetImpact(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 	if r := requireCanonicalToolInput(ctx, "get_impact", request); r != nil {
 		return r, nil
 	}
-	id, r := requireConceptID(request)
-	if r != nil {
-		return r, nil
+	id, err := conceptgraph.ParseTargetID(request.GetString("concept_id", ""))
+	if err != nil {
+		return toolError(err.Error()), nil
 	}
 	depth, r := conceptQueryBound(request, "depth", graph.DefaultImpactDepth, graph.MaxImpactDepth)
 	if r != nil {

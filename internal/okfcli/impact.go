@@ -12,8 +12,8 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/skosovsky/okf/bundle"
 	"github.com/skosovsky/okf/graph"
+	"github.com/skosovsky/okf/internal/conceptgraph"
 	"github.com/skosovsky/okf/retrieval"
 )
 
@@ -32,8 +32,8 @@ func cmdImpact(args []string, stdout io.Writer) (int, error) {
 		return 0, err
 	}
 	raw := parsed.value("--id", "")
-	id, err := bundle.ParseConceptID(raw)
-	if err != nil || id.String() != raw || strings.TrimSpace(raw) != raw || strings.HasSuffix(raw, ".md") {
+	id, err := conceptgraph.ParseTargetID(raw)
+	if err != nil {
 		return 0, fmt.Errorf("--id requires an exact bundle-relative concept ID without .md (for example, --id source-material)")
 	}
 	depth, err := strconv.Atoi(parsed.value("--depth", strconv.Itoa(graph.DefaultImpactDepth)))

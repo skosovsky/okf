@@ -61,3 +61,29 @@ func TestImpactMCPRejectsInvalidInputs(t *testing.T) {
 		validateContractValue(t, "error", response.StructuredContent)
 	}
 }
+
+func TestImpactMCPAndCLIDistinguishReservedFilesFromFolders(t *testing.T) {
+	// Arrange.
+	root := t.TempDir()
+	writeTestFile(t, root, "index.md", "---\nokf_version: \"0.3\"\n---\n# Root\n\n* [Guide](guide.md) — Read this.\n* [Policy](index/log/policy.md) — Guidance.\n")
+	writeTestFile(t, root, "index/log/policy.md", "---\ntype: Note\n---\nPolicy\n")
+	writeTestFile(t, root, "guide.md", "---\ntype: Note\n---\n[Policy](index/log/policy.md)\n")
+	handler := contractToolHandler("get_impact", handleGetImpact)
+	for _, id := range []string{"index/log/policy", "index/log", "index", "index//log/policy", "../guide", ".hidden/guide", "C:/guide"} {
+		var out, stderr bytes.Buffer
+		// Act.
+		m := callHandler(t, handler, map[string]any{"bundle_path": root, "concept_id": id})
+		code := okfcli.Run([]string{"impact", root, "--id", id, "--json"}, &out, &stderr)
+		// Assert.
+		if id != "index/log/policy" {
+			if !m.IsError || code == 0 || out.Len() > 0 {
+				t.Errorf("unexpected success for %q", id)
+			}
+			continue
+		}
+		var cli graph.ImpactResult
+		if m.IsError || code != 0 || json.Unmarshal(out.Bytes(), &cli) != nil || !reflect.DeepEqual(m.StructuredContent, cli) || len(cli.Items) != 1 || cli.Items[0].ConceptID != "guide" {
+			t.Fatalf("MCP %s, CLI %s %s", resultText(t, m), out.String(), stderr.String())
+		}
+	}
+}
