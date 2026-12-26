@@ -40,6 +40,9 @@ var advertisedContractRows = []advertisedContractRow{
 	{name: "get_neighbors", readOnly: true, handler: handleGetNeighbors, input: func(_ *testing.T, root string) map[string]any {
 		return map[string]any{"bundle_path": root, "concept_id": "alpha"}
 	}},
+	{name: "get_impact", readOnly: true, handler: handleGetImpact, input: func(_ *testing.T, root string) map[string]any {
+		return map[string]any{"bundle_path": root, "concept_id": "alpha"}
+	}},
 	{name: "validate_bundle", readOnly: true, handler: handleValidateBundle, input: func(_ *testing.T, root string) map[string]any {
 		return map[string]any{"bundle_path": root}
 	}},
@@ -117,8 +120,8 @@ var advertisedContractRows = []advertisedContractRow{
 
 func TestAdvertisedContractMatrix(t *testing.T) {
 	// Arrange.
-	if len(advertisedContractRows) != 16 {
-		t.Fatalf("advertised rows = %d, want 16", len(advertisedContractRows))
+	if len(advertisedContractRows) != 17 {
+		t.Fatalf("advertised rows = %d, want 17", len(advertisedContractRows))
 	}
 	tools := mustServerTools(t)
 	if len(tools) != len(advertisedContractRows) {
@@ -192,8 +195,8 @@ func TestCheckedInSchemaClosureMatrix(t *testing.T) {
 	for _, row := range advertisedContractRows {
 		contracts = append(contracts, row.name+".input", row.name+".output")
 	}
-	if len(contracts) != 36 {
-		t.Fatalf("schema descriptors = %d, want 36", len(contracts))
+	if len(contracts) != 38 {
+		t.Fatalf("schema descriptors = %d, want 38", len(contracts))
 	}
 	for _, name := range contracts {
 		t.Run(name, func(t *testing.T) {

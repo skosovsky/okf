@@ -1146,6 +1146,8 @@ func TestMCPServerListsExpectedToolsAndSchemas(t *testing.T) {
 	assertToolProperties(t, got["search_concepts"], []string{"as_of", "bundle_path", "current_only", "limit", "query", "temporal_profile"})
 	assertToolSchema(t, got, "read_concept", []string{"bundle_path", "concept_id"}, true)
 	assertToolProperties(t, got["read_concept"], []string{"bundle_path", "concept_id", "temporal_profile"})
+	assertToolSchema(t, got, "get_impact", []string{"bundle_path", "concept_id"}, true)
+	assertToolProperties(t, got["get_impact"], []string{"bundle_path", "concept_id", "depth", "limit"})
 	assertToolSchema(t, got, "get_neighbors", []string{"bundle_path", "concept_id"}, true)
 	assertToolProperties(t, got["get_neighbors"], []string{"as_of", "bundle_path", "concept_id", "direction", "kinds", "limit", "temporal_profile"})
 	assertToolSchema(t, got, "validate_bundle", []string{"bundle_path"}, true)

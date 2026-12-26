@@ -126,35 +126,39 @@ func handleGetNeighbors(ctx context.Context, request mcp.CallToolRequest) (*mcp.
 }
 
 func conceptQueryLimit(request mcp.CallToolRequest) (int, *mcp.CallToolResult) {
-	value, ok := request.GetArguments()["limit"]
+	return conceptQueryBound(request, "limit", defaultConceptQueryLimit, maxConceptQueryLimit)
+}
+
+func conceptQueryBound(request mcp.CallToolRequest, key string, fallback, maximum int) (int, *mcp.CallToolResult) {
+	value, ok := request.GetArguments()[key]
 	if !ok {
-		return defaultConceptQueryLimit, nil
+		return fallback, nil
 	}
 	var limit int
 	switch typed := value.(type) {
 	case float64:
 		limit = int(typed)
 		if typed != float64(limit) {
-			return 0, stableToolError("schema_validation", "limit must be an integer", false)
+			return 0, stableToolError("schema_validation", key+" must be an integer", false)
 		}
 	case int:
 		limit = typed
 	case int64:
-		if typed < 1 || typed > maxConceptQueryLimit {
-			return 0, stableToolError("resource_limit", "limit exceeds the advertised bounds", false)
+		if typed < 1 || typed > int64(maximum) {
+			return 0, stableToolError("resource_limit", key+" exceeds the advertised bounds", false)
 		}
 		limit = int(typed)
 	case json.Number:
 		parsed, err := strconv.Atoi(string(typed))
 		if err != nil {
-			return 0, stableToolError("schema_validation", "limit must be an integer", false)
+			return 0, stableToolError("schema_validation", key+" must be an integer", false)
 		}
 		limit = parsed
 	default:
-		return 0, stableToolError("schema_validation", "limit must be an integer", false)
+		return 0, stableToolError("schema_validation", key+" must be an integer", false)
 	}
-	if limit < 1 || limit > maxConceptQueryLimit {
-		return 0, stableToolError("resource_limit", "limit exceeds the advertised bounds", false)
+	if limit < 1 || limit > maximum {
+		return 0, stableToolError("resource_limit", key+" exceeds the advertised bounds", false)
 	}
 	return limit, nil
 }

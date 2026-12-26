@@ -16,6 +16,7 @@ This page collects exact command, library and MCP rules. Start with the [quickst
 - [Validation and Markdown limits](#validation)
 - [CLI command catalog](#cli)
 - [Go packages and read model](#go)
+- [Review incoming references](#impact)
 - [Section search and Markdown preparation](#search)
 - [MCP connection and tool catalog](#mcp)
 - [MCP numeric and source selectors](#mcp-fields)
@@ -123,6 +124,7 @@ Parser-owned Markdown processing has separate **16 MiB** limits for a complete d
 | --- | --- |
 | `init` | Create a draft bundle in a new directory. |
 | `setup` | Preview/apply a managed copy of ordinary Markdown into a new directory. |
+| `impact` | [Find notes to review](#impact) after a source changes. |
 | `search` | Search sections using all query terms. |
 | `validate` | Check the document contract and optional diagnostics. |
 | `info` | Inspect version-aware projections. |
@@ -196,6 +198,20 @@ Use `Document.SerializeForVersion` to preserve plain Markdown in 0.3. For `log.m
 
 Mutation previews staged output, validates the final bundle, preserves untouched presentation and commits through compare-and-swap (CAS) and journal durability. Semantic migration is separate from parsing/formatting/indexing/graph. Transaction actors and `store.ChangeSet`/receipt formats are independent of document actors. Legacy wire/profile versions change only under their own contracts.
 
+## Review incoming references {#impact}
+
+When a rule changes, start with its exact concept ID. For `guides/payments.md` use `guides/payments`. Run this from a checkout of the toolkit:
+
+```sh
+okf impact examples/project-knowledge/en --id source-material --depth 2 --limit 20 --json
+```
+
+Read each `chain` from the candidate back to the changed concept. A hop names an OKF 0.3 path field such as `sources[0].resource`, a declared relation type or a Markdown link. Only existing concepts count. A reference is a reason to review the text. The command cannot establish causality or find undeclared uses.
+
+`depth` is 1–8 hops (default 2), `limit` is 1–100 rows (default 20). `total` counts distinct other concepts within depth. Raise the limit for `truncated: true` or increase depth for `has_deeper: true`. There is no cursor. Each ID appears once, ordered by distance then ID. Among shortest chains, the next ID sorts first, then field, relation, Markdown and label. The Go API is `graph.ImpactContext(ctx, b, id, depth, limit)`.
+
+The CLI uses the same snapshot budgets as section search. The graph allows 10,000 concepts, 100,000 candidate edges and 4,096 bytes per ID or label. A parse error, cancellation or exceeded budget fails the query without partial results.
+
 ## Section search and Markdown preparation {#search}
 
 `search` and MCP `search_sections` require all distinct normalized terms in a section's Markdown, heading or concept title. Unicode case folding and NFC normalize terms; there is no stemming, translation, synonym expansion or semantic search. Markdown code is inert searchable text, not executable input; fenced pseudo-headings do not split sections. Index/log files are excluded.
@@ -233,6 +249,7 @@ The server has no `-root` flag. Each call supplies an accessible absolute `bundl
 | `write_concept` | Compatibility write interface. |
 | `search_concepts` | Bounded literal-substring search. |
 | `search_sections` | Ranked sections containing all lexical terms. |
+| `get_impact` | [Notes to review](#impact) with incoming chains. Pass `bundle_path`, `concept_id` and optionally `depth` and `limit`. |
 | `get_neighbors` | Navigation and typed-relation neighbors; provenance sources remain separate. |
 | `preview_concept_patch` | Preview a desired-state patch. |
 | `apply_concept_patch` | Apply a revision/digest-bound patch. |

@@ -39,6 +39,7 @@ COMMANDS:
     temporal-upgrade <bundle> Preview/apply explicit OKF v0.2 date-to-instant revision upgrade
     version              Show CLI and supported/default OKF versions
     migrate-v03 <bundle> Preview or apply explicit OKF 0.2 to 0.3 migration
+    impact  <bundle>    Trace incoming references (--id ID, --depth 1..8, --limit 1..100, --json)
     search  <bundle>    Search Markdown sections (--query TEXT, --limit N, --current-only, --json)
     setup                Preview/copy existing Markdown (--source DIR --target DIR --type TYPE [--spec 0.2|0.3])
 
@@ -138,6 +139,8 @@ func runWithDependencies(
 		err  error
 	)
 	switch cmd {
+	case "impact":
+		code, err = cmdImpact(rest, stdout)
 	case "search":
 		code, err = cmdSearch(rest, stdout)
 	case "setup":

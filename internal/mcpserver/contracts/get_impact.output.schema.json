@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["concept_id", "depth", "limit", "total", "truncated", "has_deeper", "items"],
+  "properties": {
+    "concept_id": {"type": "string", "minLength": 1, "maxLength": 4096},
+    "depth": {"type": "integer", "minimum": 1, "maximum": 8},
+    "limit": {"type": "integer", "minimum": 1, "maximum": 100},
+    "total": {"type": "integer", "minimum": 0, "description": "Distinct other concepts reachable within depth."},
+    "truncated": {"type": "boolean", "description": "At least one in-scope result was omitted by limit."},
+    "has_deeper": {"type": "boolean", "description": "At least one additional concept lies beyond depth."},
+    "items": {
+      "type": "array", "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["concept_id", "distance", "chain"],
+        "properties": {
+          "concept_id": {"type": "string", "minLength": 1, "maxLength": 4096},
+          "distance": {"type": "integer", "minimum": 1, "maximum": 8},
+          "chain": {
+            "type": "array", "minItems": 1, "maxItems": 8,
+            "description": "One shortest chain of authored references, from the item to the requested ID.",
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["from", "to", "kind", "via"],
+              "properties": {
+                "from": {"type": "string", "minLength": 1, "maxLength": 4096},
+                "to": {"type": "string", "minLength": 1, "maxLength": 4096},
+                "kind": {"enum": ["field", "relation", "markdown"]},
+                "via": {"type": "string", "minLength": 1, "maxLength": 4096, "description": "Field path, declared relation type or markdown."}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

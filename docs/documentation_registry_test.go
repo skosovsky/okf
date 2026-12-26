@@ -263,7 +263,7 @@ func TestReferenceCataloguesMatchRegisteredToolsAndCLICommands(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(tools) != 16 {
+	if len(tools) != 17 {
 		t.Fatalf("registered MCP inventory changed: %d; update both catalogues", len(tools))
 	}
 	references := []string{"docs/reference.md", "docs/ru/reference.md"}
@@ -298,7 +298,7 @@ func TestReferenceCataloguesMatchRegisteredToolsAndCLICommands(t *testing.T) {
 		}
 		return true
 	})
-	if !commands["search"] || !commands["setup"] || !commands["view"] {
+	if !commands["impact"] || !commands["search"] || !commands["setup"] || !commands["view"] {
 		t.Fatalf("CLI dispatch inventory incomplete: %v", commands)
 	}
 	for _, path := range references {
