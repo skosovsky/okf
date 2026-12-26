@@ -1,0 +1,27 @@
+{% assign example = '/demo/project-' | append: include.lang | append: '.html' | relative_url %}
+{% assign ru = false %}{% if include.lang == 'ru' %}{% assign ru = true %}{% endif %}
+<div class="sample">
+  <div class="paper">
+    <div class="sample-meta">
+      <span>{% if ru %}Учебный пример{% else %}Sample rule{% endif %}</span>
+      <time datetime="2026-11-27">{% if ru %}27 ноября 2026{% else %}27 Nov 2026{% endif %}</time>
+    </div>
+    <fieldset class="compare">
+      <legend>{% if ru %}Когда подключать оператора?{% else %}When should we call an operator?{% endif %}</legend>
+      <input type="radio" name="revision" id="current" checked>
+      <label for="current">{% if ru %}Сейчас{% else %}Current{% endif %}</label>
+      <input type="radio" name="revision" id="former">
+      <label for="former">{% if ru %}Раньше{% else %}Previous{% endif %}</label>
+      <div class="answer current">
+        <strong>48 <span>{% if ru %}часов{% else %}hours{% endif %}</span></strong>
+        <p>{% if ru %}Если за это время задание не доставлено, передайте его оператору.{% else %}If delivery still fails after this time, hand the job over to an operator.{% endif %}</p>
+        <a href="{{ example }}#source-material">{% if ru %}Проверить по источнику{% else %}Check the source{% endif %} <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="answer former">
+        <strong>24 <span>{% if ru %}часа{% else %}hours{% endif %}</span></strong>
+        <p>{% if ru %}Это правило заменили. В новой редакции срок повторных попыток удвоили.{% else %}This rule was replaced. The new requirements doubled the retry window.{% endif %}</p>
+        <a href="{{ example }}#retry-policy">{% if ru %}Проследить замену{% else %}Follow the replacement{% endif %} <span aria-hidden="true">→</span></a>
+      </div>
+    </fieldset>
+  </div>
+</div>
