@@ -1,7 +1,7 @@
 ---
 id: 0052
 title: Показать, какие заметки перепроверить при изменении источника
-status: in-progress
+status: done
 priority: high
 created: 2026-12-26
 ---
@@ -28,3 +28,10 @@ created: 2026-12-26
 ## Заметки
 
 Исходная версия инструмента [v0.3.2](https://github.com/skosovsky/okf/tree/v0.3.2).
+
+## Результат
+
+- [Сравнение проектов и контракт](../decisions/0005-review-impact.md), [отдельное ревью сайта и документации](../decisions/0006-site-review.md).
+- [CLI и MCP](https://github.com/skosovsky/okf/commit/4ac03a93b5191c61744ce3f2fda20323aeb5051e), [автономный просмотр](https://github.com/skosovsky/okf/commit/43c7b84b0bc7cc20f9605352aad2b89790b4a593), [локальная проверка модели](https://github.com/skosovsky/okf/commit/a63098a29fa38de414922848a7fdbe13356aa9e2) и [проверка ID с каталогами index и log](https://github.com/skosovsky/okf/commit/63d3672555314a430ec5ad053aa77425890a7fd9).
+- [Поиск по руководствам](https://github.com/skosovsky/okf/commit/23607f15cbd803a05adea90c8ab88f2f8d24d8a4), [учебный пример на главной](https://github.com/skosovsky/okf/commit/6eea12aa4e4aa94769db7f4bb4dcccfab69bba09), [проверки команд](https://github.com/skosovsky/okf/commit/c044036a298a35c9bcc53786bd86f69c7aca54c9), [разделение версий](https://github.com/skosovsky/okf/commit/965f495c663ad373f94b856e4c8b4af1ea62b125).
+- Для повторной проверки используйте `make check`, `make integration` и `make run`. [Описание выпуска v0.3.3](https://github.com/skosovsky/okf/releases/tag/v0.3.3) связывает тег, проверенную ревизию и примеры запуска.
