@@ -1,12 +1,14 @@
 ---
-title: Move an OKF 0.1 bundle to 0.2
-description: Preserve legacy notes and explicitly connect their citations to sources.
+title: Upgrade to OKF 0.3 or 0.2
+description: Choose the source version, inspect the migration plan and apply it to a training copy.
 permalink: /migration/
 ---
 
 {% include nav.html %}
 
-# Move an OKF 0.1 bundle to 0.2 {#page-top}
+# Upgrade to OKF 0.3 or 0.2 {#page-top}
+
+**Check `okf_version` in the root `index.md` first.** If it says 0.2, [go straight to the 0.3 upgrade](#upgrade-to-03). For 0.1, follow the steps below first. If the declaration is missing, establish which version the author used.
 
 Migration moves legacy `timestamp` to `generated.at` and legacy `# Citations` to `sources` with keyed footnotes. It is for the owner of an existing v0.1 bundle. For ordinary Markdown without OKF, use [Markdown preparation]({{ "/toolkit/" | relative_url }}#setup). Reading or formatting a legacy file does not migrate it.
 
@@ -93,6 +95,11 @@ okf migrate-prepare old-knowledge --output-dir migration-inputs --format json
 cat migration-inputs/preparation-report.json
 printf 'Paste source_sha256 from the report: '
 read -r source_sha256
+```
+
+Once you have entered the fingerprint, preview the plan.
+
+```sh
 okf migrate old-knowledge --to 0.2 --actor human:trainer \
   --citation-mappings citation-mappings.json \
   --prepared-source-sha256 "$source_sha256" --format json
@@ -133,13 +140,27 @@ A separate operation upgrades the old v0.2 calendar-date fields to offset-bearin
 
 ## Upgrade an OKF 0.2 bundle to 0.3 {#upgrade-to-03}
 
-Run the preview and review the changed files, path choices, and trust tier changes.
+Run `okf version`. If the command is missing, [build it first](#before). This example uses `jq` to read JSON. Create a training bundle in a temporary folder. For your own migration work on a separate copy of the 0.2 folder and keep the plan outside it.
 
 ```sh
-okf migrate-v03 ./knowledge
+upgrade_demo=$(mktemp -d)
+okf init "$upgrade_demo/legacy" --spec 0.2
+okf migrate-v03 "$upgrade_demo/legacy" > "$upgrade_demo/plan.json"
+jq . "$upgrade_demo/plan.json"
 ```
 
-The preview lists files whose YAML scalar spelling changes to preserve their values under YAML Core. If a scalar blocks the plan, check the reported file and YAML position before rerunning the preview.
+Inspect `preview.Plan`, `preview.Writes` and `preview.Diagnostics`. In this example only `index.md` changes. With real data, review path choices, YAML values and human review metadata. If a value blocks the upgrade, fix the reported location and preview again.
+
+Apply only the plan you reviewed. The next block reads both digests from the saved preview. Expect `declared=0.3` and `PASS`. If the source changed, get a new plan.
+
+```sh
+revision=$(jq -er '.preview.BaseRevision' "$upgrade_demo/plan.json")
+digest=$(jq -er '.plan_digest' "$upgrade_demo/plan.json")
+okf migrate-v03 "$upgrade_demo/legacy" --write --base-revision "$revision" --plan-digest "$digest"
+okf validate --path "$upgrade_demo/legacy" --spec 0.3
+```
+
+### Resolve ambiguous paths {#choices}
 
 For an unversioned bundle that you know uses 0.2, add `--assume-v02`. If preview reports competing targets, copy the field from the diagnostic into a choices file outside the bundle and rerun with `--path-choices ./choices.json`. For a Markdown link such as `index.md markdown[1]`, use `"concept":"index"` and `"field":"markdown[1]"`. Destinations are numbered in source order, including reference definitions.
 
@@ -147,11 +168,4 @@ For an unversioned bundle that you know uses 0.2, add `--assume-v02`. If preview
 [{"concept":"guides/old","field":"sources[0].resource","target":"references/policy.md"}]
 ```
 
-Keep the same arguments for apply. Copy `preview.BaseRevision` and `plan_digest` from the reviewed plan.
-
-```sh
-okf migrate-v03 ./knowledge --write --base-revision "$revision" --plan-digest "$digest"
-okf validate --path ./knowledge --spec 0.3
-```
-
-For MCP, use `preview_v03_migration` and `apply_v03_migration` with the same ID, actor, and choices. An existing 0.1 bundle first goes through the 0.1 → 0.2 steps above.
+Pass the same extra arguments when applying. In MCP use `preview_v03_migration` and `apply_v03_migration` with matching IDs, actor and choices.

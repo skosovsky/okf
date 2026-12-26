@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -28,6 +29,21 @@ func TestPublishedProjectWalkthrough(t *testing.T) {
 			guide := readText(t, filepath.Join(repo, "docs", tc.dir, "quickstart.md"))
 			skill := readText(t, filepath.Join(repo, "docs", tc.dir, "skill.md"))
 			output := filepath.Join(t.TempDir(), "my-knowledge.html")
+			readme := readText(t, filepath.Join(repo, map[string]string{"en": "README.md", "ru": "README.ru.md"}[tc.lang]))
+			reference := readText(t, filepath.Join(repo, "docs", tc.dir, "reference.md"))
+			for _, arg := range []string{
+				`git clone --depth 1 https://github.com/skosovsky/okf.git "$demo_dir/src"`,
+				`cd "$demo_dir/src"`, `go build -o "$demo_dir/okf" ./cmd/okf`,
+				`"$demo_dir/okf" search examples/project-knowledge/` + tc.lang + ` --query "` + tc.query + `" --limit 5`,
+				`"$demo_dir/okf" impact examples/project-knowledge/` + tc.lang + ` --id source-material --depth 2`,
+			} {
+				if !strings.Contains(readme, arg) {
+					t.Errorf("missing README step %q", arg)
+				}
+			}
+			if !strings.Contains(reference, "notes=examples/project-knowledge/"+tc.lang) || !strings.Contains(reference, `okf search "$notes" --query "`+tc.query+`"`) {
+				t.Error("CLI reference does not use the tested folder and query")
+			}
 			validation := "--spec 0.3 --strict --check-links --check-orphans --as-of 2026-11-27 --max-warnings=1"
 			if !strings.Contains(skill, "okf validate --path knowledge "+validation) || !strings.Contains(skill, "retry-policy-current.md") || !strings.Contains(skill, "48") {
 				t.Error("skill must use the reviewed rule, validation profile and reference date")
@@ -135,5 +151,63 @@ func TestMCPWalkthrough(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+// Validate the guided 0.2 -> 0.3 path through the CLI without executing the
+// shell or passing an unreviewed plan into a user directory.
+func TestPublishedUpgradeExample(t *testing.T) {
+	// Arrange.
+	root := repositoryRoot(t)
+	for _, dir := range []string{"", "ru"} {
+		guide := readText(t, filepath.Join(root, "docs", dir, "migration.md"))
+		for _, arg := range []string{
+			`okf init "$upgrade_demo/legacy" --spec 0.2`,
+			`okf migrate-v03 "$upgrade_demo/legacy" > "$upgrade_demo/plan.json"`,
+			`jq -er '.preview.BaseRevision'`, `jq -er '.plan_digest'`,
+			`okf migrate-v03 "$upgrade_demo/legacy" --write --base-revision "$revision" --plan-digest "$digest"`,
+			`okf validate --path "$upgrade_demo/legacy" --spec 0.3`,
+		} {
+			if !strings.Contains(guide, arg) {
+				t.Errorf("migration %s missing %q", dir, arg)
+			}
+		}
+	}
+	if runtime.GOOS != "linux" && runtime.GOOS != "darwin" {
+		t.Skip("migration writes require the supported store/fs backend")
+	}
+	run := func(args ...string) string {
+		t.Helper()
+		var stdout, stderr bytes.Buffer
+		if code := okfcli.Run(args, &stdout, &stderr); code != 0 {
+			t.Fatalf("%s: exit %d, stdout=%s, stderr=%s", args[0], code, stdout.String(), stderr.String())
+		}
+		return stdout.String()
+	}
+	folder := filepath.Join(t.TempDir(), "legacy")
+	run("init", folder, "--spec", "0.2")
+	var report struct {
+		Preview struct {
+			BaseRevision string
+			Writes       []struct{ Path string }
+		}
+		Digest string `json:"plan_digest"`
+	}
+
+	// Act.
+	plan := run("migrate-v03", folder)
+	if err := json.Unmarshal([]byte(plan), &report); err != nil {
+		t.Fatal(err)
+	}
+	before := run("validate", "--path", folder, "--spec", "0.2")
+	run("migrate-v03", folder, "--write", "--base-revision", report.Preview.BaseRevision, "--plan-digest", report.Digest)
+	after := run("validate", "--path", folder, "--spec", "0.3")
+
+	// Assert.
+	if !strings.Contains(before, "declared=0.2") || len(report.Preview.Writes) != 1 || report.Preview.Writes[0].Path != "index.md" {
+		t.Fatalf("unexpected preview: %s (before %s)", plan, before)
+	}
+	if !strings.Contains(after, "declared=0.3") || !strings.Contains(after, "Result: PASS") {
+		t.Fatal(after)
 	}
 }

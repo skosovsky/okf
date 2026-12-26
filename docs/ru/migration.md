@@ -1,12 +1,14 @@
 ---
-title: Переход с OKF 0.1 на 0.2
-description: Сохранить старые заметки и явно связать их цитаты с источниками.
+title: Переход на OKF 0.3 и 0.2
+description: Выберите исходную версию, проверьте план миграции и примените его к учебной копии.
 permalink: /ru/migration/
 ---
 
 {% include nav_ru.html %}
 
-# Переход с OKF 0.1 на 0.2 {#page-top}
+# Переход на OKF 0.3 и 0.2 {#page-top}
+
+**Сначала проверьте `okf_version` в корневом `index.md`.** Для 0.2 [сразу перейдите к обновлению до 0.3](#upgrade-to-03). Для 0.1 сначала выполните шаги ниже. Если у базы нет версии, выясните, по каким правилам её создавали.
 
 Миграция переносит старое время `timestamp` в `generated.at` и старые цитаты из `# Citations` в `sources` с именованными сносками. Она нужна владельцу уже существующего набора v0.1. Для обычных Markdown без OKF используйте [подготовку документов]({{ "/ru/toolkit/" | relative_url }}#setup). Чтение или форматирование старого файла само по себе его не мигрирует.
 
@@ -93,6 +95,11 @@ okf migrate-prepare old-knowledge --output-dir migration-inputs --format json
 cat migration-inputs/preparation-report.json
 printf 'Вставьте source_sha256 из отчёта: '
 read -r source_sha256
+```
+
+После ввода отпечатка выполните предпросмотр.
+
+```sh
 okf migrate old-knowledge --to 0.2 --actor human:trainer \
   --citation-mappings citation-mappings.json \
   --prepared-source-sha256 "$source_sha256" --format json
@@ -133,13 +140,27 @@ okf view old-knowledge --output migrated.html --lang ru
 
 ## Переход с OKF 0.2 на 0.3 {#upgrade-to-03}
 
-Запустите предпросмотр. Проверьте список файлов, выбор целей для путей и изменения уровня доверия.
+Проверьте `okf version`. Если команды нет, выполните [сборку](#before). Пример использует `jq` для чтения JSON. Создайте учебную базу во временном каталоге. Для собственной миграции работайте с отдельной копией базы 0.2 и храните план вне неё.
 
 ```sh
-okf migrate-v03 ./knowledge
+upgrade_demo=$(mktemp -d)
+okf init "$upgrade_demo/legacy" --spec 0.2
+okf migrate-v03 "$upgrade_demo/legacy" > "$upgrade_demo/plan.json"
+jq . "$upgrade_demo/plan.json"
 ```
 
-Предпросмотр перечисляет файлы, где изменилась запись значений для сохранения их смысла в YAML Core. Если значение блокирует переход, проверьте указанный файл и позицию в YAML и повторите предпросмотр.
+Проверьте разделы `preview.Plan`, `preview.Writes` и `preview.Diagnostics`. В примере меняется только `index.md`. Для реальных данных проверьте цели ссылок, значения YAML и сведения о проверке человеком. При блокировке исправьте причину в указанном файле и повторите предпросмотр.
+
+Применяйте только тот план, который просмотрели. В следующем блоке обе контрольные суммы берутся из сохранённого ответа. Ожидайте `declared=0.3` и `PASS`. Если база изменилась, получите новый план.
+
+```sh
+revision=$(jq -er '.preview.BaseRevision' "$upgrade_demo/plan.json")
+digest=$(jq -er '.plan_digest' "$upgrade_demo/plan.json")
+okf migrate-v03 "$upgrade_demo/legacy" --write --base-revision "$revision" --plan-digest "$digest"
+okf validate --path "$upgrade_demo/legacy" --spec 0.3
+```
+
+### Как разрешить неоднозначные пути {#choices}
 
 Если у набора нет объявления версии и вы знаете, что он использует 0.2, добавьте `--assume-v02`. Если preview показывает несколько целей, скопируйте поле из диагностики в JSON-файл вне набора и повторите команду с `--path-choices ./choices.json`. Для Markdown-ссылки `index.md markdown[1]` укажите `"concept":"index"` и `"field":"markdown[1]"`. Цели нумеруются по порядку в файле, включая определения ссылок.
 
@@ -147,11 +168,4 @@ okf migrate-v03 ./knowledge
 [{"concept":"guides/old","field":"sources[0].resource","target":"references/policy.md"}]
 ```
 
-При применении передайте те же аргументы. Скопируйте `preview.BaseRevision` и `plan_digest` из проверенного плана.
-
-```sh
-okf migrate-v03 ./knowledge --write --base-revision "$revision" --plan-digest "$digest"
-okf validate --path ./knowledge --spec 0.3
-```
-
-В MCP используйте `preview_v03_migration` и `apply_v03_migration` с одинаковыми ID, автором и выбором путей. Если набор использует 0.1, сначала выполните переход на 0.2 по инструкции выше.
+Передавайте те же дополнительные аргументы при применении. В MCP используйте `preview_v03_migration` и `apply_v03_migration` с одинаковыми ID, автором и выбором путей.
