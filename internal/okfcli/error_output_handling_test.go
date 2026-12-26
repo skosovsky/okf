@@ -572,3 +572,22 @@ func assertCanonicalCLIError(t *testing.T, got, message string) {
 		t.Fatalf("stderr is not one canonical escaped line: %q", got)
 	}
 }
+
+func TestHelpExplainsHowToReviewAnExistingBundle(t *testing.T) {
+	// Arrange.
+	var stdout, stderr bytes.Buffer
+	want := []string{"validate [--path DIR]", "okf validate --path knowledge", "okf impact knowledge --id", "date-or-instant-0.3", "check-models <bundle>"}
+
+	// Act.
+	code := Run([]string{"-h"}, &stdout, &stderr)
+
+	// Assert.
+	if code != 0 || stderr.Len() != 0 {
+		t.Fatalf("help failed: %d %s", code, stderr.String())
+	}
+	for _, fragment := range want {
+		if !strings.Contains(stdout.String(), fragment) {
+			t.Errorf("help output missing %q", fragment)
+		}
+	}
+}

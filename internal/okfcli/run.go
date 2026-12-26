@@ -26,24 +26,30 @@ okf is a command-line toolkit for building, validating, analyzing, and exporting
 USAGE:
     okf <command> [args]
 
-COMMANDS:
-    init    <directory> Create a new draft OKF v0.3 bundle
-    validate             Check a bundle against version-aware OKF conformance
-    info     <bundle>    Summarize version, trust, lifecycle, provenance, and topology
-    index    <bundle>    (Re)generate every index.md in the bundle
-    graph    <bundle>    Export a selected graph projection (--format text|dot|mermaid|json-ld|ntriples)
-    view     <bundle>    Export a self-contained offline HTML viewer (--output FILE)
-    parse    <file>      Parse one concept document and print its typed projection
-    fmt      <file>      Normalize a document by parse + re-serialize (-w writes)
-    migrate  <bundle>    Preview/apply transactional OKF v0.1 to v0.2 migration
-    migrate-prepare <bundle> Export fillable v0.1 migration inputs (--output-dir DIR)
-    temporal-upgrade <bundle> Preview/apply explicit OKF v0.2 date-to-instant revision upgrade
-    version              Show CLI and supported/default OKF versions
-    migrate-v03 <bundle> Preview or apply explicit OKF 0.2 to 0.3 migration
-    check-models <bundle> Compare local semantic model files to reviewed SHA-256 pins (--json)
-    impact  <bundle>    Trace incoming references (--id ID, --depth 1..8, --limit 1..100, --json)
-    search  <bundle>    Search Markdown sections (--query TEXT, --limit N, --current-only, --json)
-    setup                Preview/copy existing Markdown (--source DIR --target DIR --type TYPE [--spec 0.2|0.3])
+EXAMPLES (from the toolkit repository):
+    okf validate --path knowledge --strict --check-links
+    okf impact knowledge --id versions --depth 2
+
+INSPECTION AND EXPORT COMMANDS:
+    validate [--path DIR]      Check conformance in DIR (default .). Add --strict, --check-links, --check-orphans or --json.
+    info <bundle>              Summarize version, trust, lifecycle, provenance and topology
+    search <bundle>            Search Markdown sections (--query TEXT, --limit N, --current-only, --json)
+    impact <bundle>            Trace incoming references (--id ID, --depth 1..8, --limit 1..100, --json)
+    check-models <bundle>      Compare local semantic models to reviewed SHA-256 pins (--json)
+    graph <bundle>             Export graph data (--format text|dot|mermaid|json-ld|ntriples)
+    view <bundle>              Export a self-contained offline HTML viewer (--output FILE)
+    parse <file>               Print a typed projection of a concept document
+    version                    Show CLI and supported/default OKF versions
+
+AUTHORING AND MIGRATION COMMANDS:
+    init <directory>           Create a new draft OKF v0.3 bundle
+    setup                      Preview or copy Markdown (--source DIR --target DIR --type TYPE [--spec 0.2|0.3])
+    index <bundle>             Regenerate every index.md in the bundle
+    fmt <file>                 Print normalized Markdown (-w writes to the original)
+    migrate-prepare <bundle>   Export fillable v0.1 migration inputs (--output-dir DIR)
+    migrate <bundle>           Preview or apply an OKF v0.1 to v0.2 migration
+    migrate-v03 <bundle>       Preview or apply an OKF v0.2 to v0.3 migration
+    temporal-upgrade <bundle>  Preview or apply an OKF v0.2 date-to-instant revision upgrade
 
 OPTIONS:
     --spec auto|0.1|0.2|0.3 Select/assert the OKF contract (default auto)
@@ -51,7 +57,8 @@ OPTIONS:
                          or skosovsky/okf-v0.2-instant
                          (default follows the effective OKF version)
     --temporal-profile PROFILE
-                         Temporal revision: date-3fcbb9f (default) or instant-0b87c52
+                         OKF 0.3 selects date-or-instant-0.3 automatically.
+                         OKF 0.2 uses date-3fcbb9f by default or instant-0b87c52.
     --as-of VALUE        Reference date or offset datetime (per temporal profile)
     --max-warnings N      Fail validate when warnings exceed N (opt-in policy)
     --citation-mappings FILE
