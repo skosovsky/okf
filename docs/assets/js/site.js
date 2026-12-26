@@ -212,6 +212,7 @@
   }
 
   function render(append = false) {
+    const focused = results.contains(document.activeElement) ? document.activeElement : null;
     const query = normalize(input.value);
     const found = matches(query);
     const start = append ? results.querySelectorAll('a').length : 0;
@@ -254,7 +255,11 @@
       results.append(more);
     }
     if (append) results.querySelectorAll('a')[start]?.focus();
-    else results.scrollTop = 0;
+    else if (focused) {
+      // A delayed index can reorder results while the reader is using the keyboard.
+      const same = [...results.querySelectorAll('a')].find(a => a.href === focused.href);
+      (same || input).focus();
+    } else results.scrollTop = 0;
   }
   function open() {
     menu.open = false;
@@ -281,7 +286,11 @@
   document.addEventListener('keydown', e => {
     if (e.isComposing || e.altKey || e.defaultPrevented) return;
     if (dialog.open) {
-      if (e.key === 'Enter' && e.target === input) {
+      if (e.key === 'Escape') {
+        // Browsers otherwise consume the first Escape to clear a search field.
+        e.preventDefault();
+        dialog.close();
+      } else if (e.key === 'Enter' && e.target === input) {
         e.preventDefault();
         results.querySelector('a')?.click();
       } else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') &&
