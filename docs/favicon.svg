@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#2563eb" rx="6"/><text x="16" y="22" fill="#fff" font-family="system-ui" font-size="14" font-weight="700" text-anchor="middle">OK</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="9" fill="#102f37"/>
+  <path d="M7 10.5 18 14v17L7 27.5z" fill="#78e2bf"/>
+  <path d="M22 14 33 10.5v17L22 31z" fill="#fff"/>
+  <path d="m14 7 6 2 6-2" stroke="#78e2bf" stroke-width="2.5"/>
+</svg>

@@ -1,0 +1,104 @@
+[
+  {
+    "url": "/quickstart/#prerequisites",
+    "en": "Run the delivery example locally",
+    "ru": "Запустить пример с доставкой",
+    "terms": "установка установить первый запуск начать поставить download install start quickstart cli go build"
+  },
+  {
+    "url": "/toolkit/#setup",
+    "en": "Import existing Markdown",
+    "ru": "Подготовить существующие Markdown",
+    "terms": "okf setup --source --target notes import convert импорт перенос заметки подготовка файлы"
+  },
+  {
+    "url": "/reference/#impact",
+    "en": "Find notes to review",
+    "ru": "Найти связанные заметки",
+    "terms": "okf impact get_impact --depth --limit --id source-material review change incoming path зависимости затронуты изменилось изменения пересмотреть перепроверить связи источники источника"
+  },
+  {
+    "url": "/getting-started-mcp/#client",
+    "en": "Connect an MCP client",
+    "ru": "Подключить MCP к агенту",
+    "terms": "okf-mcp stdio client tools/list mcp настройка codex cursor агент клиент"
+  },
+  {
+    "url": "/reference/#models",
+    "en": "Check a semantic model digest",
+    "ru": "Сверить хеш семантической модели",
+    "terms": "okf check-models semantic_model semantic_model_version ossie osi sha256 модель хэш модели данных"
+  },
+  {
+    "url": "/reference/#cli",
+    "en": "Browse CLI commands",
+    "ru": "Найти команду CLI",
+    "terms": "okf commands cli help справка команды список init info parse fmt index graph migrate-prepare migrate temporal-upgrade version"
+  },
+  {
+    "url": "/reference/#mcp",
+    "en": "Look up an MCP tool",
+    "ru": "Найти инструмент MCP",
+    "terms": "mcp tools api catalog каталог инструменты list_concepts read_concept search_concepts get_neighbors get_semantic_graph write_concept preview_concept_patch apply_concept_patch preview_v02_migration apply_v02_migration preview_temporal_upgrade apply_temporal_upgrade"
+  },
+  {
+    "url": "/reference/#search",
+    "en": "Search sections and cite lines",
+    "ru": "Найти раздел и сослаться на строки",
+    "terms": "search_sections okf search --query --limit --json поиск текст фрагменты BM25"
+  },
+  {
+    "url": "/migration/#upgrade-to-03",
+    "en": "Upgrade from 0.2 to 0.3",
+    "ru": "Перейти с 0.2 на 0.3",
+    "terms": "okf migrate-v03 preview_v03_migration apply_v03_migration --assume-v02 upgrade update migration переход миграция мигрировать обновить версия 0.3"
+  },
+  {
+    "url": "/quickstart/#update",
+    "en": "Find a replacement for a retired rule",
+    "ru": "Найти замену старому правилу",
+    "terms": "okf search --current-only superseded_by replaced historical replacement устаревшее актуальное старое поиск замена"
+  },
+  {
+    "url": "/reference/#validation",
+    "en": "Diagnose validation errors",
+    "ru": "Разобрать ошибки проверки",
+    "terms": "okf validate validate_bundle --strict --check-links --check-orphans --as-of --max-warnings ошибка ошибки предупреждения проверить ссылки lint"
+  },
+  {
+    "url": "/readings/viewer/README/#review",
+    "en": "Search and filter an offline HTML file",
+    "ru": "Искать в автономном HTML",
+    "terms": "okf view html viewer offline filter браузер экспорт просмотрщик html открыть фильтр"
+  },
+  {
+    "url": "/github-action/#configure",
+    "en": "Check a bundle in CI",
+    "ru": "Проверить базу в CI",
+    "terms": "github action actions ci pr workflow автоматическая проверка"
+  },
+  {
+    "url": "/skill/#install",
+    "en": "Install an agent skill",
+    "ru": "Установить навык агента",
+    "terms": "install skill skills codex навыки агент установка скилл"
+  },
+  {
+    "url": "/reference/#go",
+    "en": "Use the Go library",
+    "ru": "Подключить Go-библиотеку",
+    "terms": "golang библиотека go packages sdk module api graph bundle retrieval viewer"
+  },
+  {
+    "url": "/reference/#versions",
+    "en": "Choose the document version",
+    "ru": "Выбрать версию формата",
+    "terms": "okf version --spec okf_version 0.1 0.2 0.3 schema specification стандарт спецификация версия схема окф"
+  },
+  {
+    "url": "/history/",
+    "en": "Browse historical documents",
+    "ru": "Открыть историю выпусков",
+    "terms": "release releases archive архив релизы история версии"
+  }
+]

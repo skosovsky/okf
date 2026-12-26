@@ -35,3 +35,4 @@ exclude:
   - ai-native-audit.md
   - tasks/
   - decisions/
+  - "*_test.go"

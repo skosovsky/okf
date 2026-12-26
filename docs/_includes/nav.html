@@ -1,29 +1,4 @@
-{% if page.lang == 'ru' %}
-{% include nav_ru.html %}
-{% else %}
-{% assign paired_document = nil %}
-{% for document in site.data.documentation.documents %}
-  {% if document.en.url == page.url or document.ru.url == page.url %}
-    {% assign paired_document = document %}
-    {% break %}
-  {% endif %}
-{% endfor %}
-<nav class="site-nav" aria-label="Main navigation">
-  <a href="{{ '/' | relative_url }}">Overview</a>
-  <a href="{{ '/quickstart/' | relative_url }}">Quickstart</a>
-  <a href="{{ '/toolkit/#setup' | relative_url }}">Existing documents</a>
-  <a href="{{ '/skill/' | relative_url }}">Agent</a>
-  <a href="{{ '/reference/' | relative_url }}">Reference</a>
-  <a href="{{ '/history/' | relative_url }}">History</a>
-  <details class="site-nav__docs"><summary>All documents</summary>
-    <a href="{{ '/documentation/' | relative_url }}">Documentation index</a>
-    <a href="{{ '/getting-started-mcp/' | relative_url }}">Connect MCP</a>
-    <a href="{{ '/migration/' | relative_url }}">Upgrade to OKF 0.2</a>
-  </details>
-  {% if paired_document %}
-    <a class="site-nav__meta-start" data-locale-switch href="{{ paired_document.ru.url | relative_url }}" hreflang="ru" lang="ru" aria-label="Read this page in Russian">RU</a>
-  {% endif %}
-  <a href="https://github.com/skosovsky/okf/releases">Releases</a>
-  <a href="https://github.com/skosovsky/okf">GitHub</a>
-</nav>
-{% endif %}
+{%- comment -%}Older Markdown pages include nav.html. Only the layout renders the shared header.{%- endcomment -%}
+{%- if include.header -%}
+  {%- include site-header.html locale="en" -%}
+{%- endif -%}

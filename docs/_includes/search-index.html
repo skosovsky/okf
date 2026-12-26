@@ -1,0 +1,35 @@
+{%- comment -%}
+Build once per language. Only public, current guides go into the local index.
+Section anchors come from the document, so a translation can change its title.
+{%- endcomment -%}
+[
+{%- assign needs_comma = false -%}
+{%- for entry in site.data.documentation.documents -%}
+  {%- assign edition = entry[include.locale] -%}
+  {%- assign first_char = edition.url | slice: 0 -%}
+  {%- unless first_char == '/' and entry.status == 'current' -%}{%- continue -%}{%- endunless -%}
+  {%- if entry.id == 'documentation-index' or entry.id == 'history-index' or entry.id == 'docs-index' -%}{%- continue -%}{%- endif -%}
+  {%- assign source = site.pages | where: "url", edition.url | first -%}
+  {%- unless source -%}{%- continue -%}{%- endunless -%}
+  {%- assign rendered = source.content -%}
+  {%- unless rendered contains '<h1 ' -%}
+    {%- assign rendered = rendered | markdownify -%}
+  {%- endunless -%}
+  {%- assign parts = rendered | split: '<h2 id="' -%}
+  {%- for part in parts -%}
+    {%- assign href = edition.url | relative_url -%}
+    {%- assign heading = source.title -%}
+    {%- assign body = part | split: '</h1>' | last -%}
+    {%- unless forloop.first -%}
+      {%- assign anchor = part | split: '"' | first -%}
+      {%- assign href = href | append: '#' | append: anchor -%}
+      {%- assign header = part | split: '</h2>' | first -%}
+      {%- assign heading = header | remove_first: anchor | remove_first: '">' | strip_html | strip -%}
+      {%- assign body = part | split: '</h2>' | last -%}
+    {%- endunless -%}
+    {%- if needs_comma -%},{%- endif -%}
+    [{{ href | jsonify }},{{ source.title | jsonify }},{{ heading | jsonify }},{{ body | replace: '</td>', ' ' | strip_html | strip | jsonify }}]
+    {%- assign needs_comma = true -%}
+  {%- endfor -%}
+{%- endfor -%}
+]

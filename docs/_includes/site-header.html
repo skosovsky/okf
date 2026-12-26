@@ -1,0 +1,48 @@
+{% assign start_url = ui.prefix | append: '/quickstart/' %}
+{% assign guides_url = ui.prefix | append: '/documentation/' %}
+{% assign ref_url = ui.prefix | append: '/reference/' %}
+{% assign demo_url = '/demo/project-' | append: include.locale | append: '.html#retry-policy-current' %}
+<a class="skip" href="#content">{{ ui.skip }}</a>
+<header class="site-header">
+  <nav class="site-nav frame" aria-label="{{ ui.main }}">
+    <a class="brand" href="{{ ui.prefix | append: '/' | relative_url }}" aria-label="{{ ui.home }}">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M3 6.5 14 10v17L3 23.5z" fill="#78e2bf"/>
+        <path d="M18 10 29 6.5v17L18 27z" fill="#fff"/>
+        <path d="m10 3 6 2 6-2" stroke="#78e2bf" stroke-width="2.5"/>
+      </svg>
+      OKF
+    </a>
+    {% capture links %}
+      <a href="{{ start_url | relative_url }}"{% if page.url == start_url %} aria-current="page"{% endif %}>{{ ui.start }}</a>
+      <a href="{{ guides_url | relative_url }}"{% if page.url == guides_url %} aria-current="page"{% endif %}>{{ ui.guides }}</a>
+      <a href="{{ ref_url | relative_url }}"{% if page.url == ref_url %} aria-current="page"{% endif %}>{{ ui.reference }}</a>
+    {% endcapture %}
+    <div class="primary-links">{{ links }}</div>
+    <div class="nav-actions">
+      <a class="find" data-search href="{{ guides_url | relative_url }}#documents" aria-label="{{ ui.searchLabel }}">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+        </svg>
+        <span>{{ ui.search }}</span><kbd hidden>/</kbd>
+      </a>
+      {% if paired_document %}
+        <a class="lang" data-locale-switch href="{{ paired_document[other].url | relative_url }}" hreflang="{{ other }}" lang="{{ other }}" aria-label="{{ other | upcase }} — {{ ui.language }}" title="{{ ui.language }}">{{ other | upcase }}</a>
+      {% endif %}
+      <a class="source" href="https://github.com/skosovsky/okf">GitHub <span aria-hidden="true">↗</span></a>
+      <details class="menu">
+        <summary aria-label="{{ ui.menu }}">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </summary>
+        <div>
+          {{ links }}
+          <a href="{{ demo_url | relative_url }}">{{ ui.demo }}</a>
+          <a href="{{ ui.prefix | append: '/history/' | relative_url }}">{{ ui.history }}</a>
+          <a href="https://github.com/skosovsky/okf">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </details>
+    </div>
+  </nav>
+</header>

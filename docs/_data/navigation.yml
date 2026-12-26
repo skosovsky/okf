@@ -1,0 +1,50 @@
+en:
+  prefix: ""
+  start: Quickstart
+  guides: Guides
+  reference: Reference
+  history: History
+  releases: Releases
+  demo: Open demo
+  home: OKF home
+  main: Main navigation
+  skip: Skip to content
+  search: Search
+  searchLabel: Search documentation
+  prompt: Command, flag or topic
+  language: Русская версия
+  menu: Menu
+  dismiss: Close search
+  suggestions: Common tasks
+  contents: On this page
+  archived: This document describes a past release or development decision.
+  latest: Open current guides
+  catalogue: All guides
+  related: More resources
+  top: Back to top
+  standard: Format specification
+ru:
+  prefix: /ru
+  start: Первый запуск
+  guides: Руководства
+  reference: Справочник
+  history: История
+  releases: Релизы
+  demo: Открыть пример
+  home: OKF на главную
+  main: Основная навигация
+  skip: К содержанию
+  search: Поиск
+  searchLabel: Поиск по документации
+  prompt: Команда, флаг или тема
+  language: English version
+  menu: Меню
+  dismiss: Закрыть поиск
+  suggestions: Частые задачи
+  contents: На этой странице
+  archived: Документ описывает прошлую версию или этап разработки.
+  latest: Перейти к актуальным руководствам
+  catalogue: Все руководства
+  related: Другие материалы
+  top: Наверх
+  standard: Спецификация формата

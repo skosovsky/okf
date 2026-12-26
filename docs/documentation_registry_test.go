@@ -224,7 +224,7 @@ func TestNormativeEditionsIdentifyCanonicalSourceAndRevision(t *testing.T) {
 
 func explicitSectionIDs(content string) []string {
 	content = markdownWithoutCode(content)
-	pattern := regexp.MustCompile(`(?:<a\s+id=["']([^"']+)["'][^>]*>|\{#([A-Za-z0-9_-]+)\})`)
+	pattern := regexp.MustCompile(`(?:<(?:a|h[1-6]|section)\s+(?:class="[^"]*"\s+)?id=["']([^"']+)["'][^>]*>|\{#([A-Za-z0-9_-]+)\})`)
 	result := []string{}
 	for _, match := range pattern.FindAllStringSubmatch(content, -1) {
 		result = append(result, match[1]+match[2])
@@ -266,6 +266,19 @@ func TestReferenceCataloguesMatchRegisteredToolsAndCLICommands(t *testing.T) {
 	if len(tools) != 17 {
 		t.Fatalf("registered MCP inventory changed: %d; update both catalogues", len(tools))
 	}
+	var shortcuts []searchRoute
+	decodeJSONFile(t, filepath.Join(root, "docs", "_data", "search.yml"), &shortcuts)
+	terms := map[string]bool{}
+	for _, shortcut := range shortcuts {
+		for _, term := range strings.Fields(shortcut.Terms) {
+			terms[term] = true
+		}
+	}
+	for _, tool := range tools {
+		if !terms[tool.Tool.Name] {
+			t.Errorf("missing MCP tool %q in site search", tool.Tool.Name)
+		}
+	}
 	references := []string{"docs/reference.md", "docs/ru/reference.md"}
 	for _, path := range references {
 		content := readText(t, filepath.Join(root, path))
@@ -298,7 +311,12 @@ func TestReferenceCataloguesMatchRegisteredToolsAndCLICommands(t *testing.T) {
 		}
 		return true
 	})
-	if !commands["impact"] || !commands["search"] || !commands["setup"] || !commands["view"] {
+	for command := range commands {
+		if !terms[command] {
+			t.Errorf("missing command %q in site search", command)
+		}
+	}
+	if !commands["check-models"] || !commands["impact"] || !commands["search"] || !commands["setup"] || !commands["view"] {
 		t.Fatalf("CLI dispatch inventory incomplete: %v", commands)
 	}
 	for _, path := range references {

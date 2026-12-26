@@ -1,50 +1,74 @@
-<!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: "en-US" }}">
+{%- assign locale = 'en' -%}
+{%- assign other = 'ru' -%}
+{%- if page.lang == 'ru' -%}{%- assign locale = 'ru' -%}{%- assign other = 'en' -%}{%- endif -%}
+{%- assign ui = site.data.navigation[locale] -%}
+{%- assign paired_document = nil -%}
+{%- for document in site.data.documentation.documents -%}
+  {%- if document[locale].url == page.url -%}
+    {%- assign paired_document = document -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign cache_bust = site.github.build_revision -%}
+{%- unless cache_bust -%}{%- assign cache_bust = site.time | date: "%s" -%}{%- endunless -%}
+<!doctype html>
+<html lang="{{ locale }}">
   <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
-{% seo %}
-    {% assign cache_bust = site.github.build_revision %}
-    {% unless cache_bust %}
-      {% assign cache_bust = site.time | date: "%s" %}
-    {% endunless %}
-    <link rel="stylesheet" href="{{ "/assets/css/style.css" | relative_url }}?v={{ cache_bust }}">
-    <!--[if lt IE 9]>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
-    <![endif]-->
-    {% include head-custom.html %}
+    <meta name="theme-color" content="#102f37">
+    {% seo %}
+    {% if paired_document %}
+    <link rel="alternate" hreflang="en" href="{{ paired_document.en.url | absolute_url }}">
+    <link rel="alternate" hreflang="ru" href="{{ paired_document.ru.url | absolute_url }}">
+    {% endif %}
+    <link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ cache_bust }}">
+    <script defer src="{{ '/assets/js/site.js' | relative_url }}?v={{ cache_bust }}"></script>
   </head>
-  <body>
-    <div class="wrapper">
-      <section>
-        {% unless content contains '<nav class="site-nav"' %}
-          {% if page.lang == 'ru' %}{% include nav_ru.html %}{% else %}{% include nav.html %}{% endif %}
-        {% endunless %}
+  <body id="top">
+    {% if locale == 'ru' %}{% include nav_ru.html header=true %}{% else %}{% include nav.html header=true %}{% endif %}
+    <main id="content" tabindex="-1"{% if page.home %} class="home"{% else %} class="page frame"{% endif %}>
+      {% if page.home %}
         {{ content }}
-      </section>
-      <footer>
-        {% if page.lang == 'ru' %}
-        <p><small>Размещено на GitHub Pages &mdash; автор темы: <a href="https://github.com/orderedlist">orderedlist</a></small></p>
-        {% else %}
-        <p><small>Hosted on GitHub Pages &mdash; Theme by <a href="https://github.com/orderedlist">orderedlist</a></small></p>
-        {% endif %}
-      </footer>
-    </div>
-    <script>
-      // Shared section IDs are authored in both languages. Preserve the current
-      // fragment without deriving routes from translated headings or fetching pages.
-      function updateLocaleLinks() {
-        document.querySelectorAll('[data-locale-switch]').forEach(function (link) {
-          var destination = new URL(link.getAttribute('href'), window.location.href);
-          destination.hash = window.location.hash;
-          link.href = destination.href;
-        });
-      }
-      updateLocaleLinks();
-      window.addEventListener('hashchange', updateLocaleLinks);
-    </script>
-    <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
+      {% else %}
+        <article class="article">
+          {% if paired_document.status == 'historical' %}
+            <div class="notice">{{ ui.archived }} <a href="{{ ui.prefix | append: '/documentation/' | relative_url }}">{{ ui.latest }}</a>.</div>
+          {% endif %}
+          {% unless content contains '<h1' %}<h1 id="page-top">{{ page.title | escape }}</h1>{% endunless %}
+          {{ content }}
+        </article>
+        <aside class="toc" hidden>
+          <details>
+            <summary>{{ ui.contents }}</summary>
+            <nav aria-label="{{ ui.contents }}"></nav>
+          </details>
+        </aside>
+      {% endif %}
+    </main>
+    <footer class="site-footer">
+      <nav class="frame" aria-label="{{ ui.related }}">
+        <strong>Open Knowledge Format</strong>
+        <a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md">{{ ui.standard }} 0.3</a>
+        <a href="{{ ui.prefix | append: '/history/' | relative_url }}">{{ ui.history }}</a>
+        <a href="https://github.com/skosovsky/okf/releases">{{ ui.releases }}</a>
+        <a href="https://github.com/skosovsky/okf">GitHub</a>
+        <a href="#top">{{ ui.top }} ↑</a>
+      </nav>
+    </footer>
+    <dialog id="doc-search" aria-label="{{ ui.searchLabel }}" data-index="{{ '/assets/search-' | append: locale | append: '.json' | relative_url }}?v={{ cache_bust }}">
+      <div class="search-box">
+        <input type="search" aria-label="{{ ui.searchLabel }}" placeholder="{{ ui.prompt }}" autocomplete="off" spellcheck="false" maxlength="160" autofocus>
+        <form method="dialog"><button aria-label="{{ ui.dismiss }}">×</button></form>
+      </div>
+      <p role="status">{{ ui.suggestions }}</p>
+      <div class="matches">
+        {% for route in site.data.search %}
+          <a href="{{ ui.prefix | append: route.url | relative_url }}" data-terms="{{ route.terms | escape }}">{{ route[locale] | escape }}</a>
+        {% endfor %}
+      </div>
+      <a class="see-all" href="{{ ui.prefix | append: '/documentation/' | relative_url }}">{{ ui.catalogue }} →</a>
+    </dialog>
   </body>
 </html>
