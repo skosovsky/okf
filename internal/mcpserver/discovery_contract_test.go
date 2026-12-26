@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"reflect"
+	"runtime/debug"
 	"sort"
 	"testing"
 
@@ -29,8 +30,9 @@ func TestTwoMCPServerCatalogsRequireServerQualifiedSelection(t *testing.T) {
 		return mcp.NewToolResultText("other server"), nil
 	})
 	type catalog struct {
-		client *client.Client
-		tools  map[string]bool
+		client  *client.Client
+		tools   map[string]bool
+		version string
 	}
 	catalogs := map[string]catalog{}
 	for _, srv := range []*server.MCPServer{okfServer, otherServer} {
@@ -57,7 +59,7 @@ func TestTwoMCPServerCatalogsRequireServerQualifiedSelection(t *testing.T) {
 		for _, tool := range listed.Tools {
 			tools[tool.Name] = true
 		}
-		catalogs[initialized.ServerInfo.Name] = catalog{client: c, tools: tools}
+		catalogs[initialized.ServerInfo.Name] = catalog{client: c, tools: tools, version: initialized.ServerInfo.Version}
 	}
 	root := t.TempDir()
 	writeTestFile(t, root, "index.md", "---\nokf_version: \"0.2\"\n---\n# Notes\n\n- [Alpha](alpha.md)\n")
@@ -76,6 +78,13 @@ func TestTwoMCPServerCatalogsRequireServerQualifiedSelection(t *testing.T) {
 	// Assert. The selected OKF endpoint runs; the same-named unrelated tool does not.
 	if err != nil || result == nil || result.IsError || otherCalls != 0 {
 		t.Fatalf("qualified selection: result=%#v, err=%v, unrelated calls=%d", result, err, otherCalls)
+	}
+	wantVersion := "dev"
+	if info, ok := debug.ReadBuildInfo(); ok && info.Main.Version != "" && info.Main.Version != "(devel)" {
+		wantVersion = info.Main.Version
+	}
+	if okfCatalog.version != wantVersion {
+		t.Errorf("initialize server version = %q, want the Go build version %q", okfCatalog.version, wantVersion)
 	}
 	if result.StructuredContent == nil {
 		t.Fatal("OKF list_concepts returned no structured content")

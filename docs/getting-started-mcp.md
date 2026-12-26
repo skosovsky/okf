@@ -8,26 +8,36 @@ permalink: /getting-started-mcp/
 
 <span id="connect-mcp-to-codex-cli"></span>
 
-# Let an agent find the rule through MCP {#page-top}
+# Find the rule through MCP {#page-top}
 
-MCP gives an agent tools to read knowledge. Here the agent should find the delivery rule, read the note and its source, then answer with citations. You need an authenticated Codex CLI and the source checkout from the quickstart.
+`okf-mcp` runs locally over standard input and output (stdio). Use any MCP client with this transport. For this example, you need Go and a [source checkout]({{ '/quickstart/' | relative_url }}#prerequisites). Your client may send text and file paths to the selected model. Start with the training files.
 
-## Prepare a separate session {#connect}
+## Build the server and prepare the example {#connect}
 
-Run from the checkout root. Use a separate training bundle copy and settings for this session; `-c` does not save the MCP server to global configuration.
+Run this from the repository root. Keep both lines of output. The first is the program path and the second points to a copy of the training bundle.
 
 ```sh
-codex --version
 mcp_demo_dir=$(mktemp -d)
 go build -o "$mcp_demo_dir/okf-mcp" ./cmd/okf-mcp
 cp -R examples/project-knowledge/en "$mcp_demo_dir/knowledge"
 knowledge_root="$mcp_demo_dir/knowledge"
-printf '%s\n' "$knowledge_root"
+printf '%s\n' "$mcp_demo_dir/okf-mcp" "$knowledge_root"
+```
+
+## Configure a client {#client}
+
+Add a local server named `okf` in your client. Select `stdio`, paste the first printed line as its command and leave the arguments empty. Use the second line as the absolute `bundle_path` on each tool call. The server takes no `-root` flag.
+
+The `initialize` response gives the Go build version in `serverInfo.version`, following the same rule as `okf version --json` for the CLI. The fallback is `dev` when build metadata is unavailable. The document version lives separately in `index.md`. Use `tools/list` to check for `search_sections`, `read_concept` and `get_impact`. Allowing just these three read operations is sufficient for this exercise.
+
+### Codex CLI example {#codex}
+
+If you use Codex CLI and are signed in, start a separate session from the same shell. The `-c` settings apply to this session only. Open `/mcp` and check the tool list.
+
+```sh
 cd "$mcp_demo_dir"
 codex -c "mcp_servers.okf.command=\"$mcp_demo_dir/okf-mcp\"" -c 'mcp_servers.okf.args=[]'
 ```
-
-Open `/mcp` in the client. The `okf` server should be connected, and its tools should include `search_sections`, `read_concept` and `get_impact`. The server receives an absolute `bundle_path` with every call, rather than a `-root` command argument.
 
 ## Ask a question {#ask}
 

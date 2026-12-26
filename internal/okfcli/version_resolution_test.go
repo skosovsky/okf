@@ -11,6 +11,7 @@ import (
 	"testing"
 
 	"github.com/skosovsky/okf/bundle"
+	"github.com/skosovsky/okf/internal/buildversion"
 )
 
 func TestVersionJSONContract(t *testing.T) {
@@ -29,7 +30,7 @@ func TestVersionJSONContract(t *testing.T) {
 		t.Fatalf("json.Unmarshal() error = %v; output = %q", err, stdout.String())
 	}
 	want := VersionInfo{
-		CLIVersion:       cliVersion(),
+		CLIVersion:       buildversion.Current(),
 		OKFSpecDefault:   "0.3",
 		OKFSpecSupported: []string{"0.1", "0.2", "0.3"},
 	}

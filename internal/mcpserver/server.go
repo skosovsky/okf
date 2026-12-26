@@ -7,9 +7,9 @@ import (
 
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
+	"github.com/skosovsky/okf/internal/buildversion"
 )
 
-const serverVersion = "0.2.0"
 const ServerName = "okf-mcp"
 
 // NewServer builds the stdio-capable OKF MCP server.
@@ -24,7 +24,7 @@ func newServerWithSchemaLoader(load contractSchemaLoader) (*server.MCPServer, er
 	}
 	s := server.NewMCPServer(
 		ServerName,
-		serverVersion,
+		buildversion.Current(),
 		server.WithToolCapabilities(false),
 		server.WithRecovery(),
 		server.WithOutputSchemaValidation(),

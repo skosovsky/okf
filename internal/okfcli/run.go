@@ -7,7 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"runtime/debug"
+
 	"sort"
 	"strconv"
 	"strings"
@@ -15,6 +15,7 @@ import (
 
 	"github.com/skosovsky/okf/bundle"
 	"github.com/skosovsky/okf/graph"
+	"github.com/skosovsky/okf/internal/buildversion"
 	"github.com/skosovsky/okf/validator"
 )
 
@@ -231,7 +232,7 @@ func cmdVersion(args []string, stdout io.Writer) (int, error) {
 		return 0, fmt.Errorf("unexpected version argument: %s", parsed.positionals[0])
 	}
 	info := VersionInfo{
-		CLIVersion:       cliVersion(),
+		CLIVersion:       buildversion.Current(),
 		OKFSpecDefault:   bundle.DefaultOKFVersion,
 		OKFSpecSupported: []string{bundle.LegacyOKFVersion, bundle.OKFVersion, bundle.OKFVersion03},
 	}
@@ -1521,14 +1522,6 @@ func sortedKeys(values map[string]int) []string {
 	}
 	sort.Strings(keys)
 	return keys
-}
-
-func cliVersion() string {
-	info, ok := debug.ReadBuildInfo()
-	if !ok || info.Main.Version == "" || info.Main.Version == "(devel)" {
-		return "dev"
-	}
-	return info.Main.Version
 }
 
 func titleCaseASCII(value string) string {
