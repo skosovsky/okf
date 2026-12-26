@@ -14,7 +14,7 @@ If a bundle lives in your repository, check it alongside code. You need a GitHub
 
 ## Configure the steps {#configure}
 
-This example pins OKF to published revision `61e75e9aa9a8719dfb480bf1f5226553b3a21d70`. The Action builds the Go program from that revision and runs the same validator as locally; it does not download a different release.
+This example pins OKF to the published v0.3.2 revision `660eb0607355b89e8cee587330181ca29382e546`. The Action builds the Go program from that revision and runs the same validator as locally; it does not download a different release.
 
 {% raw %}
 ```yaml
@@ -24,7 +24,7 @@ permissions:
 steps:
   - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
   - id: okf
-    uses: skosovsky/okf@61e75e9aa9a8719dfb480bf1f5226553b3a21d70
+    uses: skosovsky/okf@660eb0607355b89e8cee587330181ca29382e546
     with:
       path: knowledge
       spec: auto
@@ -48,7 +48,7 @@ Expected result for a valid bundle: a successful step and a JSON `okf-validation
 | Input | Default | Meaning |
 | --- | --- | --- |
 | `path` | `.` | Bundle folder |
-| `spec` | `auto` | Version selector: `auto`, `0.1`, `0.2` |
+| `spec` | `auto` | Version selector: `auto`, `0.1`, `0.2`, `0.3` |
 | `temporal-profile` | empty | Temporal revision; default `date-3fcbb9f` |
 | `strict` | `false` | Additional metadata guidance |
 | `check-links` | `false` | Markdown link checks |

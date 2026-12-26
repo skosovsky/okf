@@ -10,23 +10,22 @@ permalink: /release-engineering/
 
 # Release a checked OKF version {#page-top}
 
-This process is for repository maintainers. You need GitHub access, Git, and the required Go version. First prepare an issue and PR for changes, wait for required checks, then publish the tag and release with supporting evidence.
+Anyone can build and check a checkout. Publication requires explicit authorization and a maintainer with GitHub access. For a patch release use Git, Make and an authenticated GitHub CLI (`gh`). Record the task and review the final diff.
 
 ## Required checks {#checks}
 
-The `CI` workflow runs for PRs, pushes to `main`, version tags, and manual dispatch. Repository permissions are read-only; third-party actions are pinned to immutable SHAs.
-
-Linux runs:
+Run the local checks from the repository root with Go 1.27.5 and Node.js 18+. The race detector requires a C compiler. See the [environment instructions](https://github.com/skosovsky/okf/blob/main/AGENTS.md).
 
 ```sh
-go test ./...
-go test -race ./...
-go vet ./...
+make setup
+make check
+make integration
 go mod verify
 go mod tidy -diff
 git diff --check
-go build ./...
 ```
+
+GitHub runs `CI` for PRs, pushes to `main`, version tags and manual runs. Linux runs `make check`, module checks and a separate race job. CI rebuilds HTML snapshots and compares them byte for byte. The `Action integration` workflow checks the Action on fixtures with different expected outcomes.
 
 Skill dependencies, the lock file, and standalone packages are also checked, including negative cases for missing tools and reference files. Darwin runs `go test ./store/fs` and `go build ./...`. Windows runs builds and tests the typed unsupported-platform result from `Open` and `OpenContext`. Android is cross-built; Android/iOS source-selection assertions prevent derived Go tags from accidentally selecting the Darwin/Linux backend.
 
@@ -46,8 +45,9 @@ The durability boundary is one filesystem. Leases are advisory: ordinary editors
 
 ## Release evidence {#release}
 
-Record the issue, PR with a reviewable diff, commits, successful CI, existing annotated tag, verification, and open follow-ups. If GitHub rules cannot enforce a required status, explicitly record the limitation and link a successful check. Completion messages must link these artifacts.
-
-Expected result: a published release whose changes can be traced to a PR and checks. If a check fails, investigate before claiming successful acceptance; record follow-ups and limitations in the release.
+1. Publish the reviewed commits on `main` using the normal repository workflow. Wait for successful `CI` and `Action integration` push runs for that revision.
+2. From a clean local `main`, run `make release patch`. The command compares HEAD with `origin/main`, checks both workflow results and ancestry from the previous release, then creates and pushes the next annotated patch tag.
+3. Compare the remote tag with the commit and check tag CI. Publish a GitHub Release separately for the existing tag. Include the task, diff, verification links, compatibility and remaining limitations.
+4. Install the binaries at the exact tag. Check `okf version --json`, MCP `initialize` and the published examples. Investigate failures without moving a published tag.
 
 [Current releases](https://github.com/skosovsky/okf/releases). Historical [v0.2.0]({{ '/releases/v0.2.0/' | relative_url }}) and [v0.2.2]({{ '/releases/v0.2.2/' | relative_url }}) records describe their own versions. The [issue #2 requirement map]({{ '/issue-2-release-engineering-evidence/' | relative_url }}) preserves that verification history.
