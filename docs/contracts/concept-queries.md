@@ -10,7 +10,7 @@ permalink: /contracts/concept-queries/
 
 # MCP concept queries (v1) {#doc-section-001}
 
-`search_concepts` and `get_neighbors` are read-only tools over one loaded bundle snapshot. Their checked-in JSON Schema files under `internal/mcpserver/contracts/` are the wire contracts. Every call uses the same root pinning, parse-error handling, input validation, error envelope, and output budget as the older MCP tools.
+`search_concepts`, `get_neighbors` and `get_impact` are read-only tools over one loaded bundle snapshot. Their checked-in JSON Schema files under `internal/mcpserver/contracts/` are the wire contracts. Every call uses the same root pinning, parse-error handling, input validation, error envelope, and output budget as the older MCP tools.
 
 <a id="search"></a>
 
@@ -43,3 +43,13 @@ Current server bounds: bundle loading at most 10,000 files and 10,000 concepts, 
 For an OKF 0.3 bundle, omit `temporal_profile` and pass a calendar date or an RFC 3339 timestamp with a known UTC offset in `as_of`. A calendar date means midnight UTC. Older bundles use `date-3fcbb9f` by default. For the historical `instant-0b87c52` profile, pass an RFC 3339 timestamp. Available response fields report the effective profile and comparison time. The result is `stale: null` when the deadline is absent or malformed, or when `as_of` is omitted.
 
 Bundle loading is capped at 10,000 concepts and the MCP byte limits. Search and neighbor responses are schema-validated and capped by the output budget. Cancellation returns an error. See the [MCP tool catalog]({{ '/reference/' | relative_url }}#mcp).
+
+## Incoming references {#impact}
+
+Use `get_impact` when a source changes. Pass `bundle_path` and an exact `concept_id`, such as `guides/payments` for `guides/payments.md`. Use forward slashes and omit the file extension. Hidden segments, colons and surrounding whitespace are rejected. The names `index` and `log` are allowed for folders. The files `index.md` and `log.md` are reserved.
+
+Each row in `items` gives a distinct concept to review, its `distance` and one shortest `chain` of references back to the target. Unlike `get_neighbors`, this tool can follow a local OKF 0.3 source path to another concept. It also follows other resolved OKF path fields, declared relations and Markdown links. It never fetches an external resource. The target is excluded, historical notes are included. A reference alone cannot establish that a change is necessary.
+
+`depth` defaults to 2 (range 1–8), `limit` to 20 (range 1–100). Rows sort by distance and UTF-8 ID. For equal-length paths prefer the smallest next ID, then field, relation, Markdown, then the field or relation name. `total` counts all other reachable concepts within depth. `truncated` flags rows omitted by the limit. `has_deeper` flags additional reachable concepts beyond depth. Query failure or cancellation yields no partial rows.
+
+[Example and limits]({{ '/reference/' | relative_url }}#impact) · [Input schema](https://github.com/skosovsky/okf/blob/main/internal/mcpserver/contracts/get_impact.input.schema.json) · [Output schema](https://github.com/skosovsky/okf/blob/main/internal/mcpserver/contracts/get_impact.output.schema.json)
