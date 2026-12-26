@@ -12,6 +12,18 @@ deep links (`#<URL-encoded ConceptID>`), concept details, provenance, typed
 incoming/outgoing edges, and an optional local SVG diagram. The diagram uses a
 deterministic radial layout; it never runs a force simulation.
 
+Press `/` to find notes by ID, type, title and visible text. All words must
+occur, in any order. Search lowercases NFC text and matches substrings.
+Use the review, retirement or verification filter, then press Enter to
+open the first result. Reset keeps the current note. On a narrow screen,
+open search from the header and press Escape to return to the note.
+
+**What to review** follows incoming references. Start with two hops, then
+select a depth from 1 to 8. Each row explains one shortest path. The first
+20 results can be expanded to 100. Open an intermediate note to examine a
+branch. As with `okf impact`, a path indicates a possible review task.
+The diagram and **All links** show adjacent links, including unresolved ones.
+
 Flags:
 
 - `--lang en|ru` selects the initial interface language (default `en`).
@@ -19,7 +31,7 @@ Flags:
 - `--output FILE` is required. Existing files require `--overwrite`.
 - `--max-nodes N` limits the bundle to N concepts (default 10,000). Export
   fails before publication when the limit is exceeded.
-- `--spec auto|0.1|0.2` asserts the version declaration.
+- `--spec auto|0.1|0.2|0.3` asserts the version declaration.
 - `--temporal-profile instant-0b87c52|date-3fcbb9f` chooses the pinned 0.2
   temporal contract. The pinned date contract remains the default; instant is
   selected explicitly.

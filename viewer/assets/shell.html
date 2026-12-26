@@ -1,0 +1,55 @@
+<header class="bar">
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M3 6.5 14 10v17L3 23.5z" fill="#78e2bf"/>
+      <path d="M18 10 29 6.5v17L18 27z" fill="#fff"/>
+      <path d="m10 3 6 2 6-2" stroke="#78e2bf" stroke-width="2.5"/>
+    </svg>
+    <h1 id="viewer-title">{{.title}}</h1>
+  </div>
+  <button type="button" id="toggle-list" aria-controls="filters" aria-expanded="false">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg>
+    <span id="toggle-label">{{.search}}</span>
+  </button>
+  <label class="locale"><span id="language-label" class="sr-only">{{.language}}</span>
+    <select id="language">
+      <option value="en" lang="en" {{if not .russian}}selected{{end}}>EN</option>
+      <option value="ru" lang="ru" {{if .russian}}selected{{end}}>RU</option>
+    </select>
+  </label>
+</header>
+<noscript>{{.noscript}}</noscript>
+<main>
+  <aside id="filters">
+    <label class="query"><span id="search-label">{{.search}}</span>
+      <input id="search" type="search" autocomplete="off" aria-controls="list" aria-keyshortcuts="/">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
+    <div class="selects">
+      <label><span id="type-label" class="sr-only">{{.type}}</span>
+        <select id="type"><option id="all-types" value="">{{.all}}</option></select>
+      </label>
+      <label><span id="filter-label" class="sr-only"></span>
+        <select id="attention">
+          <option value="all" id="any-state"></option>
+          <option value="review" id="review-state"></option>
+          <option value="retired" id="retired-state"></option>
+          <option value="unverified" id="unverified-state"></option>
+        </select>
+      </label>
+    </div>
+    <div class="result-info">
+      <span id="count" role="status"></span>
+      <button id="reset" type="button"></button>
+    </div>
+    <div id="list"></div>
+    <div id="summary"></div>
+  </aside>
+  <article>
+    <div class="tools">
+      <span id="snapshot"></span>
+      <label class="graph-toggle"><input id="show-graph" type="checkbox"><span id="graph-label">{{.graph}}</span></label>
+    </div>
+    <section id="detail" aria-live="polite" tabindex="-1"></section>
+  </article>
+</main>

@@ -53,8 +53,9 @@ function arrange(hash, locale = 'en', empty = false, customize = () => {}) {
     spec_version: '0.2', reference_basis: 'unevaluated'
   };
   customize(data);
-  const nodes = Object.fromEntries(['okf-data', 'detail', 'list', 'search', 'type', 'show-graph', 'summary', 'language', 'viewer-title', 'search-label', 'type-label', 'all-types', 'graph-label', 'language-label'].map(id => [id, new Element('div')]));
+  const nodes = Object.fromEntries(['okf-data', 'detail', 'list', 'search', 'type', 'show-graph', 'summary', 'language', 'viewer-title', 'search-label', 'type-label', 'all-types', 'graph-label', 'language-label', 'filters', 'toggle-list', 'filter-label', 'attention', 'any-state', 'review-state', 'retired-state', 'unverified-state', 'count', 'reset', 'snapshot', 'toggle-label'].map(id => [id, new Element('div')]));
   nodes['okf-data'].textContent = JSON.stringify(data);
+  nodes.attention.value = 'all';
   const events = {};
   const history = [hash]; let position = 0;
   const location = {
@@ -71,7 +72,7 @@ function arrange(hash, locale = 'en', empty = false, customize = () => {}) {
   };
   vm.runInNewContext(script, {document, location, addEventListener(type, callback) { events[type] = callback; }});
   return {
-    nodes, location,
+    nodes, location, events,
     back() { if (position) { position--; events.hashchange(); } },
     forward() { if (position + 1 < history.length) { position++; events.hashchange(); } },
     current() { return nodes.detail.children.find(node => node.tag === 'code').textContent; }
@@ -226,3 +227,52 @@ for (const [count, note, edge] of [[0,'заметок','связей'],[1,'за�
  }
 }
 console.log('Russian count forms for notes, edges and graph connections passed.');
+
+// Arrange. The same note cites the source twice. The other two notes form a cycle.
+const review = arrange('#ordinary', 'en', false, data => {
+  data.spec_version = '0.3';
+  data.concepts[1].title = 'Review procedure';
+  data.concepts[1].search_text = 'Escalate the delivery after 48 hours.';
+  data.concepts[1].status = 'deprecated';
+  data.concepts[1].staleness = 'stale';
+  data.concepts[1].sources = [{title:'Original', resource:'ordinary.md'}];
+  const edge = (i, j, family, kind, exists = true) => ({
+    from: data.concepts[i].id, to: data.concepts[j].id, from_concept: data.concepts[i].id,
+    to_concept: data.concepts[j].id, family, kind, exists, raw: 'ordinary.md'
+  });
+  data.edges = [edge(1,0,'markdown','markdown'), edge(1,0,'field','sources[0].resource'),
+    edge(2,1,'markdown','markdown'), edge(1,2,'markdown','markdown'),
+    edge(3,2,'relation','depends_on'), edge(4,0,'markdown','markdown',false)];
+});
+// Act and assert. Bounded paths, one authored reason per hop, an honest boundary.
+const candidates = () => review.nodes.detail.querySelectorAll('button').filter(b => b.dataset.review);
+assert.deepEqual(candidates().map(b=>b.dataset.review), ['fn:example','fnref:example']);
+assert.ok(text(review.nodes.detail).includes('sources[0].resource'));
+assert.ok(text(review.nodes.detail).includes('beyond'));
+candidates()[0].events.click();
+assert.equal(review.current(),'fn:example');
+assert.ok(review.nodes.detail.querySelectorAll('a').some(a=>a.href==='#ordinary'));
+// Match terms across the title and snippet, constrain the lifecycle, and reset.
+review.nodes.search.value = 'PROCEDURE 48';
+review.nodes.search.events.input();
+assert.equal(review.nodes.list.querySelectorAll('button').length,1);
+assert.ok(text(review.nodes.list).replace(/\s+/g, ' ').includes('delivery after 48 hours'));
+assert.equal(review.nodes.list.querySelectorAll('mark')[0].textContent, '48');
+review.nodes.attention.value = 'retired';
+review.nodes.attention.events.change();
+assert.equal(review.nodes.list.querySelectorAll('button').length,1);
+review.nodes.search.value = 'absent';
+review.nodes.search.events.input();
+assert.equal(review.nodes.list.querySelectorAll('button').length,0);
+assert.ok(text(review.nodes.list).includes('No matching'));
+review.nodes.reset.events.click();
+assert.equal(review.nodes.list.querySelectorAll('button').length,5);
+assert.equal(review.current(),'fn:example');
+assert.equal(review.nodes.search.value,'');
+review.nodes.attention.value = 'review';
+review.nodes.attention.events.change();
+assert.equal(review.nodes.list.querySelectorAll('button').length,1);
+let shortcutUsed=false;
+review.events.keydown({key:'/',target:{tagName:'BODY'},preventDefault(){shortcutUsed=true;}});
+assert.ok(shortcutUsed);
+console.log('Viewer review paths, filters, reset, source navigation and search shortcut passed.');

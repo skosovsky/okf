@@ -11,14 +11,17 @@ import (
 	"errors"
 	"fmt"
 	"html"
+	"html/template"
 	"net/http"
 	"os"
 	"path/filepath"
+	"regexp"
 	"sort"
 	"strings"
 	"time"
 
 	"github.com/skosovsky/okf/bundle"
+	"github.com/skosovsky/okf/internal/conceptgraph"
 	"github.com/skosovsky/okf/internal/markdownowner"
 	"github.com/yuin/goldmark"
 	"github.com/yuin/goldmark/ast"
@@ -30,6 +33,21 @@ import (
 
 //go:embed assets/*
 var assets embed.FS
+
+var viewerShell = template.Must(template.ParseFS(assets, "assets/shell.html"))
+
+// The renderer escapes text, discards raw HTML and quotes attributes. Remove
+// only its generated tags before decoding entities for plain-text snippets.
+var renderedTag = regexp.MustCompile(`<a [^>]*class="(?:footnote-ref|footnote-backref|source-footnote)"[^>]*>[^<]*</a>|<[^>]*>`)
+
+func visibleSearchText(markup, title string) string {
+	text := html.UnescapeString(renderedTag.ReplaceAllString(markup, ""))
+	// The separate title is already part of the search index and result card.
+	if strings.HasPrefix(markup, "<h1>") {
+		text = strings.TrimPrefix(text, title+"\n")
+	}
+	return strings.Join(strings.Fields(text), " ")
+}
 
 const ExporterVersion = "1"
 const DefaultMaxNodes = 10000
@@ -99,6 +117,7 @@ type Edge struct {
 	To          string `json:"to"`
 	FromConcept string `json:"from_concept"`
 	ToConcept   string `json:"to_concept"`
+	Family      string `json:"family,omitempty"`
 	Kind        string `json:"kind"`
 	Exists      bool   `json:"exists"`
 	Raw         string `json:"raw,omitempty"`
@@ -183,7 +202,7 @@ func Build(ctx context.Context, b *bundle.Bundle, options Options) (Projection, 
 		if !state.Valid {
 			status = "unresolved"
 		}
-		concept := Concept{ID: id, Title: title, Type: typ, SearchText: c.Document.Body, Status: status, Staleness: "unevaluated", Sources: []Source{}}
+		concept := Concept{ID: id, Title: title, Type: typ, Status: status, Staleness: "unevaluated", Sources: []Source{}}
 		if resolution.Effective == bundle.OKFVersion03 {
 			switch state.Effective {
 			case bundle.StatusStable, bundle.StatusDraft, bundle.StatusDeprecated:
@@ -252,6 +271,7 @@ func Build(ctx context.Context, b *bundle.Bundle, options Options) (Projection, 
 			return Projection{}, fmt.Errorf("render %s: %w", id, err)
 		}
 		concept.HTML = rendered.String()
+		concept.SearchText = visibleSearchText(concept.HTML, title)
 		fallback, err := c.Document.LegacyFallbackObservationContext(ctx)
 		if err != nil {
 			return Projection{}, err
@@ -290,27 +310,12 @@ func Build(ctx context.Context, b *bundle.Bundle, options Options) (Projection, 
 			concept.ComputationUnavailableReason = computation.UnavailableReason
 		}
 		p.Concepts = append(p.Concepts, concept)
-		links, err := b.LinksFromContext(ctx, c.ID)
+		err = conceptgraph.VisitFrom(ctx, b, c.ID, func(edge conceptgraph.Edge) error {
+			p.Edges = append(p.Edges, Edge{From: edge.From, To: edge.To, FromConcept: edge.FromConcept, ToConcept: edge.ToConcept, Family: edge.Family, Kind: edge.Kind, Exists: edge.Exists, Raw: edge.Raw})
+			return ctx.Err()
+		})
 		if err != nil {
 			return Projection{}, err
-		}
-		for _, link := range links {
-			p.Edges = append(p.Edges, Edge{From: id, To: link.Target.String(), FromConcept: id, ToConcept: link.Target.String(), Kind: "markdown", Exists: link.Exists, Raw: link.Raw})
-		}
-		pathEdges, err := b.PathConceptEdgesContext(ctx, c.ID)
-		if err != nil {
-			return Projection{}, err
-		}
-		for _, edge := range pathEdges {
-			target := edge.Target.String()
-			p.Edges = append(p.Edges, Edge{From: id, To: target, FromConcept: id, ToConcept: target, Kind: edge.FieldPath, Exists: true, Raw: edge.Raw})
-		}
-		relations, err := b.DeclaredSemanticLinksFromContext(ctx, c.ID)
-		if err != nil {
-			return Projection{}, err
-		}
-		for _, rel := range relations {
-			p.Edges = append(p.Edges, Edge{From: rel.Source.String(), To: rel.Target.String(), FromConcept: rel.Source.ID.String(), ToConcept: rel.Target.ID.String(), Kind: rel.Type, Exists: rel.TargetExists})
 		}
 	}
 	sort.Slice(p.Concepts, func(i, j int) bool { return p.Concepts[i].ID < p.Concepts[j].ID })
@@ -416,9 +421,10 @@ func RenderWithOptions(ctx context.Context, p Projection, options RenderOptions)
 	if language == "ru" {
 		ui = map[string]string{"title": "Просмотр знаний OKF", "search": "Поиск", "type": "Тип", "all": "Все типы", "graph": "Показать граф", "language": "Язык"}
 	}
-	enSelected, ruSelected := " selected", ""
+	ui["noscript"] = "Open this offline file in a browser with JavaScript enabled to read and search the notes."
 	if language == "ru" {
-		enSelected, ruSelected = "", " selected"
+		ui["russian"] = "yes"
+		ui["noscript"] = "Для чтения и поиска заметок откройте этот файл в браузере с включённым JavaScript."
 	}
 	var out bytes.Buffer
 	out.WriteString("<!doctype html><html lang=\"" + language + "\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"referrer\" content=\"no-referrer\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; script-src ")
@@ -429,7 +435,11 @@ func RenderWithOptions(ctx context.Context, p Projection, options RenderOptions)
 	}
 	out.WriteString("; img-src " + imagePolicy + "; connect-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'\"><title>" + ui["title"] + "</title><style>")
 	out.Write(css)
-	out.WriteString("</style></head><body><header><h1 id=\"viewer-title\">" + ui["title"] + "</h1><span id=\"summary\"></span></header><main><aside><label><span id=\"search-label\">" + ui["search"] + "</span> <input id=\"search\" type=\"search\" autocomplete=\"off\"></label><label><span id=\"type-label\">" + ui["type"] + "</span> <select id=\"type\"><option id=\"all-types\" value=\"\">" + ui["all"] + "</option></select></label><label><input id=\"show-graph\" type=\"checkbox\"> <span id=\"graph-label\">" + ui["graph"] + "</span></label><label><span id=\"language-label\">" + ui["language"] + "</span><select id=\"language\"><option value=\"en\"" + enSelected + ">English</option><option value=\"ru\"" + ruSelected + ">Русский</option></select></label><div id=\"list\" role=\"list\"></div></aside><section id=\"detail\" aria-live=\"polite\"></section></main><script id=\"okf-data\" type=\"application/json\">")
+	out.WriteString("</style></head><body>")
+	if err := viewerShell.Execute(&out, ui); err != nil {
+		return nil, err
+	}
+	out.WriteString(`<script id="okf-data" type="application/json">`)
 	out.Write(data)
 	out.WriteString("</script><script>")
 	out.Write(js)

@@ -1,9 +1,219 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-BnvvNVOPQnZ9A5CnK2a4md8KL+JYAmgC6TvhbttB1C0='; img-src 'none'; connect-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'"><title>OKF knowledge viewer</title><style>/* OKF viewer assets: original work; no third-party dependencies. */
-:root{font-family:system-ui,-apple-system,sans-serif;color:#16202b;background:#f4f6fa}*{box-sizing:border-box}body{margin:0}header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2rem;padding:1rem 1.5rem;background:#172335;color:#fff}h1{font-size:1.25rem;margin:0}#summary{overflow-wrap:anywhere;color:#bdcce0;font-size:.87rem}main{display:grid;grid-template-columns:minmax(250px,300px) 1fr;min-height:calc(100vh - 60px)}aside{padding:1rem;border-right:1px solid #d5dce5;background:#fff;max-height:calc(100vh - 60px);overflow:auto}label{display:block;margin-bottom:.75rem;font-size:.86rem}input[type=search],select{display:block;width:100%;padding:.45rem;border:1px solid #aeb9c7;border-radius:4px;margin-top:.25rem}#list button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #e5e9ef;background:transparent;padding:.65rem .25rem;color:#172335;cursor:pointer;overflow-wrap:anywhere}#list button:hover,#list button.active{background:#e7f0fc}#list small{display:block;color:#65758b}#detail{padding:1.5rem 2rem;min-width:0;max-width:1100px}#detail h2{overflow-wrap:anywhere;margin-top:0}.meta{display:flex;flex-wrap:wrap;gap:.4rem}.badge{background:#e8edf4;border-radius:3px;padding:.2rem .5rem;font-size:.8rem}.badge.stale,.badge.deprecated,.badge.invalid{background:#f8dede;color:#7c2424}.body{line-height:1.6;overflow-wrap:anywhere}.body pre{overflow:auto;background:#16202b;color:#f6f7f8;padding:.8rem;border-radius:5px}.body code{font-family:ui-monospace,monospace}.body blockquote{border-left:3px solid #aeb9c7;padding-left:1rem;margin-left:0}.edge,.source{padding:.35rem 0;overflow-wrap:anywhere}.edge button{border:0;background:none;color:#155da0;text-decoration:underline;cursor:pointer;font:inherit}.edge.missing{color:#7c2424}.graph{max-height:340px;overflow:auto;background:#fff;border:1px solid #d5dce5;border-radius:4px;padding:.7rem}.graph button{margin:.2rem}.empty{color:#65758b}a{color:#155da0}@media(max-width:700px){main{display:block}aside{max-height:35vh;border-right:0;border-bottom:1px solid #d5dce5}#detail{padding:1rem}}
-:where(.graph) svg{display:block;width:100%;height:300px}
-.body{overflow-x:auto}.body img{max-width:100%;height:auto}.body table{border-collapse:collapse}.body th,.body td{padding:.3rem .6rem;border:1px solid #d5dce5}
-.body .source-footnote{font-size:.75em;line-height:0;vertical-align:super}.source:focus{outline:2px solid #155da0;outline-offset:2px}
-</style></head><body><header><h1 id="viewer-title">OKF knowledge viewer</h1><span id="summary"></span></header><main><aside><label><span id="search-label">Search</span> <input id="search" type="search" autocomplete="off"></label><label><span id="type-label">Type</span> <select id="type"><option id="all-types" value="">All types</option></select></label><label><input id="show-graph" type="checkbox"> <span id="graph-label">Show graph</span></label><label><span id="language-label">Language</span><select id="language"><option value="en" selected>English</option><option value="ru">Русский</option></select></label><div id="list" role="list"></div></aside><section id="detail" aria-live="polite"></section></main><script id="okf-data" type="application/json">{"exporter_version":"1","spec_version":"0.2","spec_revision":"date-3fcbb9f","reference_time":"2026-09-26","reference_basis":"explicit-civil-date","concepts":[{"id":"architecture","title":"Package boundaries","type":"Architecture Note","html":"\u003ch1\u003eWhere should an implementation change go?\u003c/h1\u003e\n\u003cp\u003eThis is a Go module with separate surfaces for bundle parsing, validation, graph projection, mutation, durable storage, CLI, and MCP. Start from the contract owned by the relevant package; a CLI or MCP adapter should expose it rather than inventing different OKF semantics.\u003csup id=\"fnref:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e The module path is \u003ccode\u003egithub.com/skosovsky/okf\u003c/code\u003e.\u003csup id=\"fnref:2\"\u003e\u003ca href=\"#fn:2\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e2\u003c/a\u003e\u003c/sup\u003e\u003c/p\u003e\n\u003cp\u003eFor a version-selection change, see \u003ca href=\"versions.md\"\u003eVersion resolution\u003c/a\u003e. For a write, follow the \u003ca href=\"mutation.md\"\u003eMutation boundary\u003c/a\u003e into the \u003ca href=\"store.md\"\u003eDurable store\u003c/a\u003e.\u003c/p\u003e\n\u003cdiv class=\"footnotes\" role=\"doc-endnotes\"\u003e\n\u003chr\u003e\n\u003col\u003e\n\u003cli id=\"fn:1\"\u003e\n\u003cp\u003eToolkit guide, package and surface map.\u0026#160;\u003ca href=\"#fnref:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003cli id=\"fn:2\"\u003e\n\u003cp\u003eGo module declaration.\u0026#160;\u003ca href=\"#fnref:2\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003c/ol\u003e\n\u003c/div\u003e\n","search_text":"# Where should an implementation change go?\n\nThis is a Go module with separate surfaces for bundle parsing, validation, graph projection, mutation, durable storage, CLI, and MCP. Start from the contract owned by the relevant package; a CLI or MCP adapter should expose it rather than inventing different OKF semantics.[^toolkit] The module path is `github.com/skosovsky/okf`.[^module]\n\nFor a version-selection change, see [Version resolution](versions.md). For a write, follow the [Mutation boundary](mutation.md) into the [Durable store](store.md).\n\n[^toolkit]: Toolkit guide, package and surface map.\n[^module]: Go module declaration.","trust":"unverified","status":"draft","staleness":"unevaluated","sources":[{"id":"toolkit","title":"Toolkit guide","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/toolkit.md"},{"id":"module","title":"Go module declaration","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/go.mod"}]},{"id":"computations","title":"Inert computations","type":"Architecture Note","html":"\u003ch1\u003eDoes reading an Attested Computation execute it?\u003c/h1\u003e\n\u003cp\u003eNo. The bundle and graph APIs expose a typed definition only for the exact \u003ccode\u003etype: Attested Computation\u003c/code\u003e; they do not execute its executor or attester, issue a runtime receipt, or infer a verdict.\u003csup id=\"fnref:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e Resource fields and actor metadata grant no filesystem, network, shell, secret, or authentication authority. A separate trusted runtime and authorization would be needed to execute anything described by a bundle.\u003csup id=\"fnref:2\"\u003e\u003ca href=\"#fn:2\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e2\u003c/a\u003e\u003c/sup\u003e\u003c/p\u003e\n\u003cp\u003eThe \u003ca href=\"graph.md\"\u003eGraph projections\u003c/a\u003e can describe the contract without crossing this boundary.\u003c/p\u003e\n\u003cdiv class=\"footnotes\" role=\"doc-endnotes\"\u003e\n\u003chr\u003e\n\u003col\u003e\n\u003cli id=\"fn:1\"\u003e\n\u003cp\u003eConformance matrix, computation and execution boundaries.\u0026#160;\u003ca href=\"#fnref:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003cli id=\"fn:2\"\u003e\n\u003cp\u003eToolkit guide, security boundary.\u0026#160;\u003ca href=\"#fnref:2\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003c/ol\u003e\n\u003c/div\u003e\n","search_text":"# Does reading an Attested Computation execute it?\n\nNo. The bundle and graph APIs expose a typed definition only for the exact `type: Attested Computation`; they do not execute its executor or attester, issue a runtime receipt, or infer a verdict.[^matrix] Resource fields and actor metadata grant no filesystem, network, shell, secret, or authentication authority. A separate trusted runtime and authorization would be needed to execute anything described by a bundle.[^toolkit]\n\nThe [Graph projections](graph.md) can describe the contract without crossing this boundary.\n\n[^matrix]: Conformance matrix, computation and execution boundaries.\n[^toolkit]: Toolkit guide, security boundary.","trust":"unverified","status":"draft","staleness":"unevaluated","sources":[{"id":"matrix","title":"OKF v0.2 conformance matrix","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/contracts/okf-v0.2-conformance.md"},{"id":"toolkit","title":"Toolkit security boundary","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/toolkit.md"}]},{"id":"graph","title":"Graph projections","type":"Architecture Note","html":"\u003ch1\u003eIs the JSON-LD vocabulary part of OKF?\u003c/h1\u003e\n\u003cp\u003eThe upstream OKF v0.2 document contract does not define an RDF ontology or JSON-LD context. This toolkit exposes an explicit \u003ccode\u003eskosovsky/okf\u003c/code\u003e graph profile and retains a legacy profile; declared/effective OKF version and graph profile version are separate.\u003csup id=\"fnref:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e\u003csup id=\"fnref:2\"\u003e\u003ca href=\"#fn:2\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e2\u003c/a\u003e\u003c/sup\u003e The projection draws from typed bundle data. Unknown YAML does not turn into invented predicates, and rendering does not run code or fetch network resources.\u003csup id=\"fnref1:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e\u003c/p\u003e\n\u003cp\u003eFor computation nodes, see \u003ca href=\"computations.md\"\u003eInert computations\u003c/a\u003e.\u003c/p\u003e\n\u003cdiv class=\"footnotes\" role=\"doc-endnotes\"\u003e\n\u003chr\u003e\n\u003col\u003e\n\u003cli id=\"fn:1\"\u003e\n\u003cp\u003eADR 0001, scope and compatibility decision.\u0026#160;\u003ca href=\"#fnref:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u0026#160;\u003ca href=\"#fnref1:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003cli id=\"fn:2\"\u003e\n\u003cp\u003e\u003ccode\u003egraph/projection.go\u003c/code\u003e, explicit projection metadata.\u0026#160;\u003ca href=\"#fnref:2\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003c/ol\u003e\n\u003c/div\u003e\n","search_text":"# Is the JSON-LD vocabulary part of OKF?\n\nThe upstream OKF v0.2 document contract does not define an RDF ontology or JSON-LD context. This toolkit exposes an explicit `skosovsky/okf` graph profile and retains a legacy profile; declared/effective OKF version and graph profile version are separate.[^adr][^projection] The projection draws from typed bundle data. Unknown YAML does not turn into invented predicates, and rendering does not run code or fetch network resources.[^adr]\n\nFor computation nodes, see [Inert computations](computations.md).\n\n[^adr]: ADR 0001, scope and compatibility decision.\n[^projection]: `graph/projection.go`, explicit projection metadata.","trust":"unverified","status":"draft","staleness":"unevaluated","sources":[{"id":"adr","title":"Graph projection decision","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/adr/0001-okf-v02-graph-projection.md"},{"id":"projection","title":"Toolkit graph projection","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/graph/projection.go"}]},{"id":"mcp","title":"MCP contracts","type":"Architecture Note","html":"\u003ch1\u003eWhich MCP operation should an agent call?\u003c/h1\u003e\n\u003cp\u003eThe stdio server has thirteen tools.\u003csup id=\"fnref:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e The original five read/write operations (\u003ccode\u003elist_concepts\u003c/code\u003e, \u003ccode\u003eread_concept\u003c/code\u003e, \u003ccode\u003evalidate_bundle\u003c/code\u003e, \u003ccode\u003eget_semantic_graph\u003c/code\u003e, \u003ccode\u003ewrite_concept\u003c/code\u003e) and the preview/apply pairs for concept patches and v0.2 migrations remain available.\u003csup id=\"fnref:2\"\u003e\u003ca href=\"#fn:2\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e2\u003c/a\u003e\u003c/sup\u003e\u003csup id=\"fnref:3\"\u003e\u003ca href=\"#fn:3\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e3\u003c/a\u003e\u003c/sup\u003e Two read-only operations add bounded concept search (\u003ccode\u003esearch_concepts\u003c/code\u003e) and incoming/outgoing neighbors (\u003ccode\u003eget_neighbors\u003c/code\u003e). Search ranks literal matches in ID and metadata ahead of body matches. Neighbors keep Markdown navigation, typed relations, and provenance source links distinct. Both report truncation and use a declared temporal profile when freshness is requested.\u003csup id=\"fnref:4\"\u003e\u003ca href=\"#fn:4\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e4\u003c/a\u003e\u003c/sup\u003e A third preview/apply pair upgrades a pinned bundle from date to instant temporal semantics.\u003csup id=\"fnref1:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e\u003csup id=\"fnref:5\"\u003e\u003ca href=\"#fn:5\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e5\u003c/a\u003e\u003c/sup\u003e Structured outputs follow checked-in schemas; apply operations require their respective preview evidence.\u003csup id=\"fnref1:3\"\u003e\u003ca href=\"#fn:3\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e3\u003c/a\u003e\u003c/sup\u003e\u003csup id=\"fnref1:5\"\u003e\u003ca href=\"#fn:5\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e5\u003c/a\u003e\u003c/sup\u003e\u003c/p\u003e\n\u003cp\u003eUse \u003ca href=\"versions.md\"\u003eVersion resolution\u003c/a\u003e when selecting a reader contract and \u003ca href=\"mutation.md\"\u003eMutation boundary\u003c/a\u003e for write safety.\u003c/p\u003e\n\u003cdiv class=\"footnotes\" role=\"doc-endnotes\"\u003e\n\u003chr\u003e\n\u003col\u003e\n\u003cli id=\"fn:1\"\u003e\n\u003cp\u003eGo server registration at the pinned implementation commit.\u0026#160;\u003ca href=\"#fnref:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u0026#160;\u003ca href=\"#fnref1:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003cli id=\"fn:2\"\u003e\n\u003cp\u003eToolkit guide, MCP tool list and proof rules.\u0026#160;\u003ca href=\"#fnref:2\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003cli id=\"fn:3\"\u003e\n\u003cp\u003eMCP tool schema definitions.\u0026#160;\u003ca href=\"#fnref:3\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u0026#160;\u003ca href=\"#fnref1:3\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003cli id=\"fn:4\"\u003e\n\u003cp\u003eQuery contract at the pinned implementation commit.\u0026#160;\u003ca href=\"#fnref:4\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003cli id=\"fn:5\"\u003e\n\u003cp\u003eTemporal upgrade apply schema at the pinned implementation commit.\u0026#160;\u003ca href=\"#fnref:5\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u0026#160;\u003ca href=\"#fnref1:5\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003c/ol\u003e\n\u003c/div\u003e\n","search_text":"# Which MCP operation should an agent call?\n\nThe stdio server has thirteen tools.[^current-tools] The original five read/write operations (`list_concepts`, `read_concept`, `validate_bundle`, `get_semantic_graph`, `write_concept`) and the preview/apply pairs for concept patches and v0.2 migrations remain available.[^toolkit][^contracts] Two read-only operations add bounded concept search (`search_concepts`) and incoming/outgoing neighbors (`get_neighbors`). Search ranks literal matches in ID and metadata ahead of body matches. Neighbors keep Markdown navigation, typed relations, and provenance source links distinct. Both report truncation and use a declared temporal profile when freshness is requested.[^query-contract] A third preview/apply pair upgrades a pinned bundle from date to instant temporal semantics.[^current-tools][^upgrade-contract] Structured outputs follow checked-in schemas; apply operations require their respective preview evidence.[^contracts][^upgrade-contract]\n\nUse [Version resolution](versions.md) when selecting a reader contract and [Mutation boundary](mutation.md) for write safety.\n\n[^toolkit]: Toolkit guide, MCP tool list and proof rules.\n[^contracts]: MCP tool schema definitions.\n[^current-tools]: Go server registration at the pinned implementation commit.\n[^query-contract]: Query contract at the pinned implementation commit.\n[^upgrade-contract]: Temporal upgrade apply schema at the pinned implementation commit.","trust":"unverified","status":"draft","staleness":"unevaluated","sources":[{"id":"toolkit","title":"Toolkit MCP guide","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/toolkit.md"},{"id":"contracts","title":"MCP tool contracts","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/internal/mcpserver/contracts.go"},{"id":"current-tools","title":"Current Go MCP tool registration","resource":"https://github.com/skosovsky/okf/blob/0f15ab4091203f11caa7fb0b9e02da47d719a051/internal/mcpserver/server.go"},{"id":"query-contract","title":"Current MCP concept query contract","resource":"https://github.com/skosovsky/okf/blob/0f15ab4091203f11caa7fb0b9e02da47d719a051/docs/contracts/concept-queries.md"},{"id":"upgrade-contract","title":"Current temporal upgrade apply contract","resource":"https://github.com/skosovsky/okf/blob/0f15ab4091203f11caa7fb0b9e02da47d719a051/internal/mcpserver/contracts/apply_temporal_upgrade.input.schema.json"}]},{"id":"mutation","title":"Mutation boundary","type":"Architecture Note","html":"\u003ch1\u003eWhere is the write boundary?\u003c/h1\u003e\n\u003cp\u003eA proposed edit becomes a typed \u003ccode\u003estore.ChangeSet\u003c/code\u003e operation, then a preview tied to an expected revision and plan digest, followed by an authorized apply through the store. The MCP patch path requires that preview evidence for apply.\u003csup id=\"fnref:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e\u003csup id=\"fnref:2\"\u003e\u003ca href=\"#fn:2\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e2\u003c/a\u003e\u003c/sup\u003e The Go operation union accepts documented concrete variants; unknown variants are rejected.\u003csup id=\"fnref:3\"\u003e\u003ca href=\"#fn:3\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e3\u003c/a\u003e\u003c/sup\u003e\u003c/p\u003e\n\u003cp\u003eChangeSet format v1 remains the canonical envelope for request digests, journals, receipts and idempotency; adding distinct v0.2 operation tags did not change the envelope.\u003csup id=\"fnref1:3\"\u003e\u003ca href=\"#fn:3\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e3\u003c/a\u003e\u003c/sup\u003e Follow the \u003ca href=\"store.md\"\u003eDurable store\u003c/a\u003e for commit and recovery behavior.\u003c/p\u003e\n\u003cdiv class=\"footnotes\" role=\"doc-endnotes\"\u003e\n\u003chr\u003e\n\u003col\u003e\n\u003cli id=\"fn:1\"\u003e\n\u003cp\u003eToolkit guide, mutation and MCP apply contracts.\u0026#160;\u003ca href=\"#fnref:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003cli id=\"fn:2\"\u003e\n\u003cp\u003e\u003ccode\u003estore/change.go\u003c/code\u003e, operation types and validation.\u0026#160;\u003ca href=\"#fnref:2\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003cli id=\"fn:3\"\u003e\n\u003cp\u003eADR 0002, ChangeSet v1 compatibility decision.\u0026#160;\u003ca href=\"#fnref:3\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u0026#160;\u003ca href=\"#fnref1:3\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003c/ol\u003e\n\u003c/div\u003e\n","search_text":"# Where is the write boundary?\n\nA proposed edit becomes a typed `store.ChangeSet` operation, then a preview tied to an expected revision and plan digest, followed by an authorized apply through the store. The MCP patch path requires that preview evidence for apply.[^toolkit][^change] The Go operation union accepts documented concrete variants; unknown variants are rejected.[^adr]\n\nChangeSet format v1 remains the canonical envelope for request digests, journals, receipts and idempotency; adding distinct v0.2 operation tags did not change the envelope.[^adr] Follow the [Durable store](store.md) for commit and recovery behavior.\n\n[^toolkit]: Toolkit guide, mutation and MCP apply contracts.\n[^change]: `store/change.go`, operation types and validation.\n[^adr]: ADR 0002, ChangeSet v1 compatibility decision.","trust":"unverified","status":"draft","staleness":"unevaluated","sources":[{"id":"toolkit","title":"Toolkit guide","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/toolkit.md"},{"id":"change","title":"ChangeSet operation contract","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/store/change.go"},{"id":"adr","title":"ChangeSet v1 operation-tag decision","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/adr/0002-changeset-v1-additive-operation-tags.md"}]},{"id":"platforms","title":"Supported platforms","type":"Architecture Note","html":"\u003ch1\u003eCan this host use the durable store?\u003c/h1\u003e\n\u003cp\u003eThe \u003ccode\u003estore/fs\u003c/code\u003e durable backend targets Darwin and Linux, subject to filesystem capability checks. Windows and other targets are compile-safe, but \u003ccode\u003eOpen\u003c/code\u003e and \u003ccode\u003eOpenContext\u003c/code\u003e return \u003ccode\u003e*fs.UnsupportedPlatformError\u003c/code\u003e rather than claiming durability.\u003csup id=\"fnref:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e\u003csup id=\"fnref:2\"\u003e\u003ca href=\"#fn:2\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e2\u003c/a\u003e\u003c/sup\u003e Callers can inspect it with \u003ccode\u003eerrors.Is(err, fs.ErrUnsupportedPlatform)\u003c/code\u003e and \u003ccode\u003eerrors.As\u003c/code\u003e.\u003csup id=\"fnref1:2\"\u003e\u003ca href=\"#fn:2\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e2\u003c/a\u003e\u003c/sup\u003e\u003c/p\u003e\n\u003cp\u003eThis concerns the \u003ca href=\"store.md\"\u003eDurable store\u003c/a\u003e, not whether the read-only Go packages can compile.\u003c/p\u003e\n\u003cdiv class=\"footnotes\" role=\"doc-endnotes\"\u003e\n\u003chr\u003e\n\u003col\u003e\n\u003cli id=\"fn:1\"\u003e\n\u003cp\u003e\u003ccode\u003estore/fs/fs.go\u003c/code\u003e, package comment and unsupported-platform error.\u0026#160;\u003ca href=\"#fnref:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003cli id=\"fn:2\"\u003e\n\u003cp\u003eRelease engineering contract, platform matrix.\u0026#160;\u003ca href=\"#fnref:2\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u0026#160;\u003ca href=\"#fnref1:2\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003c/ol\u003e\n\u003c/div\u003e\n","search_text":"# Can this host use the durable store?\n\nThe `store/fs` durable backend targets Darwin and Linux, subject to filesystem capability checks. Windows and other targets are compile-safe, but `Open` and `OpenContext` return `*fs.UnsupportedPlatformError` rather than claiming durability.[^fs][^release] Callers can inspect it with `errors.Is(err, fs.ErrUnsupportedPlatform)` and `errors.As`.[^release]\n\nThis concerns the [Durable store](store.md), not whether the read-only Go packages can compile.\n\n[^fs]: `store/fs/fs.go`, package comment and unsupported-platform error.\n[^release]: Release engineering contract, platform matrix.","trust":"unverified","status":"draft","staleness":"unevaluated","sources":[{"id":"release","title":"Release engineering contract","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/release-engineering.md"},{"id":"fs","title":"Filesystem store platform contract","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/store/fs/fs.go"}]},{"id":"release","title":"Release evidence","type":"Architecture Note","html":"\u003ch1\u003eWhat evidence is needed before release?\u003c/h1\u003e\n\u003cp\u003eThe CI workflow supplies executable quality gates across supported Go targets and checks the release tag's relationship to \u003ccode\u003emain\u003c/code\u003e on version-tag pushes.\u003csup id=\"fnref:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e\u003csup id=\"fnref:2\"\u003e\u003ca href=\"#fn:2\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e2\u003c/a\u003e\u003c/sup\u003e A release record must link the issue, reviewable diff, commits, CI run, existing annotated tag, verification evidence, and remaining follow-ups.\u003csup id=\"fnref1:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e A draft release page does not establish that its future tag exists.\u003csup id=\"fnref2:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e\u003c/p\u003e\n\u003cp\u003eThe platform matrix belongs to \u003ca href=\"platforms.md\"\u003eSupported platforms\u003c/a\u003e; the OKF format version is covered by \u003ca href=\"versions.md\"\u003eVersion resolution\u003c/a\u003e.\u003c/p\u003e\n\u003cdiv class=\"footnotes\" role=\"doc-endnotes\"\u003e\n\u003chr\u003e\n\u003col\u003e\n\u003cli id=\"fn:1\"\u003e\n\u003cp\u003eRelease engineering contract, CI and release-record requirements.\u0026#160;\u003ca href=\"#fnref:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u0026#160;\u003ca href=\"#fnref1:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u0026#160;\u003ca href=\"#fnref2:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003cli id=\"fn:2\"\u003e\n\u003cp\u003eCI workflow implementation.\u0026#160;\u003ca href=\"#fnref:2\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003c/ol\u003e\n\u003c/div\u003e\n","search_text":"# What evidence is needed before release?\n\nThe CI workflow supplies executable quality gates across supported Go targets and checks the release tag's relationship to `main` on version-tag pushes.[^release][^workflow] A release record must link the issue, reviewable diff, commits, CI run, existing annotated tag, verification evidence, and remaining follow-ups.[^release] A draft release page does not establish that its future tag exists.[^release]\n\nThe platform matrix belongs to [Supported platforms](platforms.md); the OKF format version is covered by [Version resolution](versions.md).\n\n[^release]: Release engineering contract, CI and release-record requirements.\n[^workflow]: CI workflow implementation.","trust":"unverified","status":"draft","staleness":"unevaluated","sources":[{"id":"release","title":"Release engineering contract","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/release-engineering.md"},{"id":"workflow","title":"CI workflow","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/.github/workflows/ci.yml"}]},{"id":"store","title":"Durable store","type":"Architecture Note","html":"\u003ch1\u003eWhat survives a failed or repeated write?\u003c/h1\u003e\n\u003cp\u003eThe filesystem backend coordinates writes with an advisory root-inode lock and uses a journal to complete an unfinished transaction to its recorded post-state before the next store observation or mutation.\u003csup id=\"fnref:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e The \u003ccode\u003e.okf\u003c/code\u003e directory inside an opened bundle holds private staging and receipt metadata; it is not a place to author concepts.\u003csup id=\"fnref1:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e Preview and apply are bound to revision and plan evidence, and committed results carry store receipts distinct from computation receipts.\u003csup id=\"fnref:2\"\u003e\u003ca href=\"#fn:2\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e2\u003c/a\u003e\u003c/sup\u003e\u003c/p\u003e\n\u003cp\u003eRead the \u003ca href=\"mutation.md\"\u003eMutation boundary\u003c/a\u003e before calling commit and \u003ca href=\"platforms.md\"\u003eSupported platforms\u003c/a\u003e before choosing a backend.\u003c/p\u003e\n\u003cdiv class=\"footnotes\" role=\"doc-endnotes\"\u003e\n\u003chr\u003e\n\u003col\u003e\n\u003cli id=\"fn:1\"\u003e\n\u003cp\u003e\u003ccode\u003estore/fs/fs.go\u003c/code\u003e, package contract and private directory.\u0026#160;\u003ca href=\"#fnref:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u0026#160;\u003ca href=\"#fnref1:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003cli id=\"fn:2\"\u003e\n\u003cp\u003eToolkit guide, mutation durability and receipt distinction.\u0026#160;\u003ca href=\"#fnref:2\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003c/ol\u003e\n\u003c/div\u003e\n","search_text":"# What survives a failed or repeated write?\n\nThe filesystem backend coordinates writes with an advisory root-inode lock and uses a journal to complete an unfinished transaction to its recorded post-state before the next store observation or mutation.[^fs] The `.okf` directory inside an opened bundle holds private staging and receipt metadata; it is not a place to author concepts.[^fs] Preview and apply are bound to revision and plan evidence, and committed results carry store receipts distinct from computation receipts.[^toolkit]\n\nRead the [Mutation boundary](mutation.md) before calling commit and [Supported platforms](platforms.md) before choosing a backend.\n\n[^fs]: `store/fs/fs.go`, package contract and private directory.\n[^toolkit]: Toolkit guide, mutation durability and receipt distinction.","trust":"unverified","status":"draft","staleness":"unevaluated","sources":[{"id":"fs","title":"Filesystem store implementation","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/store/fs/fs.go"},{"id":"toolkit","title":"Toolkit guide","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/toolkit.md"}]},{"id":"validation","title":"Validation policy","type":"Architecture Note","html":"\u003ch1\u003eDoes a warning make a bundle nonconformant?\u003c/h1\u003e\n\u003cp\u003eBase errors concern concept frontmatter and \u003ccode\u003etype\u003c/code\u003e, plus structure of present reserved \u003ccode\u003eindex.md\u003c/code\u003e and \u003ccode\u003elog.md\u003c/code\u003e. Optional provenance, lifecycle, computation and unknown extension fields do not become base errors solely because they are absent or unfamiliar.\u003csup id=\"fnref:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e Strict validation checks present v0.2 families as guidance; links and orphan checks are opt-in. Staleness needs an explicit reference time, making CI results reproducible.\u003csup id=\"fnref:2\"\u003e\u003ca href=\"#fn:2\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e2\u003c/a\u003e\u003c/sup\u003e\u003c/p\u003e\n\u003cp\u003eThe source of truth for a diagnostic code is the \u003ca href=\"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/contracts/okf-v0.2-conformance.md\"\u003econformance matrix\u003c/a\u003e. See \u003ca href=\"versions.md\"\u003eVersion resolution\u003c/a\u003e before interpreting a bundle.\u003c/p\u003e\n\u003cdiv class=\"footnotes\" role=\"doc-endnotes\"\u003e\n\u003chr\u003e\n\u003col\u003e\n\u003cli id=\"fn:1\"\u003e\n\u003cp\u003eConformance matrix, base and strict diagnostic boundaries.\u0026#160;\u003ca href=\"#fnref:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003cli id=\"fn:2\"\u003e\n\u003cp\u003eToolkit guide, validation commands and flags.\u0026#160;\u003ca href=\"#fnref:2\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003c/ol\u003e\n\u003c/div\u003e\n","search_text":"# Does a warning make a bundle nonconformant?\n\nBase errors concern concept frontmatter and `type`, plus structure of present reserved `index.md` and `log.md`. Optional provenance, lifecycle, computation and unknown extension fields do not become base errors solely because they are absent or unfamiliar.[^matrix] Strict validation checks present v0.2 families as guidance; links and orphan checks are opt-in. Staleness needs an explicit reference time, making CI results reproducible.[^toolkit]\n\nThe source of truth for a diagnostic code is the [conformance matrix](https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/contracts/okf-v0.2-conformance.md). See [Version resolution](versions.md) before interpreting a bundle.\n\n[^matrix]: Conformance matrix, base and strict diagnostic boundaries.\n[^toolkit]: Toolkit guide, validation commands and flags.","trust":"unverified","status":"draft","staleness":"unevaluated","sources":[{"id":"matrix","title":"OKF v0.2 conformance matrix","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/contracts/okf-v0.2-conformance.md"},{"id":"toolkit","title":"Toolkit guide","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/toolkit.md"}]},{"id":"versions","title":"Version resolution","type":"Architecture Note","html":"\u003ch1\u003eWhich version controls this bundle?\u003c/h1\u003e\n\u003cp\u003eThe root \u003ccode\u003eindex.md\u003c/code\u003e declares the OKF document contract with \u003ccode\u003eokf_version\u003c/code\u003e; a Go module release or plugin package version does not select that contract.\u003csup id=\"fnref:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e The resolver keeps the declared version, effective reader version, selection source, and compatibility mode separately. An absent declaration defaults to v0.2; a supported explicit selector is an assertion, and a conflict fails. A canonical unknown future declaration remains visible while the reader uses best-effort v0.2 semantics.\u003csup id=\"fnref:2\"\u003e\u003ca href=\"#fn:2\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e2\u003c/a\u003e\u003c/sup\u003e\u003c/p\u003e\n\u003cp\u003eThis bundle declares \u003ccode\u003e0.2\u003c/code\u003e in its root index. See \u003ca href=\"validation.md\"\u003eValidation policy\u003c/a\u003e for malformed declarations.\u003c/p\u003e\n\u003cdiv class=\"footnotes\" role=\"doc-endnotes\"\u003e\n\u003chr\u003e\n\u003col\u003e\n\u003cli id=\"fn:1\"\u003e\n\u003cp\u003eToolkit guide, version axes and resolution rules.\u0026#160;\u003ca href=\"#fnref:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003cli id=\"fn:2\"\u003e\n\u003cp\u003e\u003ccode\u003ebundle/version.go\u003c/code\u003e, \u003ccode\u003eVersionResolution\u003c/code\u003e and \u003ccode\u003eResolveVersion\u003c/code\u003e.\u0026#160;\u003ca href=\"#fnref:2\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003c/ol\u003e\n\u003c/div\u003e\n","search_text":"# Which version controls this bundle?\n\nThe root `index.md` declares the OKF document contract with `okf_version`; a Go module release or plugin package version does not select that contract.[^toolkit] The resolver keeps the declared version, effective reader version, selection source, and compatibility mode separately. An absent declaration defaults to v0.2; a supported explicit selector is an assertion, and a conflict fails. A canonical unknown future declaration remains visible while the reader uses best-effort v0.2 semantics.[^version-code]\n\nThis bundle declares `0.2` in its root index. See [Validation policy](validation.md) for malformed declarations.\n\n[^version-code]: `bundle/version.go`, `VersionResolution` and `ResolveVersion`.\n[^toolkit]: Toolkit guide, version axes and resolution rules.","trust":"unverified","status":"draft","staleness":"unevaluated","sources":[{"id":"version-code","title":"Bundle version resolver","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/bundle/version.go"},{"id":"toolkit","title":"Toolkit guide","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/toolkit.md"}]}],"edges":[{"from":"architecture","to":"mutation","from_concept":"architecture","to_concept":"mutation","kind":"markdown","exists":true,"raw":"mutation.md"},{"from":"architecture","to":"store","from_concept":"architecture","to_concept":"store","kind":"markdown","exists":true,"raw":"store.md"},{"from":"architecture","to":"versions","from_concept":"architecture","to_concept":"versions","kind":"markdown","exists":true,"raw":"versions.md"},{"from":"computations","to":"graph","from_concept":"computations","to_concept":"graph","kind":"markdown","exists":true,"raw":"graph.md"},{"from":"graph","to":"computations","from_concept":"graph","to_concept":"computations","kind":"markdown","exists":true,"raw":"computations.md"},{"from":"mcp","to":"mutation","from_concept":"mcp","to_concept":"mutation","kind":"markdown","exists":true,"raw":"mutation.md"},{"from":"mcp","to":"versions","from_concept":"mcp","to_concept":"versions","kind":"markdown","exists":true,"raw":"versions.md"},{"from":"mutation","to":"store","from_concept":"mutation","to_concept":"store","kind":"markdown","exists":true,"raw":"store.md"},{"from":"platforms","to":"store","from_concept":"platforms","to_concept":"store","kind":"markdown","exists":true,"raw":"store.md"},{"from":"release","to":"platforms","from_concept":"release","to_concept":"platforms","kind":"markdown","exists":true,"raw":"platforms.md"},{"from":"release","to":"versions","from_concept":"release","to_concept":"versions","kind":"markdown","exists":true,"raw":"versions.md"},{"from":"store","to":"mutation","from_concept":"store","to_concept":"mutation","kind":"markdown","exists":true,"raw":"mutation.md"},{"from":"store","to":"platforms","from_concept":"store","to_concept":"platforms","kind":"markdown","exists":true,"raw":"platforms.md"},{"from":"validation","to":"versions","from_concept":"validation","to_concept":"versions","kind":"markdown","exists":true,"raw":"versions.md"},{"from":"versions","to":"validation","from_concept":"versions","to_concept":"validation","kind":"markdown","exists":true,"raw":"validation.md"}]}</script><script>/* OKF viewer assets: original work; no third-party dependencies or fetches. */
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-T0Wzo30MQUkqHw4kAs4LDQ/IaAbe8d9R/tF+F/cBYZA='; img-src 'none'; connect-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'"><title>OKF knowledge viewer</title><style>/* Single-file reader. No remote fonts, images or other dependencies. */
+:root {
+  --ink:#152e35;
+  --soft:#51676b;
+  --accent:#006857;
+  --pale:#e4f5ef;
+  --line:#d9e3df;
+  --paper:#f5f8f6;
+  --bar:68px;
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  color:var(--ink);
+  background:white;
+  scroll-padding-top:calc(var(--bar) + 16px);
+}
+* { box-sizing:border-box }
+body, h1, h2, h3, p { margin:0 }
+button, input, select { color:inherit; font:inherit; border:1px solid var(--line); border-radius:9px; background:white }
+button, select, input[type=checkbox], summary { cursor:pointer }
+button:hover, select:hover { border-color:var(--accent) }
+button:disabled { color:var(--soft); cursor:default }
+a { color:var(--accent); text-decoration-thickness:1px; text-underline-offset:3px }
+a:hover { text-decoration-thickness:2px }
+code, pre, kbd, .identity, .chain { font-family:ui-monospace,"SFMono-Regular",Consolas,monospace }
+:focus-visible, .source:focus { outline:3px solid #138c78; outline-offset:3px }
+.bar :focus-visible { outline-color:#97ffdc }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.bar {
+  height:var(--bar);
+  position:sticky;
+  z-index:3;
+  top:0;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  background:#102f37;
+  color:white;
+  padding:0 max(24px,calc((100% - 1440px)/2 + 24px));
+}
+.brand { display:flex; align-items:center; min-width:0; margin-right:auto; gap:12px }
+.brand svg, .bar button svg { flex-shrink:0 }
+.brand h1 { font-size:1.06rem; font-weight:640; line-height:1.35; text-overflow:ellipsis; overflow:hidden; white-space:nowrap }
+.bar select, .bar button { background:#1a4048; color:white; border-color:#567178; font-size:.86rem; min-height:40px; padding:6px 10px }
+#toggle-list { display:none; align-items:center; gap:7px; flex-shrink:0 }
+noscript { display:block; padding:20px }
+main { display:grid; grid-template-columns:clamp(320px,28%,380px) minmax(0,1fr); max-width:1440px; margin:auto }
+aside {
+  position:sticky;
+  top:var(--bar);
+  height:calc(100vh - var(--bar));
+  height:calc(100dvh - var(--bar));
+  display:flex;
+  flex-direction:column;
+  padding:24px 20px 0;
+  border-right:1px solid var(--line);
+  background:var(--paper);
+  min-width:0;
+}
+.query { display:block; position:relative; font-size:.92rem; font-weight:650 }
+input[type=search] { display:block; margin-top:9px; padding:10px 14px; width:100%; font-size:1rem; font-weight:400; min-height:46px }
+input::placeholder { color:#64767b }
+kbd { position:absolute; bottom:11px; right:12px; font-size:.8rem; color:var(--soft); border:1px solid #d7e1df; border-radius:4px; text-align:center; width:22px; pointer-events:none }
+input:not(:placeholder-shown) + kbd, input:focus + kbd { display:none }
+.selects { display:grid; grid-template-columns:1fr 1.25fr; gap:8px; margin:12px 0 6px }
+.selects label { min-width:0 }
+select { padding:7px 8px; width:100%; font-size:.88rem; min-height:40px; text-overflow:ellipsis }
+.result-info, .tools, .review-title { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap }
+.result-info, #summary, .tools, .deadline, .explain, .boundary { color:var(--soft); font-size:.84rem }
+#reset, .more { color:var(--accent); background:transparent; border:0; padding:9px 1px; font-weight:600; min-height:40px }
+#reset:disabled { visibility:hidden }
+#list { overflow:auto; overscroll-behavior:contain; padding:5px; margin:0 -5px; flex:1; min-height:82px }
+#summary { padding:16px 0; border-top:1px solid var(--line); margin-top:10px; font-size:.78rem }
+.choice, .path { display:block; text-align:left; width:100%; overflow-wrap:anywhere; line-height:1.4 }
+.choice { font-size:.94rem; background:transparent; border-color:transparent; font-weight:610; padding:14px; margin-bottom:5px }
+.choice:hover { border-color:#b4cdc5; background:white }
+.choice.active { color:#025848; background:#def2ea; border-color:#acd8c8; box-shadow:inset 3px 0 #008064 }
+.identity, .excerpt { display:block; font-weight:400; margin-top:6px; color:var(--soft); font-size:.76rem }
+.excerpt { font:400 .85rem/1.5 system-ui,sans-serif }
+mark { color:inherit; background:#ffe595; border-radius:2px }
+.flag { display:inline-block; font-size:.75rem; font-weight:550; color:#8c480b; margin-top:5px }
+article { min-width:0; padding:26px clamp(30px,6vw,108px) 80px }
+article > * { max-width:830px; margin-inline:auto }
+.tools { margin-bottom:24px; font-weight:500; border-bottom:1px solid var(--line); padding-bottom:14px }
+.graph-toggle { display:inline-flex; gap:7px; align-items:center; cursor:pointer; min-height:32px }
+.graph-toggle input { margin:0; width:17px; height:17px; accent-color:var(--accent) }
+#detail { outline:none; overflow-wrap:anywhere }
+#detail:focus-visible h2 { text-decoration:underline; text-decoration-color:#71cfb5; text-underline-offset:6px }
+h2 { font-size:clamp(1.75rem,2.9vw,2.45rem); font-weight:700; letter-spacing:-.03em; line-height:1.15; text-wrap:balance }
+h3 { font-size:1.15rem; margin:28px 0 10px; letter-spacing:-.015em; line-height:1.3 }
+.note-id { display:inline-block; font-size:.83rem; color:var(--soft); margin-top:7px }
+.meta { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:18px 0 10px }
+.badge, .distance { display:inline-block; font-size:.8rem; line-height:1.45; padding:4px 9px; border-radius:6px; color:#285a53; background:#e7f4ef; font-weight:550 }
+.badge:first-child { color:#405762; background:#eef2f3 }
+.badge.stale, .missing .badge, .boundary { color:#88420b; background:#fff2dd }
+.replacement { color:white; background:var(--accent); padding:12px 16px; margin:6px 0 10px; font-weight:600; border:0; text-align:left; overflow-wrap:anywhere }
+.replacement:hover { background:#014e43 }
+.history { margin-top:5px; font-size:.87rem; color:var(--soft) }
+summary { color:var(--accent); font-weight:550; padding:6px 0 }
+.body { margin:20px 0; font-size:1.065rem; line-height:1.72; overflow-x:auto }
+.body p + p { margin-top:14px }
+.body h1, .body h2, .body h3 { font-size:1.27em; margin:1.25em 0 .45em }
+.body pre { padding:16px; font-size:.85rem; background:var(--paper); border-radius:8px; overflow:auto }
+.body img { max-width:100%; height:auto }
+.body table { border-collapse:collapse; font-size:.95rem }
+.body th, .body td { padding:.45rem .7rem; border:1px solid var(--line) }
+.body blockquote { border-left:3px solid #92c9ba; padding-left:16px; margin:14px 0 }
+.body .source-footnote { font-size:.72em; vertical-align:super; line-height:0 }
+.body .footnotes { font-size:.9rem; color:var(--soft) }
+.body hr { margin:20px 0 0; border:0; border-top:1px solid var(--line) }
+.body ol, .body ul { padding-inline-start:24px }
+.source { border-left:3px solid #00836c; background:var(--paper); padding:14px 17px; margin:8px 0; border-radius:0 8px 8px 0; font-size:.95rem }
+.source a { font-weight:550 }
+.empty { color:var(--soft); font-size:.9rem; margin:6px 0 15px }
+.review { margin-top:30px; border-top:1px solid var(--line); padding-top:18px }
+.review-title h3 { margin:0 }
+.review-title label { font-size:.83rem; color:var(--soft) }
+.review-title select { width:56px; color:var(--ink); margin-left:4px }
+.explain { margin:5px 0 13px }
+.path { padding:13px 16px; margin:9px 0; background:white }
+.path:hover { background:var(--paper) }
+.path strong { font-weight:620; display:block }
+.distance { float:right; margin:0 0 5px 7px; padding:3px 7px; font-size:.75rem }
+.chain { clear:both; display:block; font-size:.78rem; margin-top:8px; color:#40575e; line-height:1.6 }
+.via { color:#006853 }
+.boundary { border-radius:6px; padding:9px 12px }
+.references { margin-top:24px; padding:10px 0; border-block:1px solid var(--line) }
+.references h3 { font-size:1rem; margin:16px 0 6px }
+.edge { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:8px 0; font-size:.9rem }
+.edge button { padding:7px 10px; color:var(--accent); overflow-wrap:anywhere }
+.graph svg { display:block; width:100%; max-height:420px; margin:12px auto }
+.graph { padding:15px; border:1px solid var(--line); border-radius:12px }
+@media (max-width:800px) {
+  :root { --bar:60px }
+  .bar { padding:0 16px; gap:9px }
+  .brand { gap:8px }
+  .brand h1 { font-size:.97rem }
+  .brand svg { width:24px }
+  #toggle-list { display:inline-flex }
+  .bar select, .bar button { padding:5px 8px; font-size:.83rem }
+  main { display:block }
+  aside { display:none; padding-top:16px; border:0; overflow:auto }
+  aside[data-open=true] { display:flex }
+  aside[data-open=true] + article { display:none }
+  article { padding:14px clamp(18px,5vw,42px) 54px }
+  .tools { margin-bottom:19px; padding-bottom:9px; font-size:.79rem }
+  .meta { margin-top:12px }
+  .body { font-size:1rem; line-height:1.62; margin:14px 0 }
+  .review-title { gap:10px }
+  h3 { margin-top:24px }
+  .path strong { font-size:.94rem }
+  .distance { float:none; margin:0 0 6px }
+  .selects select { font-size:1rem }
+}
+@media (max-width:400px) {
+  .bar { padding-inline:12px }
+  #toggle-label { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+  #toggle-list { width:40px; justify-content:center }
+  .bar select { max-width:64px }
+}
+@media (max-height:470px) { aside { overflow:auto } #list { min-height:170px } }
+@media print { .bar, aside, .tools, .more, select { display:none } main { display:block } article { padding:0 } }
+</style></head><body><header class="bar">
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M3 6.5 14 10v17L3 23.5z" fill="#78e2bf"/>
+      <path d="M18 10 29 6.5v17L18 27z" fill="#fff"/>
+      <path d="m10 3 6 2 6-2" stroke="#78e2bf" stroke-width="2.5"/>
+    </svg>
+    <h1 id="viewer-title">OKF knowledge viewer</h1>
+  </div>
+  <button type="button" id="toggle-list" aria-controls="filters" aria-expanded="false">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg>
+    <span id="toggle-label">Search</span>
+  </button>
+  <label class="locale"><span id="language-label" class="sr-only">Language</span>
+    <select id="language">
+      <option value="en" lang="en" selected>EN</option>
+      <option value="ru" lang="ru" >RU</option>
+    </select>
+  </label>
+</header>
+<noscript>Open this offline file in a browser with JavaScript enabled to read and search the notes.</noscript>
+<main>
+  <aside id="filters">
+    <label class="query"><span id="search-label">Search</span>
+      <input id="search" type="search" autocomplete="off" aria-controls="list" aria-keyshortcuts="/">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
+    <div class="selects">
+      <label><span id="type-label" class="sr-only">Type</span>
+        <select id="type"><option id="all-types" value="">All types</option></select>
+      </label>
+      <label><span id="filter-label" class="sr-only"></span>
+        <select id="attention">
+          <option value="all" id="any-state"></option>
+          <option value="review" id="review-state"></option>
+          <option value="retired" id="retired-state"></option>
+          <option value="unverified" id="unverified-state"></option>
+        </select>
+      </label>
+    </div>
+    <div class="result-info">
+      <span id="count" role="status"></span>
+      <button id="reset" type="button"></button>
+    </div>
+    <div id="list"></div>
+    <div id="summary"></div>
+  </aside>
+  <article>
+    <div class="tools">
+      <span id="snapshot"></span>
+      <label class="graph-toggle"><input id="show-graph" type="checkbox"><span id="graph-label">Show graph</span></label>
+    </div>
+    <section id="detail" aria-live="polite" tabindex="-1"></section>
+  </article>
+</main>
+<script id="okf-data" type="application/json">{"exporter_version":"1","spec_version":"0.2","spec_revision":"date-3fcbb9f","reference_time":"2026-09-26","reference_basis":"explicit-civil-date","concepts":[{"id":"architecture","title":"Package boundaries","type":"Architecture Note","html":"\u003ch1\u003eWhere should an implementation change go?\u003c/h1\u003e\n\u003cp\u003eThis is a Go module with separate surfaces for bundle parsing, validation, graph projection, mutation, durable storage, CLI, and MCP. Start from the contract owned by the relevant package; a CLI or MCP adapter should expose it rather than inventing different OKF semantics.\u003csup id=\"fnref:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e The module path is \u003ccode\u003egithub.com/skosovsky/okf\u003c/code\u003e.\u003csup id=\"fnref:2\"\u003e\u003ca href=\"#fn:2\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e2\u003c/a\u003e\u003c/sup\u003e\u003c/p\u003e\n\u003cp\u003eFor a version-selection change, see \u003ca href=\"versions.md\"\u003eVersion resolution\u003c/a\u003e. For a write, follow the \u003ca href=\"mutation.md\"\u003eMutation boundary\u003c/a\u003e into the \u003ca href=\"store.md\"\u003eDurable store\u003c/a\u003e.\u003c/p\u003e\n\u003cdiv class=\"footnotes\" role=\"doc-endnotes\"\u003e\n\u003chr\u003e\n\u003col\u003e\n\u003cli id=\"fn:1\"\u003e\n\u003cp\u003eToolkit guide, package and surface map.\u0026#160;\u003ca href=\"#fnref:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003cli id=\"fn:2\"\u003e\n\u003cp\u003eGo module declaration.\u0026#160;\u003ca href=\"#fnref:2\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003c/ol\u003e\n\u003c/div\u003e\n","search_text":"Where should an implementation change go? This is a Go module with separate surfaces for bundle parsing, validation, graph projection, mutation, durable storage, CLI, and MCP. Start from the contract owned by the relevant package; a CLI or MCP adapter should expose it rather than inventing different OKF semantics. The module path is github.com/skosovsky/okf. For a version-selection change, see Version resolution. For a write, follow the Mutation boundary into the Durable store. Toolkit guide, package and surface map. Go module declaration.","trust":"unverified","status":"draft","staleness":"unevaluated","sources":[{"id":"toolkit","title":"Toolkit guide","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/toolkit.md"},{"id":"module","title":"Go module declaration","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/go.mod"}]},{"id":"computations","title":"Inert computations","type":"Architecture Note","html":"\u003ch1\u003eDoes reading an Attested Computation execute it?\u003c/h1\u003e\n\u003cp\u003eNo. The bundle and graph APIs expose a typed definition only for the exact \u003ccode\u003etype: Attested Computation\u003c/code\u003e; they do not execute its executor or attester, issue a runtime receipt, or infer a verdict.\u003csup id=\"fnref:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e Resource fields and actor metadata grant no filesystem, network, shell, secret, or authentication authority. A separate trusted runtime and authorization would be needed to execute anything described by a bundle.\u003csup id=\"fnref:2\"\u003e\u003ca href=\"#fn:2\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e2\u003c/a\u003e\u003c/sup\u003e\u003c/p\u003e\n\u003cp\u003eThe \u003ca href=\"graph.md\"\u003eGraph projections\u003c/a\u003e can describe the contract without crossing this boundary.\u003c/p\u003e\n\u003cdiv class=\"footnotes\" role=\"doc-endnotes\"\u003e\n\u003chr\u003e\n\u003col\u003e\n\u003cli id=\"fn:1\"\u003e\n\u003cp\u003eConformance matrix, computation and execution boundaries.\u0026#160;\u003ca href=\"#fnref:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003cli id=\"fn:2\"\u003e\n\u003cp\u003eToolkit guide, security boundary.\u0026#160;\u003ca href=\"#fnref:2\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003c/ol\u003e\n\u003c/div\u003e\n","search_text":"Does reading an Attested Computation execute it? No. The bundle and graph APIs expose a typed definition only for the exact type: Attested Computation; they do not execute its executor or attester, issue a runtime receipt, or infer a verdict. Resource fields and actor metadata grant no filesystem, network, shell, secret, or authentication authority. A separate trusted runtime and authorization would be needed to execute anything described by a bundle. The Graph projections can describe the contract without crossing this boundary. Conformance matrix, computation and execution boundaries. Toolkit guide, security boundary.","trust":"unverified","status":"draft","staleness":"unevaluated","sources":[{"id":"matrix","title":"OKF v0.2 conformance matrix","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/contracts/okf-v0.2-conformance.md"},{"id":"toolkit","title":"Toolkit security boundary","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/toolkit.md"}]},{"id":"graph","title":"Graph projections","type":"Architecture Note","html":"\u003ch1\u003eIs the JSON-LD vocabulary part of OKF?\u003c/h1\u003e\n\u003cp\u003eThe upstream OKF v0.2 document contract does not define an RDF ontology or JSON-LD context. This toolkit exposes an explicit \u003ccode\u003eskosovsky/okf\u003c/code\u003e graph profile and retains a legacy profile; declared/effective OKF version and graph profile version are separate.\u003csup id=\"fnref:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e\u003csup id=\"fnref:2\"\u003e\u003ca href=\"#fn:2\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e2\u003c/a\u003e\u003c/sup\u003e The projection draws from typed bundle data. Unknown YAML does not turn into invented predicates, and rendering does not run code or fetch network resources.\u003csup id=\"fnref1:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e\u003c/p\u003e\n\u003cp\u003eFor computation nodes, see \u003ca href=\"computations.md\"\u003eInert computations\u003c/a\u003e.\u003c/p\u003e\n\u003cdiv class=\"footnotes\" role=\"doc-endnotes\"\u003e\n\u003chr\u003e\n\u003col\u003e\n\u003cli id=\"fn:1\"\u003e\n\u003cp\u003eADR 0001, scope and compatibility decision.\u0026#160;\u003ca href=\"#fnref:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u0026#160;\u003ca href=\"#fnref1:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003cli id=\"fn:2\"\u003e\n\u003cp\u003e\u003ccode\u003egraph/projection.go\u003c/code\u003e, explicit projection metadata.\u0026#160;\u003ca href=\"#fnref:2\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003c/ol\u003e\n\u003c/div\u003e\n","search_text":"Is the JSON-LD vocabulary part of OKF? The upstream OKF v0.2 document contract does not define an RDF ontology or JSON-LD context. This toolkit exposes an explicit skosovsky/okf graph profile and retains a legacy profile; declared/effective OKF version and graph profile version are separate. The projection draws from typed bundle data. Unknown YAML does not turn into invented predicates, and rendering does not run code or fetch network resources. For computation nodes, see Inert computations. ADR 0001, scope and compatibility decision. graph/projection.go, explicit projection metadata.","trust":"unverified","status":"draft","staleness":"unevaluated","sources":[{"id":"adr","title":"Graph projection decision","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/adr/0001-okf-v02-graph-projection.md"},{"id":"projection","title":"Toolkit graph projection","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/graph/projection.go"}]},{"id":"mcp","title":"MCP contracts","type":"Architecture Note","html":"\u003ch1\u003eWhich MCP operation should an agent call?\u003c/h1\u003e\n\u003cp\u003eThe stdio server has thirteen tools.\u003csup id=\"fnref:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e The original five read/write operations (\u003ccode\u003elist_concepts\u003c/code\u003e, \u003ccode\u003eread_concept\u003c/code\u003e, \u003ccode\u003evalidate_bundle\u003c/code\u003e, \u003ccode\u003eget_semantic_graph\u003c/code\u003e, \u003ccode\u003ewrite_concept\u003c/code\u003e) and the preview/apply pairs for concept patches and v0.2 migrations remain available.\u003csup id=\"fnref:2\"\u003e\u003ca href=\"#fn:2\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e2\u003c/a\u003e\u003c/sup\u003e\u003csup id=\"fnref:3\"\u003e\u003ca href=\"#fn:3\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e3\u003c/a\u003e\u003c/sup\u003e Two read-only operations add bounded concept search (\u003ccode\u003esearch_concepts\u003c/code\u003e) and incoming/outgoing neighbors (\u003ccode\u003eget_neighbors\u003c/code\u003e). Search ranks literal matches in ID and metadata ahead of body matches. Neighbors keep Markdown navigation, typed relations, and provenance source links distinct. Both report truncation and use a declared temporal profile when freshness is requested.\u003csup id=\"fnref:4\"\u003e\u003ca href=\"#fn:4\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e4\u003c/a\u003e\u003c/sup\u003e A third preview/apply pair upgrades a pinned bundle from date to instant temporal semantics.\u003csup id=\"fnref1:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e\u003csup id=\"fnref:5\"\u003e\u003ca href=\"#fn:5\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e5\u003c/a\u003e\u003c/sup\u003e Structured outputs follow checked-in schemas; apply operations require their respective preview evidence.\u003csup id=\"fnref1:3\"\u003e\u003ca href=\"#fn:3\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e3\u003c/a\u003e\u003c/sup\u003e\u003csup id=\"fnref1:5\"\u003e\u003ca href=\"#fn:5\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e5\u003c/a\u003e\u003c/sup\u003e\u003c/p\u003e\n\u003cp\u003eUse \u003ca href=\"versions.md\"\u003eVersion resolution\u003c/a\u003e when selecting a reader contract and \u003ca href=\"mutation.md\"\u003eMutation boundary\u003c/a\u003e for write safety.\u003c/p\u003e\n\u003cdiv class=\"footnotes\" role=\"doc-endnotes\"\u003e\n\u003chr\u003e\n\u003col\u003e\n\u003cli id=\"fn:1\"\u003e\n\u003cp\u003eGo server registration at the pinned implementation commit.\u0026#160;\u003ca href=\"#fnref:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u0026#160;\u003ca href=\"#fnref1:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003cli id=\"fn:2\"\u003e\n\u003cp\u003eToolkit guide, MCP tool list and proof rules.\u0026#160;\u003ca href=\"#fnref:2\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003cli id=\"fn:3\"\u003e\n\u003cp\u003eMCP tool schema definitions.\u0026#160;\u003ca href=\"#fnref:3\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u0026#160;\u003ca href=\"#fnref1:3\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003cli id=\"fn:4\"\u003e\n\u003cp\u003eQuery contract at the pinned implementation commit.\u0026#160;\u003ca href=\"#fnref:4\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003cli id=\"fn:5\"\u003e\n\u003cp\u003eTemporal upgrade apply schema at the pinned implementation commit.\u0026#160;\u003ca href=\"#fnref:5\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u0026#160;\u003ca href=\"#fnref1:5\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003c/ol\u003e\n\u003c/div\u003e\n","search_text":"Which MCP operation should an agent call? The stdio server has thirteen tools. The original five read/write operations (list_concepts, read_concept, validate_bundle, get_semantic_graph, write_concept) and the preview/apply pairs for concept patches and v0.2 migrations remain available. Two read-only operations add bounded concept search (search_concepts) and incoming/outgoing neighbors (get_neighbors). Search ranks literal matches in ID and metadata ahead of body matches. Neighbors keep Markdown navigation, typed relations, and provenance source links distinct. Both report truncation and use a declared temporal profile when freshness is requested. A third preview/apply pair upgrades a pinned bundle from date to instant temporal semantics. Structured outputs follow checked-in schemas; apply operations require their respective preview evidence. Use Version resolution when selecting a reader contract and Mutation boundary for write safety. Go server registration at the pinned implementation commit. Toolkit guide, MCP tool list and proof rules. MCP tool schema definitions. Query contract at the pinned implementation commit. Temporal upgrade apply schema at the pinned implementation commit.","trust":"unverified","status":"draft","staleness":"unevaluated","sources":[{"id":"toolkit","title":"Toolkit MCP guide","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/toolkit.md"},{"id":"contracts","title":"MCP tool contracts","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/internal/mcpserver/contracts.go"},{"id":"current-tools","title":"Current Go MCP tool registration","resource":"https://github.com/skosovsky/okf/blob/0f15ab4091203f11caa7fb0b9e02da47d719a051/internal/mcpserver/server.go"},{"id":"query-contract","title":"Current MCP concept query contract","resource":"https://github.com/skosovsky/okf/blob/0f15ab4091203f11caa7fb0b9e02da47d719a051/docs/contracts/concept-queries.md"},{"id":"upgrade-contract","title":"Current temporal upgrade apply contract","resource":"https://github.com/skosovsky/okf/blob/0f15ab4091203f11caa7fb0b9e02da47d719a051/internal/mcpserver/contracts/apply_temporal_upgrade.input.schema.json"}]},{"id":"mutation","title":"Mutation boundary","type":"Architecture Note","html":"\u003ch1\u003eWhere is the write boundary?\u003c/h1\u003e\n\u003cp\u003eA proposed edit becomes a typed \u003ccode\u003estore.ChangeSet\u003c/code\u003e operation, then a preview tied to an expected revision and plan digest, followed by an authorized apply through the store. The MCP patch path requires that preview evidence for apply.\u003csup id=\"fnref:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e\u003csup id=\"fnref:2\"\u003e\u003ca href=\"#fn:2\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e2\u003c/a\u003e\u003c/sup\u003e The Go operation union accepts documented concrete variants; unknown variants are rejected.\u003csup id=\"fnref:3\"\u003e\u003ca href=\"#fn:3\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e3\u003c/a\u003e\u003c/sup\u003e\u003c/p\u003e\n\u003cp\u003eChangeSet format v1 remains the canonical envelope for request digests, journals, receipts and idempotency; adding distinct v0.2 operation tags did not change the envelope.\u003csup id=\"fnref1:3\"\u003e\u003ca href=\"#fn:3\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e3\u003c/a\u003e\u003c/sup\u003e Follow the \u003ca href=\"store.md\"\u003eDurable store\u003c/a\u003e for commit and recovery behavior.\u003c/p\u003e\n\u003cdiv class=\"footnotes\" role=\"doc-endnotes\"\u003e\n\u003chr\u003e\n\u003col\u003e\n\u003cli id=\"fn:1\"\u003e\n\u003cp\u003eToolkit guide, mutation and MCP apply contracts.\u0026#160;\u003ca href=\"#fnref:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003cli id=\"fn:2\"\u003e\n\u003cp\u003e\u003ccode\u003estore/change.go\u003c/code\u003e, operation types and validation.\u0026#160;\u003ca href=\"#fnref:2\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003cli id=\"fn:3\"\u003e\n\u003cp\u003eADR 0002, ChangeSet v1 compatibility decision.\u0026#160;\u003ca href=\"#fnref:3\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u0026#160;\u003ca href=\"#fnref1:3\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003c/ol\u003e\n\u003c/div\u003e\n","search_text":"Where is the write boundary? A proposed edit becomes a typed store.ChangeSet operation, then a preview tied to an expected revision and plan digest, followed by an authorized apply through the store. The MCP patch path requires that preview evidence for apply. The Go operation union accepts documented concrete variants; unknown variants are rejected. ChangeSet format v1 remains the canonical envelope for request digests, journals, receipts and idempotency; adding distinct v0.2 operation tags did not change the envelope. Follow the Durable store for commit and recovery behavior. Toolkit guide, mutation and MCP apply contracts. store/change.go, operation types and validation. ADR 0002, ChangeSet v1 compatibility decision.","trust":"unverified","status":"draft","staleness":"unevaluated","sources":[{"id":"toolkit","title":"Toolkit guide","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/toolkit.md"},{"id":"change","title":"ChangeSet operation contract","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/store/change.go"},{"id":"adr","title":"ChangeSet v1 operation-tag decision","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/adr/0002-changeset-v1-additive-operation-tags.md"}]},{"id":"platforms","title":"Supported platforms","type":"Architecture Note","html":"\u003ch1\u003eCan this host use the durable store?\u003c/h1\u003e\n\u003cp\u003eThe \u003ccode\u003estore/fs\u003c/code\u003e durable backend targets Darwin and Linux, subject to filesystem capability checks. Windows and other targets are compile-safe, but \u003ccode\u003eOpen\u003c/code\u003e and \u003ccode\u003eOpenContext\u003c/code\u003e return \u003ccode\u003e*fs.UnsupportedPlatformError\u003c/code\u003e rather than claiming durability.\u003csup id=\"fnref:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e\u003csup id=\"fnref:2\"\u003e\u003ca href=\"#fn:2\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e2\u003c/a\u003e\u003c/sup\u003e Callers can inspect it with \u003ccode\u003eerrors.Is(err, fs.ErrUnsupportedPlatform)\u003c/code\u003e and \u003ccode\u003eerrors.As\u003c/code\u003e.\u003csup id=\"fnref1:2\"\u003e\u003ca href=\"#fn:2\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e2\u003c/a\u003e\u003c/sup\u003e\u003c/p\u003e\n\u003cp\u003eThis concerns the \u003ca href=\"store.md\"\u003eDurable store\u003c/a\u003e, not whether the read-only Go packages can compile.\u003c/p\u003e\n\u003cdiv class=\"footnotes\" role=\"doc-endnotes\"\u003e\n\u003chr\u003e\n\u003col\u003e\n\u003cli id=\"fn:1\"\u003e\n\u003cp\u003e\u003ccode\u003estore/fs/fs.go\u003c/code\u003e, package comment and unsupported-platform error.\u0026#160;\u003ca href=\"#fnref:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003cli id=\"fn:2\"\u003e\n\u003cp\u003eRelease engineering contract, platform matrix.\u0026#160;\u003ca href=\"#fnref:2\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u0026#160;\u003ca href=\"#fnref1:2\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003c/ol\u003e\n\u003c/div\u003e\n","search_text":"Can this host use the durable store? The store/fs durable backend targets Darwin and Linux, subject to filesystem capability checks. Windows and other targets are compile-safe, but Open and OpenContext return *fs.UnsupportedPlatformError rather than claiming durability. Callers can inspect it with errors.Is(err, fs.ErrUnsupportedPlatform) and errors.As. This concerns the Durable store, not whether the read-only Go packages can compile. store/fs/fs.go, package comment and unsupported-platform error. Release engineering contract, platform matrix.","trust":"unverified","status":"draft","staleness":"unevaluated","sources":[{"id":"release","title":"Release engineering contract","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/release-engineering.md"},{"id":"fs","title":"Filesystem store platform contract","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/store/fs/fs.go"}]},{"id":"release","title":"Release evidence","type":"Architecture Note","html":"\u003ch1\u003eWhat evidence is needed before release?\u003c/h1\u003e\n\u003cp\u003eThe CI workflow supplies executable quality gates across supported Go targets and checks the release tag's relationship to \u003ccode\u003emain\u003c/code\u003e on version-tag pushes.\u003csup id=\"fnref:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e\u003csup id=\"fnref:2\"\u003e\u003ca href=\"#fn:2\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e2\u003c/a\u003e\u003c/sup\u003e A release record must link the issue, reviewable diff, commits, CI run, existing annotated tag, verification evidence, and remaining follow-ups.\u003csup id=\"fnref1:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e A draft release page does not establish that its future tag exists.\u003csup id=\"fnref2:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e\u003c/p\u003e\n\u003cp\u003eThe platform matrix belongs to \u003ca href=\"platforms.md\"\u003eSupported platforms\u003c/a\u003e; the OKF format version is covered by \u003ca href=\"versions.md\"\u003eVersion resolution\u003c/a\u003e.\u003c/p\u003e\n\u003cdiv class=\"footnotes\" role=\"doc-endnotes\"\u003e\n\u003chr\u003e\n\u003col\u003e\n\u003cli id=\"fn:1\"\u003e\n\u003cp\u003eRelease engineering contract, CI and release-record requirements.\u0026#160;\u003ca href=\"#fnref:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u0026#160;\u003ca href=\"#fnref1:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u0026#160;\u003ca href=\"#fnref2:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003cli id=\"fn:2\"\u003e\n\u003cp\u003eCI workflow implementation.\u0026#160;\u003ca href=\"#fnref:2\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003c/ol\u003e\n\u003c/div\u003e\n","search_text":"What evidence is needed before release? The CI workflow supplies executable quality gates across supported Go targets and checks the release tag's relationship to main on version-tag pushes. A release record must link the issue, reviewable diff, commits, CI run, existing annotated tag, verification evidence, and remaining follow-ups. A draft release page does not establish that its future tag exists. The platform matrix belongs to Supported platforms; the OKF format version is covered by Version resolution. Release engineering contract, CI and release-record requirements. CI workflow implementation.","trust":"unverified","status":"draft","staleness":"unevaluated","sources":[{"id":"release","title":"Release engineering contract","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/release-engineering.md"},{"id":"workflow","title":"CI workflow","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/.github/workflows/ci.yml"}]},{"id":"store","title":"Durable store","type":"Architecture Note","html":"\u003ch1\u003eWhat survives a failed or repeated write?\u003c/h1\u003e\n\u003cp\u003eThe filesystem backend coordinates writes with an advisory root-inode lock and uses a journal to complete an unfinished transaction to its recorded post-state before the next store observation or mutation.\u003csup id=\"fnref:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e The \u003ccode\u003e.okf\u003c/code\u003e directory inside an opened bundle holds private staging and receipt metadata; it is not a place to author concepts.\u003csup id=\"fnref1:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e Preview and apply are bound to revision and plan evidence, and committed results carry store receipts distinct from computation receipts.\u003csup id=\"fnref:2\"\u003e\u003ca href=\"#fn:2\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e2\u003c/a\u003e\u003c/sup\u003e\u003c/p\u003e\n\u003cp\u003eRead the \u003ca href=\"mutation.md\"\u003eMutation boundary\u003c/a\u003e before calling commit and \u003ca href=\"platforms.md\"\u003eSupported platforms\u003c/a\u003e before choosing a backend.\u003c/p\u003e\n\u003cdiv class=\"footnotes\" role=\"doc-endnotes\"\u003e\n\u003chr\u003e\n\u003col\u003e\n\u003cli id=\"fn:1\"\u003e\n\u003cp\u003e\u003ccode\u003estore/fs/fs.go\u003c/code\u003e, package contract and private directory.\u0026#160;\u003ca href=\"#fnref:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u0026#160;\u003ca href=\"#fnref1:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003cli id=\"fn:2\"\u003e\n\u003cp\u003eToolkit guide, mutation durability and receipt distinction.\u0026#160;\u003ca href=\"#fnref:2\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003c/ol\u003e\n\u003c/div\u003e\n","search_text":"What survives a failed or repeated write? The filesystem backend coordinates writes with an advisory root-inode lock and uses a journal to complete an unfinished transaction to its recorded post-state before the next store observation or mutation. The .okf directory inside an opened bundle holds private staging and receipt metadata; it is not a place to author concepts. Preview and apply are bound to revision and plan evidence, and committed results carry store receipts distinct from computation receipts. Read the Mutation boundary before calling commit and Supported platforms before choosing a backend. store/fs/fs.go, package contract and private directory. Toolkit guide, mutation durability and receipt distinction.","trust":"unverified","status":"draft","staleness":"unevaluated","sources":[{"id":"fs","title":"Filesystem store implementation","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/store/fs/fs.go"},{"id":"toolkit","title":"Toolkit guide","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/toolkit.md"}]},{"id":"validation","title":"Validation policy","type":"Architecture Note","html":"\u003ch1\u003eDoes a warning make a bundle nonconformant?\u003c/h1\u003e\n\u003cp\u003eBase errors concern concept frontmatter and \u003ccode\u003etype\u003c/code\u003e, plus structure of present reserved \u003ccode\u003eindex.md\u003c/code\u003e and \u003ccode\u003elog.md\u003c/code\u003e. Optional provenance, lifecycle, computation and unknown extension fields do not become base errors solely because they are absent or unfamiliar.\u003csup id=\"fnref:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e Strict validation checks present v0.2 families as guidance; links and orphan checks are opt-in. Staleness needs an explicit reference time, making CI results reproducible.\u003csup id=\"fnref:2\"\u003e\u003ca href=\"#fn:2\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e2\u003c/a\u003e\u003c/sup\u003e\u003c/p\u003e\n\u003cp\u003eThe source of truth for a diagnostic code is the \u003ca href=\"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/contracts/okf-v0.2-conformance.md\"\u003econformance matrix\u003c/a\u003e. See \u003ca href=\"versions.md\"\u003eVersion resolution\u003c/a\u003e before interpreting a bundle.\u003c/p\u003e\n\u003cdiv class=\"footnotes\" role=\"doc-endnotes\"\u003e\n\u003chr\u003e\n\u003col\u003e\n\u003cli id=\"fn:1\"\u003e\n\u003cp\u003eConformance matrix, base and strict diagnostic boundaries.\u0026#160;\u003ca href=\"#fnref:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003cli id=\"fn:2\"\u003e\n\u003cp\u003eToolkit guide, validation commands and flags.\u0026#160;\u003ca href=\"#fnref:2\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003c/ol\u003e\n\u003c/div\u003e\n","search_text":"Does a warning make a bundle nonconformant? Base errors concern concept frontmatter and type, plus structure of present reserved index.md and log.md. Optional provenance, lifecycle, computation and unknown extension fields do not become base errors solely because they are absent or unfamiliar. Strict validation checks present v0.2 families as guidance; links and orphan checks are opt-in. Staleness needs an explicit reference time, making CI results reproducible. The source of truth for a diagnostic code is the conformance matrix. See Version resolution before interpreting a bundle. Conformance matrix, base and strict diagnostic boundaries. Toolkit guide, validation commands and flags.","trust":"unverified","status":"draft","staleness":"unevaluated","sources":[{"id":"matrix","title":"OKF v0.2 conformance matrix","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/contracts/okf-v0.2-conformance.md"},{"id":"toolkit","title":"Toolkit guide","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/toolkit.md"}]},{"id":"versions","title":"Version resolution","type":"Architecture Note","html":"\u003ch1\u003eWhich version controls this bundle?\u003c/h1\u003e\n\u003cp\u003eThe root \u003ccode\u003eindex.md\u003c/code\u003e declares the OKF document contract with \u003ccode\u003eokf_version\u003c/code\u003e; a Go module release or plugin package version does not select that contract.\u003csup id=\"fnref:1\"\u003e\u003ca href=\"#fn:1\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e1\u003c/a\u003e\u003c/sup\u003e The resolver keeps the declared version, effective reader version, selection source, and compatibility mode separately. An absent declaration defaults to v0.2; a supported explicit selector is an assertion, and a conflict fails. A canonical unknown future declaration remains visible while the reader uses best-effort v0.2 semantics.\u003csup id=\"fnref:2\"\u003e\u003ca href=\"#fn:2\" class=\"footnote-ref\" role=\"doc-noteref\"\u003e2\u003c/a\u003e\u003c/sup\u003e\u003c/p\u003e\n\u003cp\u003eThis bundle declares \u003ccode\u003e0.2\u003c/code\u003e in its root index. See \u003ca href=\"validation.md\"\u003eValidation policy\u003c/a\u003e for malformed declarations.\u003c/p\u003e\n\u003cdiv class=\"footnotes\" role=\"doc-endnotes\"\u003e\n\u003chr\u003e\n\u003col\u003e\n\u003cli id=\"fn:1\"\u003e\n\u003cp\u003eToolkit guide, version axes and resolution rules.\u0026#160;\u003ca href=\"#fnref:1\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003cli id=\"fn:2\"\u003e\n\u003cp\u003e\u003ccode\u003ebundle/version.go\u003c/code\u003e, \u003ccode\u003eVersionResolution\u003c/code\u003e and \u003ccode\u003eResolveVersion\u003c/code\u003e.\u0026#160;\u003ca href=\"#fnref:2\" class=\"footnote-backref\" role=\"doc-backlink\"\u003e\u0026#x21a9;\u0026#xfe0e;\u003c/a\u003e\u003c/p\u003e\n\u003c/li\u003e\n\u003c/ol\u003e\n\u003c/div\u003e\n","search_text":"Which version controls this bundle? The root index.md declares the OKF document contract with okf_version; a Go module release or plugin package version does not select that contract. The resolver keeps the declared version, effective reader version, selection source, and compatibility mode separately. An absent declaration defaults to v0.2; a supported explicit selector is an assertion, and a conflict fails. A canonical unknown future declaration remains visible while the reader uses best-effort v0.2 semantics. This bundle declares 0.2 in its root index. See Validation policy for malformed declarations. Toolkit guide, version axes and resolution rules. bundle/version.go, VersionResolution and ResolveVersion.","trust":"unverified","status":"draft","staleness":"unevaluated","sources":[{"id":"version-code","title":"Bundle version resolver","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/bundle/version.go"},{"id":"toolkit","title":"Toolkit guide","resource":"https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/toolkit.md"}]}],"edges":[{"from":"architecture","to":"mutation","from_concept":"architecture","to_concept":"mutation","family":"markdown","kind":"markdown","exists":true,"raw":"mutation.md"},{"from":"architecture","to":"store","from_concept":"architecture","to_concept":"store","family":"markdown","kind":"markdown","exists":true,"raw":"store.md"},{"from":"architecture","to":"versions","from_concept":"architecture","to_concept":"versions","family":"markdown","kind":"markdown","exists":true,"raw":"versions.md"},{"from":"computations","to":"graph","from_concept":"computations","to_concept":"graph","family":"markdown","kind":"markdown","exists":true,"raw":"graph.md"},{"from":"graph","to":"computations","from_concept":"graph","to_concept":"computations","family":"markdown","kind":"markdown","exists":true,"raw":"computations.md"},{"from":"mcp","to":"mutation","from_concept":"mcp","to_concept":"mutation","family":"markdown","kind":"markdown","exists":true,"raw":"mutation.md"},{"from":"mcp","to":"versions","from_concept":"mcp","to_concept":"versions","family":"markdown","kind":"markdown","exists":true,"raw":"versions.md"},{"from":"mutation","to":"store","from_concept":"mutation","to_concept":"store","family":"markdown","kind":"markdown","exists":true,"raw":"store.md"},{"from":"platforms","to":"store","from_concept":"platforms","to_concept":"store","family":"markdown","kind":"markdown","exists":true,"raw":"store.md"},{"from":"release","to":"platforms","from_concept":"release","to_concept":"platforms","family":"markdown","kind":"markdown","exists":true,"raw":"platforms.md"},{"from":"release","to":"versions","from_concept":"release","to_concept":"versions","family":"markdown","kind":"markdown","exists":true,"raw":"versions.md"},{"from":"store","to":"mutation","from_concept":"store","to_concept":"mutation","family":"markdown","kind":"markdown","exists":true,"raw":"mutation.md"},{"from":"store","to":"platforms","from_concept":"store","to_concept":"platforms","family":"markdown","kind":"markdown","exists":true,"raw":"platforms.md"},{"from":"validation","to":"versions","from_concept":"validation","to_concept":"versions","family":"markdown","kind":"markdown","exists":true,"raw":"versions.md"},{"from":"versions","to":"validation","from_concept":"versions","to_concept":"validation","family":"markdown","kind":"markdown","exists":true,"raw":"validation.md"}]}</script><script>/* OKF viewer assets: original work; no third-party dependencies or fetches. */
 (() => {
   'use strict';
   const data = JSON.parse(document.getElementById('okf-data').textContent);
@@ -29,6 +239,45 @@
     en: {ready: 'Computation ready for attestation', missing_computation_file: 'Computation file missing', missing_inline_computation: 'Computation block missing', missing_runtime: 'Runtime missing', missing_attester: 'Attester missing', missing_attester_file: 'Attester file missing', invalid_computation_path: 'Invalid computation path'},
     ru: {ready: 'Вычисление готово к аттестации', missing_computation_file: 'Файл вычисления отсутствует', missing_inline_computation: 'Блок вычисления отсутствует', missing_runtime: 'Среда выполнения не указана', missing_attester: 'Аттестатор не указан', missing_attester_file: 'Файл аттестатора отсутствует', invalid_computation_path: 'Некорректный путь к вычислению'}
   };
+  Object.assign(labels.en, {
+    find:'Search notes', filter:'Review status', any:'All states', reviewState:'Review due',
+    retired:'Retired', unverified:'Unverified', reset:'Reset', tip:'Title, ID or words…',
+    results:'Showing', found:'Found', review:'What to review', depth:'Depth', direct:'Direct', indirect:'Indirect',
+    noReferences:'No other note links here.', hint:'Follow each link to check the wording.',
+    showing:'Showing', deeper:'More notes link here from beyond this depth.', expand:'Increase depth to include them.',
+    link:'link', morePaths:'Show up to 100 notes', limited:'Showing the first 100 notes. Open an intermediate note to explore a branch.',
+    snapshot:'As of', noDate:'Review dates not evaluated', more:'Show more', close:'Close',
+    references:'All links', staleFlag:'Review due', retiredFlag:'Retired', verifiedLabel:'Human reviewed',
+    machineLabel:'Machine confirmed', freshLabel:'Within review period', noReview:'Unverified', dueLabel:'Review overdue',
+    unknownDate:'No date check', invalidDate:'Invalid date', openNotes:'Search'
+  });
+  Object.assign(labels.ru, {
+    find:'Поиск заметок', filter:'Состояние', any:'Все статусы', reviewState:'Пора проверить',
+    retired:'Архивные', unverified:'Без проверки', reset:'Сбросить', tip:'Заголовок, ID или слова…',
+    results:'Показано', found:'Найдено', review:'Что перепроверить', depth:'Глубина', direct:'Напрямую', indirect:'Косвенно',
+    noReferences:'Другие заметки сюда не ссылаются.', hint:'Откройте заметку, чтобы сверить текст.',
+    showing:'Показано', deeper:'За этой глубиной есть ещё заметки.', expand:'Увеличьте глубину, чтобы увидеть их.',
+    link:'ссылка', morePaths:'Показать до 100 заметок', limited:'Показаны первые 100 заметок. Откройте промежуточную заметку для обхода отдельной ветви.',
+    snapshot:'Срез на', noDate:'Сроки не оценивались', more:'Показать ещё', close:'Закрыть',
+    references:'Все связи', staleFlag:'Пора проверить', retiredFlag:'Архив', verifiedLabel:'Проверено человеком',
+    machineLabel:'Проверено программой', freshLabel:'Срок не истёк', noReview:'Без проверки', dueLabel:'Пора пересмотреть',
+    unknownDate:'Срок не оценён', invalidDate:'Ошибка даты', openNotes:'Поиск'
+  });
+  const node = id => document.getElementById(id);
+  const attention = node('attention'), reset = node('reset'), toggle = node('toggle-list');
+  const setListOpen = (open) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    node('toggle-label').textContent = tr(open ? 'close' : 'openNotes');
+    node('filters').dataset.open = String(open);
+  };
+  const focusSearch = () => {
+    setListOpen(true);
+    search.focus({preventScroll:true});
+  };
+  toggle.addEventListener('click', () => {
+    if (toggle.getAttribute('aria-expanded') === 'true') setListOpen(false);
+    else focusSearch();
+  });
   const tr = key => labels[locale][key];
   const countLabel = (count, kind) => {
     if (locale !== 'ru') return tr(kind);
@@ -42,7 +291,13 @@
     document.documentElement.lang = locale;
     document.title = data.bundle_metadata?.title || tr('title');
     for (const [id, key] of [['viewer-title','title'], ['search-label','search'], ['type-label','type'], ['all-types','allTypes'], ['graph-label','showGraph'], ['language-label','language']]) document.getElementById(id).textContent = id === 'viewer-title' ? document.title : tr(key);
-    summary.textContent = data.concepts.length + ' ' + countLabel(data.concepts.length, 'concepts') + ' · ' + data.edges.length + ' ' + countLabel(data.edges.length, 'edges') + ' · OKF ' + data.spec_version + ' · ' + tr('basis') + ': ' + valueLabel(data.reference_basis, 'basis') + (data.reference_time ? ' (' + data.reference_time + ')' : '');
+    for (const [id, key] of [['filter-label','filter'], ['any-state','any'], ['review-state','reviewState'], ['retired-state','retired'], ['unverified-state','unverified'], ['reset','reset'], ['search-label','find']]) node(id).textContent = tr(key);
+    search.placeholder = tr('tip');
+    node('toggle-label').textContent = tr(toggle.getAttribute('aria-expanded') === 'true' ? 'close' : 'openNotes');
+    summary.textContent = data.concepts.length + ' ' + countLabel(data.concepts.length, 'concepts') + ' · ' + data.edges.length + ' ' + countLabel(data.edges.length, 'edges') + ' · OKF ' + data.spec_version;
+    node('snapshot').textContent = data.reference_time
+      ? tr('snapshot') + ' ' + data.reference_time.replace(/T00:00:00Z$/, ' UTC')
+      : tr('noDate');
   };
   [...new Set(data.concepts.map(c => c.type).filter(Boolean))].sort().forEach(t => {
     const option = document.createElement('option'); option.value = t; option.textContent = t; type.append(option);
@@ -51,7 +306,13 @@
     const item = document.createElement(tag); if (cls) item.className = cls;
     if (content != null) item.textContent = content; return item;
   };
-  const navigate = id => { location.hash = encodeURIComponent(id); };
+  const navigate = id => {
+    setListOpen(false);
+    if (location.hash === '#' + encodeURIComponent(id)) {
+      byId.focus({preventScroll:true});
+      document.documentElement.scrollTop = 0;
+    } else location.hash = encodeURIComponent(id);
+  };
   const edgeRow = (e, outgoing) => {
     const target = outgoing ? e.to_concept : e.from_concept;
     const reference = outgoing ? e.to : e.from;
@@ -61,6 +322,103 @@
       const button = el('button', '', reference); button.addEventListener('click', () => navigate(target)); row.append(button);
     } else row.append(el('span', '', reference + ' (' + tr('missing') + ')'));
     return row;
+  };
+  // Compare Unicode code points, matching Go's UTF-8 ordering (including non-BMP IDs).
+  const compareID = (a, b) => {
+    if (a === b) return 0;
+    for (let i = 0; i < a.length && i < b.length; i++) {
+      const delta = a.codePointAt(i) - b.codePointAt(i);
+      if (delta) return delta;
+    }
+    return a.length - b.length;
+  };
+  const incomingByID = new Map(), outgoingByID = new Map();
+  for (const e of data.edges) {
+    if (!incomingByID.has(e.to_concept)) incomingByID.set(e.to_concept, []);
+    if (!outgoingByID.has(e.from_concept)) outgoingByID.set(e.from_concept, []);
+    incomingByID.get(e.to_concept).push(e);
+    outgoingByID.get(e.from_concept).push(e);
+  }
+  const ranks = {field: 0, relation: 1, markdown: 2};
+  const compareEdge = (a, b) => compareID(a.to_concept, b.to_concept)
+    || (ranks[a.family] ?? 2) - (ranks[b.family] ?? 2) || compareID(a.kind, b.kind);
+  const reviewPaths = (root, depth, limit) => {
+    const parents = new Map([[root, null]]), items = [];
+    let frontier = [root], deeper = false;
+    for (let distance = 1; frontier.length; distance++) {
+      const next = new Map();
+      for (const to of frontier) {
+        for (const edge of incomingByID.get(to) || []) {
+          const id = edge.from_concept;
+          if (!edge.exists || parents.has(id) || !concepts.has(id)) continue;
+          if (distance > depth) { deeper = true; break; }
+          if (!next.has(id) || compareEdge(edge, next.get(id)) < 0) next.set(id, edge);
+        }
+        if (deeper) break;
+      }
+      if (deeper) break;
+      frontier = [...next.keys()].sort(compareID);
+      for (const id of frontier) {
+        parents.set(id, next.get(id));
+        if (items.length >= limit) continue;
+        const chain = [];
+        for (let at = id; at !== root; at = parents.get(at).to_concept) chain.push(parents.get(at));
+        items.push({id, chain});
+      }
+    }
+    return {items, total: parents.size - 1, deeper};
+  };
+  let depth = 2, reviewLimit = 20;
+  const reviewPanel = (root) => {
+    const panel = el('section', 'review');
+    const heading = el('div', 'review-title');
+    const label = el('label', '', tr('depth') + ' ');
+    const select = el('select');
+    for (let i = 1; i <= 8; i++) {
+      const option = el('option', '', String(i));
+      option.value = String(i);
+      select.append(option);
+    }
+    select.value = String(depth);
+    label.append(select);
+    heading.append(el('h3', '', tr('review')), label);
+    const rows = el('div', 'paths');
+    rows.setAttribute('aria-live', 'polite');
+    const update = () => {
+      rows.replaceChildren();
+      const {items, total, deeper} = reviewPaths(root, depth, reviewLimit);
+      if (!total) {
+        rows.append(el('p', 'empty', tr('noReferences')));
+        return;
+      }
+      rows.append(el('p', 'explain', tr('showing') + ' ' + items.length + ' / ' + total + ' · ' + tr('hint')));
+      for (const {id, chain} of items) {
+        const row = el('button', 'path');
+        row.dataset.review = id;
+        row.append(el('span', 'distance', chain.length === 1 ? tr('direct') : tr('indirect')));
+        row.append(el('strong', '', concepts.get(id).title));
+        const trail = el('span', 'chain', id);
+        for (const edge of chain) {
+          const via = edge.family === 'markdown' ? tr('link') : edge.kind;
+          trail.append(el('span', 'via', ' → ' + via + ' → '), el('span', '', edge.to_concept));
+        }
+        row.append(trail);
+        row.addEventListener('click', () => navigate(id));
+        rows.append(row);
+      }
+      if (total > items.length) {
+        if (reviewLimit < 100) {
+          const more = el('button', 'more', tr('morePaths'));
+          more.addEventListener('click', () => { reviewLimit = 100; update(); select.focus({preventScroll:true}); });
+          rows.append(more);
+        } else rows.append(el('p', 'empty', tr('limited')));
+      }
+      if (deeper) rows.append(el('p', 'boundary', tr('deeper') + (depth < 8 ? ' ' + tr('expand') : '')));
+    };
+    select.addEventListener('change', () => { depth = Number(select.value); update(); });
+    panel.append(heading, rows);
+    update();
+    return panel;
   };
   let selectedID;
   const render = (refreshLocale = false) => {
@@ -72,16 +430,20 @@
       id = selectedID;
     }
     const c = concepts.get(id) || data.concepts[0];
+    const moved = selectedID && selectedID !== c?.id;
     selectedID = c && c.id;
+    if (moved) setListOpen(false);
     byId.replaceChildren();
     if (!c) { byId.append(el('p', 'empty', tr('empty'))); return; }
-    byId.append(el('h2', '', c.title), el('code', '', c.id));
+    byId.append(el('h2', '', c.title), el('code', 'note-id', c.id));
+    const trust = {unverified:'noReview', 'machine-confirmed':'machineLabel','human-reviewed':'verifiedLabel'};
+    const freshness = {fresh:'freshLabel', stale:'dueLabel', invalid:'invalidDate', unevaluated:'unknownDate'};
     const meta = el('div', 'meta');
     [
       [c.type || tr('unknownType'), false],
-      [tr('trust') + ': ' + valueLabel(c.trust, 'trust'), false],
-      [tr('status') + ': ' + (c.status_raw || valueLabel(c.status, 'status')), Boolean(c.status_raw) || c.status === 'deprecated' || c.status === 'invalid'],
-      [tr('staleness') + ': ' + valueLabel(c.staleness, 'staleness'), c.staleness === 'stale' || c.staleness === 'invalid']
+      [Object.hasOwn(trust,c.trust) ? tr(trust[c.trust]) : c.trust, false],
+      [c.status_raw || !known.status.includes(c.status) ? tr('status') + ': ' + (c.status_raw || c.status) : valueLabel(c.status, 'status'), Boolean(c.status_raw) || c.status === 'deprecated' || c.status === 'invalid'],
+      [Object.hasOwn(freshness, c.staleness) ? tr(freshness[c.staleness]) : c.staleness, c.staleness === 'stale' || c.staleness === 'invalid']
     ].forEach(([value, alert]) => meta.append(el('span', 'badge' + (alert ? ' stale' : ''), value)));
     if (typeof c.attestable === 'boolean') {
       const label = computation[locale][c.attestable ? 'ready' : c.computation_unavailable_reason];
@@ -89,16 +451,16 @@
     }
     byId.append(meta);
     if (c.replacement && concepts.has(c.replacement)) {
-      const replacement = el('button', '', tr('replacement') + ' · ' + concepts.get(c.replacement).title);
+      const replacement = el('button', 'replacement', tr('replacement') + ' · ' + concepts.get(c.replacement).title);
       replacement.addEventListener('click', () => navigate(c.replacement));
       byId.append(replacement);
     }
-    if (c.stale_after) byId.append(el('p', '', tr('staleAfter') + ': ' + c.stale_after));
+    if (c.stale_after) byId.append(el('p', 'deadline', tr('staleAfter') + ': ' + c.stale_after));
     if (c.verifications && c.verifications.length) {
       const labels = locale === 'ru'
         ? {history:'Проверки', current:'Действует', historical:'В истории'}
         : {history:'Verification history', current:'Current', historical:'Historical'};
-      const history = el('details', '');
+      const history = el('details', 'history');
       const events = el('ul', '');
       for (const event of c.verifications) {
         const status = event.current ? labels.current : labels.historical;
@@ -107,9 +469,16 @@
       history.append(el('summary', '', labels.history), events);
       byId.append(history);
     }
-    const body = el('div', 'body'); body.innerHTML = c.html; byId.append(body);
+    const body = el('div', 'body');
+    body.innerHTML = c.html;
+    // Avoid repeating the title, but preserve authored links and heading anchors.
+    const first = body.firstElementChild;
+    if (first?.tagName === 'H1' && !first.id && !first.childElementCount && first.textContent.trim() === c.title.trim()) first.hidden = true;
+    byId.append(body);
+    const outgoing = outgoingByID.get(c.id) || [];
+    const incoming = incomingByID.get(c.id) || [];
     // Bundle resolution comes from Go. Relative Markdown links use concept deep links.
-    const markdownLinks = data.edges.filter(e => e.kind === 'markdown' && e.from_concept === c.id);
+    const markdownLinks = outgoing.filter(e => (e.family || e.kind) === 'markdown');
     body.querySelectorAll('a').forEach(a => {
       const raw = a.getAttribute('href') || '';
       const normalized = value => { try { return decodeURI(value); } catch (_) { return value; } };
@@ -143,15 +512,26 @@
         row.id = 'fn:source-' + (i + 1);
         row.tabIndex = -1;
       }
-      if (/^(https?:\/\/|mailto:)/i.test(s.resource) && !/[\u0000-\u001f\u007f]/.test(s.resource)) {
+      const sourceEdge = outgoing.find(e => e.family === 'field' && /^sources\[\d+\]\.resource$/.test(e.kind)
+        && e.raw === s.resource && e.exists && concepts.has(e.to_concept));
+      if (sourceEdge) {
+        const link = el('a', '', s.resource);
+        link.href = '#' + encodeURIComponent(sourceEdge.to_concept);
+        row.append(link);
+      } else if (/^(https?:\/\/|mailto:)/i.test(s.resource) && !/[\u0000-\u001f\u007f]/.test(s.resource)) {
         const a = el('a', '', s.resource); a.href = s.resource; a.rel = 'noopener noreferrer'; a.referrerPolicy = 'no-referrer'; row.append(a);
       } else row.append(el('span', '', s.resource));
       byId.append(row);
     });
-    const outgoing = data.edges.filter(e => e.from_concept === c.id);
-    const incoming = data.edges.filter(e => e.to_concept === c.id);
-    byId.append(el('h3', '', tr('outgoing'))); if (!outgoing.length) byId.append(el('p', 'empty', tr('none'))); outgoing.forEach(e => byId.append(edgeRow(e, true)));
-    byId.append(el('h3', '', tr('incoming'))); if (!incoming.length) byId.append(el('p', 'empty', tr('none'))); incoming.forEach(e => byId.append(edgeRow(e, false)));
+    byId.append(reviewPanel(c.id));
+    const links = el('details', 'references');
+    links.append(el('summary', '', tr('references') + ' · ' + (outgoing.length + incoming.length)));
+    for (const [name, edges] of [['outgoing', outgoing], ['incoming', incoming]]) {
+      links.append(el('h3', '', tr(name)));
+      if (!edges.length) links.append(el('p', 'empty', tr('none')));
+      edges.forEach(e => links.append(edgeRow(e, name === 'outgoing')));
+    }
+    byId.append(links);
     if (showGraph.checked) {
       const panel = el('div', 'graph'); panel.append(el('strong', '', tr('localGraph') + ' · ' + (outgoing.length + incoming.length) + ' ' + countLabel(outgoing.length + incoming.length, 'connections')));
       const nearby = [...outgoing, ...incoming].slice(0, 200);
@@ -184,32 +564,136 @@
       if (outgoing.length + incoming.length > 200) panel.append(el('p', 'empty', tr('connectionsLimit')));
       byId.append(el('h3', '', tr('graph')), panel);
     }
-    list.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.id === c.id));
-  };
-  const updateList = (refreshLocale = false) => {
-    const q = search.value.toLocaleLowerCase(); const t = type.value;
-    list.replaceChildren();
-    let count = 0;
-    for (const c of data.concepts) {
-      if (t && c.type !== t) continue;
-      if (q && !(c.id + ' ' + c.title + ' ' + c.type + ' ' + c.search_text).toLocaleLowerCase().includes(q)) continue;
-      count++;
-      const button = el('button', '', c.title); button.dataset.id = c.id;
-      button.append(el('small', '', c.id + (c.type ? ' · ' + c.type : '')));
-      button.addEventListener('click', () => navigate(c.id)); list.append(button);
+    markSelected();
+    if (moved) {
+      byId.focus({preventScroll:true});
+      document.documentElement.scrollTop = 0;
     }
-    if (!count) list.append(el('p', 'empty', tr('noMatch')));
-    render(refreshLocale === true);
   };
-  search.addEventListener('input', updateList); type.addEventListener('change', updateList);
-  showGraph.addEventListener('change', render); addEventListener('hashchange', render);
+  const fold = value => value.normalize('NFC').toLowerCase();
+  const index = data.concepts.map(c => ({
+    concept: c, text: fold([c.id, c.title, c.type, c.search_text].join(' '))
+  }));
+  const needsReview = c => c.staleness === 'stale' || c.staleness === 'invalid' || c.status === 'invalid';
+  const matchesState = c => {
+    switch (attention.value) {
+      case 'review': return needsReview(c);
+      case 'retired': return c.status === 'deprecated';
+      case 'unverified': return c.trust === 'unverified';
+      default: return true;
+    }
+  };
+  const snippet = (value, terms) => {
+    const lower = fold(value);
+    const at = terms.reduce((best, term) => {
+      const pos = lower.indexOf(term);
+      return pos < 0 ? best : Math.min(best, pos);
+    }, Infinity);
+    if (!Number.isFinite(at)) return '';
+    const start = at < 36 ? 0 : Math.max(0, lower.lastIndexOf(' ', at - 22) + 1, at - 40);
+    const end = Math.min(value.length, start + 126);
+    return (start ? '…' : '') + value.slice(start, end) + (end < value.length ? '…' : '');
+  };
+  const highlight = (value, terms) => {
+    const excerpt = el('span', 'excerpt');
+    const lower = fold(value);
+    let offset = 0;
+    while (offset < value.length) {
+      let start = value.length, length = 0;
+      for (const term of terms) {
+        const pos = lower.indexOf(term, offset);
+        if (pos !== -1 && pos < start) { start = pos; length = term.length; }
+      }
+      if (offset < start) excerpt.append(el('span', '', value.slice(offset, start)));
+      if (length) excerpt.append(el('mark', '', value.slice(start, start + length)));
+      offset = start + length;
+    }
+    return excerpt;
+  };
+  const markSelected = () => {
+    list.querySelectorAll('button').forEach(button => {
+      const selected = button.dataset.id === selectedID;
+      button.classList.toggle('active', selected);
+      if (selected) button.setAttribute('aria-current','page');
+      else button.removeAttribute('aria-current');
+    });
+  };
+  const pageSize = 80;
+  const updateList = () => {
+    const terms = [...new Set(fold(search.value.trim()).split(/\s+/u).filter(Boolean))];
+    const matches = index.filter(({concept, text}) =>
+      (!type.value || concept.type === type.value) && matchesState(concept) && terms.every(t => text.includes(t)));
+    reset.disabled = !terms.length && !type.value && attention.value === 'all';
+    list.replaceChildren();
+    const showPage = start => {
+      const end = Math.min(matches.length, start + pageSize);
+      for (let i = start; i < end; i++) {
+        const c = matches[i].concept;
+        const button = el('button', 'choice', c.title);
+        button.dataset.id = c.id;
+        button.append(el('small', 'identity', c.id + (c.type ? ' · ' + c.type : '')));
+        const excerpt = terms.length ? snippet((c.search_text || '').normalize('NFC'), terms) : '';
+        if (excerpt) button.append(highlight(excerpt, terms));
+        if (c.status === 'deprecated' || needsReview(c)) {
+          button.append(el('span', 'flag', tr(c.status === 'deprecated' ? 'retiredFlag' : 'staleFlag')));
+        }
+        button.addEventListener('click', () => navigate(c.id));
+        list.append(button);
+      }
+      if (end < matches.length) {
+        const more = el('button', 'more', tr('more'));
+        more.addEventListener('click', () => {
+          more.remove();
+          showPage(end);
+          list.querySelectorAll('button')[end]?.focus();
+        });
+        list.append(more);
+      }
+      node('count').textContent = end < matches.length
+        ? tr('results') + ' ' + end + ' / ' + matches.length
+        : tr('found') + ' ' + matches.length + ' / ' + data.concepts.length;
+      markSelected();
+    };
+    showPage(0);
+    if (!matches.length) list.append(el('p', 'empty', tr('noMatch')));
+    list.scrollTop = 0;
+  };
+  search.addEventListener('input', updateList);
+  type.addEventListener('change', updateList);
+  attention.addEventListener('change', updateList);
+  reset.addEventListener('click', () => {
+    search.value = ''; type.value = ''; attention.value = 'all';
+    updateList();
+    search.focus({preventScroll:true});
+  });
+  addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
+    if (event.key === '/' && !['INPUT','TEXTAREA','SELECT'].includes(event.target.tagName) && !event.target.isContentEditable) {
+      event.preventDefault();
+      focusSearch();
+    } else if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      event.preventDefault();
+      setListOpen(false);
+      if (toggle.offsetWidth) toggle.focus();
+      else byId.focus({preventScroll:true});
+    } else if (event.key === 'Enter' && event.target === search) {
+      const first = list.querySelectorAll('button')[0];
+      if (first) { event.preventDefault(); navigate(first.dataset.id); }
+    }
+  });
+  showGraph.addEventListener('change', () => {
+    render(true);
+    if (showGraph.checked) byId.querySelectorAll('svg')[0]?.scrollIntoView({block:'center'});
+  });
+  addEventListener('hashchange', () => render());
   language.addEventListener('change', () => {
     locale = language.value === 'ru' ? 'ru' : 'en';
     updateInterface();
-    // Do not route, clear filters or persist a language choice.
-    updateList(true);
+    updateList();
+    render(true);
   });
   updateInterface();
   updateList();
+  render();
 })();
 </script></body></html>

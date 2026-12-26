@@ -269,3 +269,55 @@ func TestUnicodeConceptIDAndMissingMetadata(t *testing.T) {
 		t.Fatal("canonical ID deep-link code missing")
 	}
 }
+
+func TestReviewProjectionUsesRenderedTextAndExactEdges(t *testing.T) {
+	// Arrange.
+	b := fixture(t, map[string]string{
+		"index.md":       "---\nokf_version: \"0.3\"\n---\n# Notes\n",
+		"rule.md":        "---\ntype: Note\nsources:\n  - resource: source%20file.md\nrelations:\n  depends_on:\n    - target: guide\n---\n**Retry** &amp; [delivery](source%20file.md).\n",
+		"source file.md": "---\ntype: Note\n---\nSource\n",
+		"guide.md":       "---\ntype: Note\n---\nGuide\n",
+	})
+	// Act.
+	p, err := Build(t.Context(), b, Options{})
+	// Assert.
+	if err != nil {
+		t.Fatal(err)
+	}
+	var found bool
+	for _, c := range p.Concepts {
+		if c.ID != "rule" {
+			continue
+		}
+		found = true
+		if c.SearchText != "Retry & delivery." {
+			t.Fatalf("unexpected visible text: %q", c.SearchText)
+		}
+	}
+	if !found {
+		t.Fatal("rule missing")
+	}
+	want := map[string]string{"field": "source file", "markdown": "source file", "relation": "guide"}
+	for _, e := range p.Edges {
+		if !e.Exists || e.FromConcept != "rule" || e.ToConcept != want[e.Family] {
+			t.Fatalf("unexpected authored edge: %+v", e)
+		}
+		delete(want, e.Family)
+	}
+	if len(want) > 0 {
+		t.Fatalf("missing edges: %v", want)
+	}
+}
+
+func TestVisibleSearchTextExcludesGeneratedFootnoteNumbers(t *testing.T) {
+	// Arrange.
+	markup := `<h1>Rule</h1>
+<p>After <em>48</em> hours.<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></p>
+<p>Use &lt;value&gt;.<a href="#fn:source-1" class="source-footnote">S1</a></p>`
+	// Act.
+	got := visibleSearchText(markup, "Rule")
+	// Assert.
+	if got != "After 48 hours. Use <value>." {
+		t.Fatalf("visible search text = %q", got)
+	}
+}

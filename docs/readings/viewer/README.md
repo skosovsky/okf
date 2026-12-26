@@ -6,7 +6,7 @@ permalink: /readings/viewer/README/
 document_id: viewer-readme
 source: viewer/README.md
 source_revision: 61e75e9aa9a8719dfb480bf1f5226553b3a21d70
-revision_note: "The revision identifies the previous published baseline; this edition includes the current task 017 interface language contract."
+revision_note: "The revision identifies the previous published baseline; this edition includes the current viewer interface."
 preserve_source: false
 ---
 
@@ -31,7 +31,7 @@ The file embeds its CSS, JavaScript, concept projection and relationship data. I
 | `--lang en\|ru` | Initial interface language; default `en`. Unsupported languages fail before creating or replacing output. |
 | `--output FILE` | Required output path. Use `--overwrite` to replace an existing file. |
 | `--max-nodes N` | Maximum concepts, default 10,000. Exceeding the limit fails before publication. |
-| `--spec auto\|0.1\|0.2` | Asserts the bundle's version declaration. |
+| `--spec auto\|0.1\|0.2\|0.3` | Asserts the bundle's version declaration. |
 | `--temporal-profile instant-0b87c52\|date-3fcbb9f` | Chooses the pinned OKF 0.2 time contract. The date contract is the default; choose the instant contract explicitly. |
 | `--as-of` | Reference time for evaluating staleness: RFC3339 with an offset for instant, YYYY-MM-DD for date. Without this option, staleness is `unevaluated`. The browser clock does not change it. |
 
@@ -39,9 +39,17 @@ The [operational export recipe]({{ '/readings/skills/open-knowledge-format/refer
 
 A common error is exporting to an existing file without `--overwrite`. Choose a new path or explicitly allow replacement. Output is staged in a sibling temporary file and published atomically. A concept's Markdown file and any `.okf/` store path are never valid output targets.
 
+## Find notes to review {#review}
+
+Open the [delivery requirements]({{ '/demo/project-en.html#source-material' | relative_url }}). Under **What to review**, depth 1 shows both rules that cite those requirements. At depth 2, follow the extra path from the operator procedure through the current rule. Open a note and use Back to return. **All links** and the optional diagram show adjacent references.
+
+Press `/` to search IDs, types, titles and visible text. Try `48 operator`. Every word must match, in any order. Filter by type, review date, retirement or missing verification. Enter opens the first result. On a phone, use the search button, then Escape or the close button to return to the current note. **Reset** clears the filters and search together.
+
+Depth runs from 1 to 8. Expand the first 20 matches to see up to 100. Each row explains one shortest path. Review the note before changing it. [Run the same query in a terminal]({{ '/reference/' | relative_url }}#impact).
+
 ## Projection and security {#security}
 
-Projection JSON includes the exporter version, specification revision, reference basis, separate trust/status/staleness fields, rendered Markdown, sources and typed edges. The HTML/CSS/JavaScript assets are original work without third-party interface libraries. Markdown is rendered by the repository's Go Goldmark dependency. Raw HTML and unsafe URLs are suppressed; image requests are omitted. The content security policy blocks network connections and permits only the embedded script with its matching hash. External source links open only when the reader clicks them.
+Projection JSON includes the exporter version, specification revision, reference basis, separate trust/status/staleness fields, rendered Markdown, sources and typed edges. The HTML/CSS/JavaScript assets are original work without third-party interface libraries. Markdown is rendered by the repository's Go Goldmark dependency. The exporter suppresses raw HTML and unsafe URLs. OKF 0.3 can embed local PNG, JPEG, GIF and WebP images up to 1 MiB per file and 8 MiB in total. It never fetches remote images. The content security policy blocks network connections and permits only the embedded script with its matching hash. External source links open only when the reader clicks them.
 
 ## Sources and deep links {#sources-and-links}
 
@@ -59,4 +67,4 @@ The embedded EN/RU selector changes interface labels, known state values and rel
 
 ## Edition and source {#edition}
 
-Canonical source: `viewer/README.md`. The `source_revision` above identifies the previous published baseline, not the complete text of this edition. This edition includes the current task 017 additions: `Options.Language`, `RenderOptions`, `RenderWithOptions`, `--lang` and the runtime language selector. It describes the current working viewer contract and does not redefine the OKF specification.
+The source is `viewer/README.md`. The revision in the header identifies the earlier published edition. This guide covers the current interface including search, language switching and review paths.
