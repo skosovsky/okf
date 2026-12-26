@@ -35,13 +35,11 @@ Run from the checkout root; `repo_root` stores the path for returning later. Cop
 
 ## First use {#use}
 
-Invoke the skill explicitly in your prompt:
+> $open-knowledge-format Read knowledge/retry-policy-current.md and knowledge/source-material.md. When should the operator step in? Cite both notes. Run `okf validate --path knowledge --spec 0.3 --strict --check-links --check-orphans --as-of 2026-11-27 --max-warnings=1` and explain the warning. Leave the files unchanged.
 
-> $open-knowledge-format Read the knowledge bundle. When should an operator get involved after failed delivery? Open retry-policy.md and source-material.md, cite both documents. Run okf validate --path knowledge --spec 0.2 --strict --check-links --check-orphans --max-warnings=0 and explain the result. Do not change files.
+Expect **48 hours**, references to the current rule and its source, and an actual command result. The old rule in `retry-policy.md` accounts for the one stale warning. Validation passes with that warning budget.
 
-Expect the agent to read the skill instructions and both documents, then actually run the command. Its answer should state 24 hours and cite the source; validation should report no errors or warnings. The skill listing confirms discovery; the instruction read and command log confirm actual use.
-
-After changing the deadline to 48 hours in both documents, repeat the request. The agent should read the current files rather than repeat the earlier answer.
+Then ask the agent to run `okf impact knowledge --id source-material`. It should name both rules and explain why `operator-handoff` also needs review. Confirm that it read the files and ran the commands in the log.
 
 ## Other tasks {#tasks}
 

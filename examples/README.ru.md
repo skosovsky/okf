@@ -2,11 +2,11 @@
 
 ## Первое правило с источником
 
-[Русские файлы](project-knowledge/ru/index.md) содержат вымышленные требования: повторять доставку 24 часа, затем подключить оператора. `retry-policy.md` ссылается на `source-material.md`. Английская и русская папки используют одинаковые идентификаторы и имена файлов.
+[Русские файлы](project-knowledge/ru/index.md) показывают изменение с 24 до **48 часов**. Перейдите от [прежнего правила](project-knowledge/ru/retry-policy.md) к [действующему](project-knowledge/ru/retry-policy-current.md) и [требованиям](project-knowledge/ru/source-material.md). Пример вымышленный. ID в обоих языках совпадают.
 
-[Открыть HTML-пример](https://skosovsky.github.io/okf/demo/project-ru.html#retry-policy) · [Выполнить сценарий локально](../docs/ru/quickstart.md)
+[Открыть автономный пример](https://skosovsky.github.io/okf/demo/project-ru.html#retry-policy) · [Выполнить команды локально](https://skosovsky.github.io/okf/ru/quickstart/)
 
-Сначала скопируйте папку во временный каталог, затем найдите правило, откройте источник и вручную обновите срок до 48 часов в обоих документах. Не изменяйте исходный образец при прохождении инструкции.
+Из корня репозитория выполните `go run ./cmd/okf impact examples/project-knowledge/ru --id source-material`. Третья найденная заметка, [инструкция для оператора](project-knowledge/ru/operator-handoff.md), ссылается на действующее правило. Срок хранится в самом правиле.
 
 ## Архитектура репозитория
 

@@ -27,37 +27,43 @@ cd "$mcp_demo_dir"
 codex -c "mcp_servers.okf.command=\"$mcp_demo_dir/okf-mcp\"" -c 'mcp_servers.okf.args=[]'
 ```
 
-Open `/mcp` in the client. The `okf` server should be connected, and its tools should include `search_sections` and `read_concept`. The server receives an absolute `bundle_path` with every call, rather than a `-root` command argument.
+Open `/mcp` in the client. The `okf` server should be connected, and its tools should include `search_sections`, `read_concept` and `get_impact`. The server receives an absolute `bundle_path` with every call, rather than a `-root` command argument.
 
 ## Ask a question {#ask}
 
-Substitute the printed path for `<absolute path>`, then send:
+Replace `<absolute path>` with the directory printed above.
 
-> Use the okf MCP server with bundle_path `<absolute path>`. Find the delivery rule using search_sections with query `delivery operator`, read retry-policy using read_concept, then read source-material as its source. When should an operator get involved? Answer from the supplied requirements, citing the note and source. Show the calls actually made. Do not change anything.
+> Use the okf MCP server with bundle_path `<absolute path>`. Search for `48 hours operator` with search_sections. Read retry-policy-current and source-material with read_concept. When should an operator step in? Cite both notes. Use get_impact on source-material to identify the procedure to recheck if the deadline changes. Show the calls. Leave all files unchanged.
 
-Expected result: the agent actually calls the tools and answers **24 hours**, citing `retry-policy` and `source-material`. Compare its answer with the documents. If you instead use the updated copy from the quickstart, the expected deadline is **48 hours**.
+Expect **48 hours**. The 24-hour window belongs to the retired rule. The procedure `operator-handoff` links to the current rule, which cites the requirements.
 
 ## Check individual calls {#diagnostics}
 
-If the client answers without tools, request these calls explicitly. The JSON path must be absolute:
+Use these arguments in your MCP client. Set `bundle_path` to the same absolute path for all four calls.
 
-`search_sections`:
-
-```json
-{"bundle_path":"<absolute path>","query":"delivery operator","limit":5}
-```
-
-`read_concept`:
+**1.** `search_sections` finds passages with line numbers and file digests.
 
 ```json
-{"bundle_path":"<absolute path>","concept_id":"retry-policy"}
+{"bundle_path":"<absolute path>","query":"48 hours operator","limit":5}
 ```
+
+**2.** `read_concept` opens the current rule.
+
+```json
+{"bundle_path":"<absolute path>","concept_id":"retry-policy-current"}
+```
+
+**3.** `read_concept` opens the source. Verify that it gives the same deadline.
 
 ```json
 {"bundle_path":"<absolute path>","concept_id":"source-material"}
 ```
 
-Search returns snippets, lines, and digests. Reading returns the note content and source metadata; the second read lets you inspect the source itself. Retain the client version, settings without secrets, prompt, calls, and answer as evidence of this particular integration run.
+**4.** `get_impact` returns direct references and the indirect path. Expect `total: 3`, `truncated: false` and `has_deeper: false`. [How the limits work]({{ '/reference/' | relative_url }}#impact).
+
+```json
+{"bundle_path":"<absolute path>","concept_id":"source-material","depth":2,"limit":20}
+```
 
 ## If something fails {#troubleshooting}
 

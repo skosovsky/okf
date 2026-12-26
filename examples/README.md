@@ -2,11 +2,11 @@
 
 ## First sourced rule
 
-[English files](project-knowledge/en/index.md) contain fictional requirements: retry delivery for 24 hours, then involve an operator. `retry-policy.md` cites `source-material.md`. The English and Russian folders use the same IDs and filenames.
+The [English files](project-knowledge/en/index.md) show a change from 24 to **48 hours**. Follow [the retired rule](project-knowledge/en/retry-policy.md) to [the current rule](project-knowledge/en/retry-policy-current.md) and [the requirements](project-knowledge/en/source-material.md). The example is fictional. The English and Russian files share IDs.
 
-[Open the HTML example](https://skosovsky.github.io/okf/demo/project-en.html#retry-policy) · [Run the walkthrough locally](../docs/quickstart.md)
+[Open the offline example](https://skosovsky.github.io/okf/demo/project-en.html#retry-policy) · [Run the walkthrough](https://skosovsky.github.io/okf/quickstart/)
 
-First copy the folder to a temporary directory, then find the rule, inspect its source, and manually change the deadline to 48 hours in both documents. Keep the repository template unchanged while following the walkthrough.
+From the repository root, run `go run ./cmd/okf impact examples/project-knowledge/en --id source-material`. The third result, [operator handoff](project-knowledge/en/operator-handoff.md), refers to the current rule instead of repeating the deadline.
 
 ## Repository architecture
 

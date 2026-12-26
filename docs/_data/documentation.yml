@@ -3063,6 +3063,10 @@
       "reason": "fixed-data-or-authored-bundle"
     },
     {
+      "path": "examples/project-knowledge/ru/operator-handoff.md",
+      "reason": "Localized teaching bundle data; fictional requirements and notes are executed as examples, not documentation editions."
+    },
+    {
       "path": "examples/project-knowledge/ru/retry-policy.md",
       "reason": "Localized teaching bundle data; fictional requirements and notes are executed as examples, not documentation editions."
     },
@@ -3072,6 +3076,10 @@
     },
     {
       "path": "examples/project-knowledge/ru/source-material.md",
+      "reason": "Localized teaching bundle data; fictional requirements and notes are executed as examples, not documentation editions."
+    },
+    {
+      "path": "examples/project-knowledge/en/operator-handoff.md",
       "reason": "Localized teaching bundle data; fictional requirements and notes are executed as examples, not documentation editions."
     },
     {
