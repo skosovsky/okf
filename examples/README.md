@@ -8,6 +8,19 @@ The [English files](project-knowledge/en/index.md) show a change from 24 to **48
 
 From the repository root, run `go run ./cmd/okf impact examples/project-knowledge/en --id source-material`. The third result, [operator handoff](project-knowledge/en/operator-handoff.md), refers to the current rule instead of repeating the deadline.
 
+## Check a reviewed model
+
+The [metric](model-review/jobs.md) pins the exact bytes of the [delivery model](model-review/models/delivery.ossie.yaml). Run the following from the checkout root. The first check reports `match`. Adding one newline in the temporary copy yields `changed` and exit code 2. Compare the definitions before updating a reviewed digest. [Fields and exit codes](https://skosovsky.github.io/okf/reference/#models).
+
+```sh
+model_demo=$(mktemp -d)
+go build -o "$model_demo/okf" ./cmd/okf
+cp -R examples/model-review "$model_demo/knowledge"
+"$model_demo/okf" check-models "$model_demo/knowledge"
+printf '\n' >> "$model_demo/knowledge/models/delivery.ossie.yaml"
+"$model_demo/okf" check-models "$model_demo/knowledge" --json
+```
+
 ## Repository architecture
 
 [knowledge/](../knowledge/index.md) describes this repository and cites real sources. Notes remain in English. Start with [Package boundaries](https://skosovsky.github.io/okf/demo/knowledge.html#architecture). [Reading and upkeep guide](../docs/knowledge.md).

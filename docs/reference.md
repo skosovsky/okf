@@ -17,6 +17,7 @@ This page collects exact command, library and MCP rules. Start with the [quickst
 - [CLI command catalog](#cli)
 - [Go packages and read model](#go)
 - [Review incoming references](#impact)
+- [Reviewed semantic models](#models)
 - [Section search and Markdown preparation](#search)
 - [MCP connection and tool catalog](#mcp)
 - [MCP numeric and source selectors](#mcp-fields)
@@ -124,6 +125,7 @@ Parser-owned Markdown processing has separate **16 MiB** limits for a complete d
 | --- | --- |
 | `init` | Create a draft bundle in a new directory. |
 | `setup` | Preview/apply a managed copy of ordinary Markdown into a new directory. |
+| `check-models` | [Check reviewed digests](#models) of local semantic models. |
 | `impact` | [Find notes to review](#impact) after a source changes. |
 | `search` | Search sections using all query terms. |
 | `validate` | Check the document contract and optional diagnostics. |
@@ -211,6 +213,18 @@ Read each `chain` from the candidate back to the changed concept. A hop names an
 `depth` is 1–8 hops (default 2), `limit` is 1–100 rows (default 20). `total` counts distinct other concepts within depth. Raise the limit for `truncated: true` or increase depth for `has_deeper: true`. There is no cursor. Each ID appears once, ordered by distance then ID. Among shortest chains, the next ID sorts first, then field, relation, Markdown and label. The Go API is `graph.ImpactContext(ctx, b, id, depth, limit)`.
 
 The CLI uses the same snapshot budgets as section search. The graph allows 10,000 concepts, 100,000 candidate edges and 4,096 bytes per ID or label. A parse error, cancellation or exceeded budget fails the query without partial results.
+
+## Reviewed semantic models {#models}
+
+The optional read-only command `okf check-models <bundle> [--json]` compares the bytes of each captured local `semantic_model` with its declared `semantic_model_version` in OKF 0.3. An ordinary concept with neither key contributes no item. Use an exact SHA-256 digest of the entire model file, including line endings, prefixed with `sha256:`. A path is relative to the concept or starts with `/` at the bundle root. URI fragments never select a different digest. A URL, a missing file or a path outside the snapshot cannot be checked. External URLs are never fetched.
+
+The response contains `total`, `problems` and `items` in concept path order. Each item has a `concept_id` and `status`. The fields `model`, `reviewed` and `actual` are included when available. Status is `match`, `changed`, `unpinned` (missing review digest), `unavailable` (file cannot be checked) or `invalid` (malformed or ambiguous metadata). Exit 0 means no problems, including a bundle without bindings. Exit 2 means one or more bindings need review. Exit 1 means a load or invocation failure. A match does not validate the model, approve a query or prove the note is true. This command never runs a query or edits a pin.
+
+Try the [upstream convention](https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/usecases/ossie/README.md) on the local example. The [metric](https://github.com/skosovsky/okf/blob/main/examples/model-review/jobs.md) should return `match`.
+
+```sh
+okf check-models examples/model-review --json
+```
 
 ## Section search and Markdown preparation {#search}
 

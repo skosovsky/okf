@@ -3063,6 +3063,14 @@
       "reason": "fixed-data-or-authored-bundle"
     },
     {
+      "path": "examples/model-review/index.md",
+      "reason": "Executable semantic model example with a pinned local file."
+    },
+    {
+      "path": "examples/model-review/jobs.md",
+      "reason": "Executable semantic model example with a pinned local file."
+    },
+    {
       "path": "examples/project-knowledge/ru/operator-handoff.md",
       "reason": "Localized teaching bundle data; fictional requirements and notes are executed as examples, not documentation editions."
     },

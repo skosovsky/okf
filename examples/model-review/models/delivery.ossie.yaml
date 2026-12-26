@@ -1,0 +1,19 @@
+version: "0.1.1"
+semantic_model:
+  - name: delivery
+    description: Fictional completed delivery attempts.
+    datasets:
+      - name: attempts
+        source: training.operations.attempts
+        fields:
+          - name: job_id
+            expression:
+              dialects:
+                - dialect: ANSI_SQL
+                  expression: job_id
+    metrics:
+      - name: distinct_jobs
+        expression:
+          dialects:
+            - dialect: ANSI_SQL
+              expression: COUNT(DISTINCT attempts.job_id)

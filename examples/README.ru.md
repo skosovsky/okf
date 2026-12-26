@@ -8,6 +8,19 @@
 
 Из корня репозитория выполните `go run ./cmd/okf impact examples/project-knowledge/ru --id source-material`. Третья найденная заметка, [инструкция для оператора](project-knowledge/ru/operator-handoff.md), ссылается на действующее правило. Срок хранится в самом правиле.
 
+## Сверить версию модели
+
+В [заметке о метрике](model-review/jobs.md) указан хеш [модели доставки](model-review/models/delivery.ossie.yaml). Выполните команды из корня репозитория. Сначала увидите `match`. После добавления пустой строки во временную копию получите `changed` и код выхода 2. Сравните определения перед тем, как менять хеш проверенной версии. [Поля и коды выхода](https://skosovsky.github.io/okf/ru/reference/#models).
+
+```sh
+model_demo=$(mktemp -d)
+go build -o "$model_demo/okf" ./cmd/okf
+cp -R examples/model-review "$model_demo/knowledge"
+"$model_demo/okf" check-models "$model_demo/knowledge"
+printf '\n' >> "$model_demo/knowledge/models/delivery.ossie.yaml"
+"$model_demo/okf" check-models "$model_demo/knowledge" --json
+```
+
 ## Архитектура репозитория
 
 [knowledge/](../knowledge/index.md) описывает устройство этого репозитория и ссылается на реальные исходники. Заметки остаются на английском языке. Начните с [Package boundaries](https://skosovsky.github.io/okf/demo/knowledge.html#architecture). [Руководство по чтению и обновлению](../docs/ru/knowledge.md).
