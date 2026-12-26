@@ -22,6 +22,7 @@ type documentationEdition struct {
 type documentationEntry struct {
 	ID              string               `json:"id"`
 	Purpose         string               `json:"purpose"`
+	Catalogue       string               `json:"catalogue"`
 	Status          string               `json:"status"`
 	Source          string               `json:"source"`
 	SourceRevision  string               `json:"source_revision"`

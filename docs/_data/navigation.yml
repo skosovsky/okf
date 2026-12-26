@@ -18,6 +18,8 @@ en:
   suggestions: Common tasks
   contents: On this page
   archived: This document describes a past release or development decision.
+  compatibility: This page covers OKF 0.2. New bundles use OKF 0.3.
+  upgrade: Review the upgrade steps
   latest: Open current guides
   catalogue: All guides
   related: More resources
@@ -43,6 +45,8 @@ ru:
   suggestions: Частые задачи
   contents: На этой странице
   archived: Документ описывает прошлую версию или этап разработки.
+  compatibility: Эта страница описывает OKF 0.2. Новые базы по умолчанию используют OKF 0.3.
+  upgrade: Как перейти на 0.3
   latest: Перейти к актуальным руководствам
   catalogue: Все руководства
   related: Другие материалы

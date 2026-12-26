@@ -28,7 +28,7 @@ Section anchors come from the document, so a translation can change its title.
       {%- assign body = part | split: '</h2>' | last -%}
     {%- endunless -%}
     {%- if needs_comma -%},{%- endif -%}
-    [{{ href | jsonify }},{{ source.title | jsonify }},{{ heading | jsonify }},{{ body | replace: '</td>', ' ' | strip_html | strip | jsonify }}]
+    [{{ href | jsonify }},{{ source.title | jsonify }},{{ heading | jsonify }},{{ body | replace: '</td>', ' ' | strip_html | strip | jsonify }},{% if entry.catalogue == 'older' %}true{% else %}false{% endif %}]
     {%- assign needs_comma = true -%}
   {%- endfor -%}
 {%- endfor -%}

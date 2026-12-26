@@ -56,3 +56,26 @@ func TestGuideSearchRoutes(t *testing.T) {
 		}
 	}
 }
+
+func TestCatalogueRegistersEveryCurrentDestination(t *testing.T) {
+	t.Parallel()
+	// Arrange.
+	registry := loadDocumentationRegistry(t)
+	groups := []string{"guides", "automation", "contracts", "engineering", "older"}
+	template := readText(t, filepath.Join(repositoryRoot(t), "docs", "_includes", "catalogue.html"))
+	// Act.
+	for _, entry := range registry.Documents {
+		listed := entry.Status == "current" && entry.ID != "documentation-index" && entry.ID != "history-index"
+		// Assert.
+		if !listed && entry.Catalogue != "" || listed && !slices.Contains(groups, entry.Catalogue) {
+			t.Errorf("unexpected catalogue group %q for %s", entry.Catalogue, entry.ID)
+		}
+		if listed && strings.HasPrefix(entry.ID, "skills-open-knowledge-format-references-") &&
+			entry.SourceRevision == registry.BaselineRevision && entry.Catalogue != "older" {
+			t.Errorf("label the frozen 0.2 guide %s for both languages", entry.ID)
+		}
+	}
+	if !strings.Contains(template, strings.Join(groups, ",")) {
+		t.Error("catalogue template omits or reorders a navigation group")
+	}
+}

@@ -5,19 +5,7 @@
   {% assign count = 0 %}
   {% capture items %}
     {% for entry in site.data.documentation.documents %}
-      {% unless entry.status == 'current' %}{% continue %}{% endunless %}
-      {% if entry.id == 'history-index' or entry.id == 'documentation-index' %}{% continue %}{% endif %}
-      {% assign category = 'guides' %}
-      {% if entry.id contains 'v0-2' or entry.id contains 'v02' or entry.id contains 'spec-v02' %}
-        {% assign category = 'older' %}
-      {% elsif entry.id contains 'skills-' or entry.id contains 'docs-snippets-' or entry.id == 'backfill-protocol' %}
-        {% assign category = 'automation' %}
-      {% elsif entry.purpose == 'contract' %}
-        {% assign category = 'contracts' %}
-      {% elsif entry.id contains 'benchmarks-' or entry.id contains 'docs-adr-' or entry.id contains 'testdata-' or entry.id == 'docs-release-engineering' %}
-        {% assign category = 'engineering' %}
-      {% endif %}
-      {% unless group == category %}{% continue %}{% endunless %}
+      {% unless entry.catalogue == group %}{% continue %}{% endunless %}
       {% assign count = count | plus: 1 %}
       {% assign edition = entry[include.locale] %}
       {% assign source = site.pages | where: 'url', edition.url | first %}

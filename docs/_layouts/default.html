@@ -35,6 +35,8 @@
         <article class="article">
           {% if paired_document.status == 'historical' %}
             <div class="notice">{{ ui.archived }} <a href="{{ ui.prefix | append: '/documentation/' | relative_url }}">{{ ui.latest }}</a>.</div>
+          {% elsif paired_document.catalogue == 'older' %}
+            <div class="notice">{{ ui.compatibility }} <a href="{{ ui.prefix | append: '/migration/' | relative_url }}#upgrade-to-03">{{ ui.upgrade }}</a>.</div>
           {% endif %}
           {% unless content contains '<h1' %}<h1 id="page-top">{{ page.title | escape }}</h1>{% endunless %}
           {{ content }}

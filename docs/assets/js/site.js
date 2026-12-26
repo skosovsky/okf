@@ -170,9 +170,10 @@
       const response = await fetch(dialog.dataset.index, {mode: 'same-origin'});
       if (!response.ok) throw new Error('missing index');
       const data = await response.json();
-      for (const [url, page, heading, text] of data) {
+      for (const [url, page, heading, text, older] of data) {
         if (!url.startsWith('/') || new URL(url, location.href).origin !== location.origin) continue;
         const entry = entries.get(url) || {url, title: clean(heading), terms: ''};
+        entry.older = older;
         entry.page = clean(page);
         entry.text = clean(text);
         entry.terms += ' ' + normalize(heading);
@@ -203,9 +204,11 @@
         else { score = 0; break; }
       }
       if (!score) continue;
+      // Keep compatibility guides searchable, but prefer current defaults.
       if (title.startsWith(query)) score += 24;
       if (aliases.includes(' ' + query + ' ')) score += 20;
       if (body.includes(query)) score += 3;
+      if (item.older && !query.includes('0.2')) score /= 2;
       found.push({item, score});
     }
     return found.sort((a, b) => b.score - a.score).map(x => x.item);
@@ -233,7 +236,10 @@
       const a = element('a');
       a.href = item.url;
       a.append(element('strong', item.title));
-      if (query && item.page && item.page !== item.title) a.append(element('small', item.page));
+      if (query && item.page && (item.older || item.page !== item.title)) {
+        const page = item.page === item.title ? '' : item.page;
+        a.append(element('small', item.older ? 'OKF 0.2' + (page ? ' · ' + page : '') : page));
+      }
       if (query) {
         const text = normalize(item.text);
         const word = query.split(' ').find(term => text.includes(term));

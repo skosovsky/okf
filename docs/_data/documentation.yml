@@ -8,6 +8,7 @@
   "documents": [
     {
       "id": "readme",
+      "catalogue": "guides",
       "purpose": "guide",
       "status": "current",
       "source": "README.md",
@@ -26,6 +27,7 @@
     },
     {
       "id": "backfill-protocol",
+      "catalogue": "automation",
       "purpose": "contract",
       "status": "current",
       "source": "backfill/PROTOCOL.md",
@@ -530,6 +532,7 @@
     },
     {
       "id": "benchmarks-retrieval-readme",
+      "catalogue": "engineering",
       "purpose": "guide",
       "status": "current",
       "source": "benchmarks/retrieval/README.md",
@@ -548,6 +551,7 @@
     },
     {
       "id": "benchmarks-toolkit-readme",
+      "catalogue": "engineering",
       "purpose": "guide",
       "status": "current",
       "source": "benchmarks/toolkit/README.md",
@@ -584,6 +588,7 @@
     },
     {
       "id": "docs-adr-0001-okf-v02-graph-projection",
+      "catalogue": "older",
       "purpose": "guide",
       "status": "current",
       "source": "docs/adr/0001-okf-v02-graph-projection.md",
@@ -602,6 +607,7 @@
     },
     {
       "id": "docs-adr-0002-changeset-v1-additive-operation-tags",
+      "catalogue": "engineering",
       "purpose": "guide",
       "status": "current",
       "source": "docs/adr/0002-changeset-v1-additive-operation-tags.md",
@@ -620,6 +626,7 @@
     },
     {
       "id": "docs-adr-0003-okf-v02-temporal-revisions",
+      "catalogue": "older",
       "purpose": "guide",
       "status": "current",
       "source": "docs/adr/0003-okf-v02-temporal-revisions.md",
@@ -638,6 +645,7 @@
     },
     {
       "id": "docs-contracts-cli-init",
+      "catalogue": "contracts",
       "purpose": "contract",
       "status": "current",
       "source": "docs/contracts/cli-init.md",
@@ -656,6 +664,7 @@
     },
     {
       "id": "docs-contracts-concept-queries",
+      "catalogue": "contracts",
       "purpose": "contract",
       "status": "current",
       "source": "docs/contracts/concept-queries.md",
@@ -674,6 +683,7 @@
     },
     {
       "id": "docs-contracts-markdown-setup",
+      "catalogue": "contracts",
       "purpose": "contract",
       "status": "current",
       "source": "docs/contracts/markdown-setup.md",
@@ -692,6 +702,7 @@
     },
     {
       "id": "docs-contracts-mcp-mutation-trust-boundaries",
+      "catalogue": "contracts",
       "purpose": "contract",
       "status": "current",
       "source": "docs/contracts/mcp-mutation-trust-boundaries.md",
@@ -710,6 +721,7 @@
     },
     {
       "id": "docs-contracts-migration-preparation",
+      "catalogue": "contracts",
       "purpose": "contract",
       "status": "current",
       "source": "docs/contracts/migration-preparation.md",
@@ -728,6 +740,7 @@
     },
     {
       "id": "docs-contracts-okf-v0-2-conformance",
+      "catalogue": "older",
       "purpose": "contract",
       "status": "current",
       "source": "docs/contracts/okf-v0.2-conformance.md",
@@ -746,6 +759,7 @@
     },
     {
       "id": "docs-contracts-okf-v0-2",
+      "catalogue": "older",
       "purpose": "contract",
       "status": "current",
       "source": "docs/contracts/okf-v0.2.md",
@@ -764,6 +778,7 @@
     },
     {
       "id": "docs-contracts-section-search",
+      "catalogue": "contracts",
       "purpose": "contract",
       "status": "current",
       "source": "docs/contracts/section-search.md",
@@ -1034,6 +1049,7 @@
     },
     {
       "id": "docs-getting-started-mcp",
+      "catalogue": "guides",
       "purpose": "guide",
       "status": "current",
       "source": "docs/getting-started-mcp.md",
@@ -1052,6 +1068,7 @@
     },
     {
       "id": "docs-github-action",
+      "catalogue": "guides",
       "purpose": "guide",
       "status": "current",
       "source": "docs/github-action.md",
@@ -1070,6 +1087,7 @@
     },
     {
       "id": "docs-index",
+      "catalogue": "guides",
       "purpose": "guide",
       "status": "current",
       "source": "docs/index.md",
@@ -1124,6 +1142,7 @@
     },
     {
       "id": "docs-knowledge-upkeep",
+      "catalogue": "guides",
       "purpose": "guide",
       "status": "current",
       "source": "docs/knowledge-upkeep.md",
@@ -1142,6 +1161,7 @@
     },
     {
       "id": "docs-knowledge",
+      "catalogue": "guides",
       "purpose": "guide",
       "status": "current",
       "source": "docs/knowledge.md",
@@ -1160,6 +1180,7 @@
     },
     {
       "id": "docs-migration",
+      "catalogue": "guides",
       "purpose": "guide",
       "status": "current",
       "source": "docs/migration.md",
@@ -1232,6 +1253,7 @@
     },
     {
       "id": "docs-quickstart",
+      "catalogue": "guides",
       "purpose": "guide",
       "status": "current",
       "source": "docs/quickstart.md",
@@ -1250,6 +1272,7 @@
     },
     {
       "id": "docs-reference",
+      "catalogue": "guides",
       "purpose": "guide",
       "status": "current",
       "source": "docs/reference.md",
@@ -1268,6 +1291,7 @@
     },
     {
       "id": "docs-release-engineering",
+      "catalogue": "engineering",
       "purpose": "guide",
       "status": "current",
       "source": "docs/release-engineering.md",
@@ -1322,6 +1346,7 @@
     },
     {
       "id": "docs-skill",
+      "catalogue": "guides",
       "purpose": "guide",
       "status": "current",
       "source": "docs/skill.md",
@@ -1340,6 +1365,7 @@
     },
     {
       "id": "docs-snippets-agents-okf",
+      "catalogue": "automation",
       "purpose": "contract",
       "status": "current",
       "source": "docs/snippets/AGENTS-okf.md",
@@ -1358,6 +1384,7 @@
     },
     {
       "id": "docs-snippets-claude-okf",
+      "catalogue": "automation",
       "purpose": "contract",
       "status": "current",
       "source": "docs/snippets/CLAUDE-okf.md",
@@ -1376,6 +1403,7 @@
     },
     {
       "id": "docs-toolkit",
+      "catalogue": "guides",
       "purpose": "guide",
       "status": "current",
       "source": "docs/toolkit.md",
@@ -1412,6 +1440,7 @@
     },
     {
       "id": "examples-readme",
+      "catalogue": "guides",
       "purpose": "guide",
       "status": "current",
       "source": "examples/README.md",
@@ -1430,6 +1459,7 @@
     },
     {
       "id": "graph-contracts-v0-2-instant",
+      "catalogue": "older",
       "purpose": "contract",
       "status": "current",
       "source": "graph/contracts/v0.2-instant.md",
@@ -1448,6 +1478,7 @@
     },
     {
       "id": "graph-contracts-v0-2",
+      "catalogue": "older",
       "purpose": "contract",
       "status": "current",
       "source": "graph/contracts/v0.2.md",
@@ -1484,6 +1515,7 @@
     },
     {
       "id": "skills-okf-backfill-references-analyst",
+      "catalogue": "automation",
       "purpose": "contract",
       "status": "current",
       "source": "skills/okf-backfill/references/analyst.md",
@@ -1538,6 +1570,7 @@
     },
     {
       "id": "skills-open-knowledge-format-references-adversarial-v02",
+      "catalogue": "older",
       "purpose": "contract",
       "status": "current",
       "source": "skills/open-knowledge-format/references/adversarial-v02.md",
@@ -1556,6 +1589,7 @@
     },
     {
       "id": "skills-open-knowledge-format-references-authoring-and-reading",
+      "catalogue": "older",
       "purpose": "contract",
       "status": "current",
       "source": "skills/open-knowledge-format/references/authoring-and-reading.md",
@@ -1574,6 +1608,7 @@
     },
     {
       "id": "skills-open-knowledge-format-references-conversion",
+      "catalogue": "older",
       "purpose": "contract",
       "status": "current",
       "source": "skills/open-knowledge-format/references/conversion.md",
@@ -1592,6 +1627,7 @@
     },
     {
       "id": "skills-open-knowledge-format-references-examples",
+      "catalogue": "older",
       "purpose": "contract",
       "status": "current",
       "source": "skills/open-knowledge-format/references/examples.md",
@@ -1628,6 +1664,7 @@
     },
     {
       "id": "skills-open-knowledge-format-references-migration-v01-v02",
+      "catalogue": "older",
       "purpose": "contract",
       "status": "current",
       "source": "skills/open-knowledge-format/references/migration-v01-v02.md",
@@ -1646,6 +1683,7 @@
     },
     {
       "id": "skills-open-knowledge-format-references-operational-workflows",
+      "catalogue": "older",
       "purpose": "contract",
       "status": "current",
       "source": "skills/open-knowledge-format/references/operational-workflows.md",
@@ -1664,6 +1702,7 @@
     },
     {
       "id": "skills-open-knowledge-format-references-spec-v02-instant",
+      "catalogue": "older",
       "purpose": "contract",
       "status": "current",
       "source": "skills/open-knowledge-format/references/spec-v02-instant.md",
@@ -1682,6 +1721,7 @@
     },
     {
       "id": "skills-open-knowledge-format-references-spec-v02",
+      "catalogue": "older",
       "purpose": "contract",
       "status": "current",
       "source": "skills/open-knowledge-format/references/spec-v02.md",
@@ -1700,6 +1740,7 @@
     },
     {
       "id": "viewer-readme",
+      "catalogue": "guides",
       "purpose": "guide",
       "status": "current",
       "source": "viewer/README.md",
@@ -1772,6 +1813,7 @@
     },
     {
       "id": "viewer-testdata-regression-016-readme",
+      "catalogue": "engineering",
       "purpose": "guide",
       "status": "current",
       "source": "viewer/testdata/regression-016/README.txt",
