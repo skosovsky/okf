@@ -1,7 +1,7 @@
 ---
 id: 0053
 title: Согласовать версию примера архитектуры с OKF 0.3
-status: in-progress
+status: done
 priority: medium
 created: 2026-12-30
 ---
@@ -17,3 +17,5 @@ created: 2026-12-30
 
 ## Заметки
 Исторические отчёты и прежние профили сохраняют собственные номера версий.
+
+[Исправление и тест](https://github.com/skosovsky/okf/commit/a8d7fbb69991d02776c236786d4543f87965afc2). Прошли make check и make run. Экспорт knowledge.html повторяется побайтно. Команды validate, parse и graph для профиля instant-0b87c52 проверены на fixtures/v02/positive/minimal.
