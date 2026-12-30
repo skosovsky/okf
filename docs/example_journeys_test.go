@@ -211,3 +211,36 @@ func TestPublishedUpgradeExample(t *testing.T) {
 		t.Fatal(after)
 	}
 }
+
+// Keep the architecture demo and both language editions on the current format.
+func TestRepositoryDemoVersion(t *testing.T) {
+	// Arrange.
+	root := repositoryRoot(t)
+	const version = "0.3"
+	index := readText(t, filepath.Join(root, "knowledge", "index.md"))
+	demo := readText(t, filepath.Join(root, "docs", "demo", "knowledge.html"))
+
+	// Act.
+	_, data, found := strings.Cut(demo, `<script id="okf-data" type="application/json">`)
+	payload, _, closed := strings.Cut(data, "</script>")
+	var snapshot struct {
+		Version string `json:"spec_version"`
+	}
+	if !found || !closed || json.Unmarshal([]byte(payload), &snapshot) != nil {
+		t.Fatal("missing or invalid knowledge snapshot")
+	}
+
+	// Assert.
+	if !strings.HasPrefix(index, "---\nokf_version: \""+version+"\"\n") || snapshot.Version != version {
+		t.Errorf("knowledge/index.md and demo must use OKF %s, exported %s", version, snapshot.Version)
+	}
+	for _, lang := range []string{"", "ru"} {
+		dir := filepath.Join(root, "docs", lang)
+		for _, page := range []string{"index.md", "knowledge.md"} {
+			text := readText(t, filepath.Join(dir, page))
+			if !strings.Contains(text, "OKF "+version) || strings.Contains(text, "OKF 0.2") {
+				t.Errorf("%s must identify the architecture bundle as OKF %s", filepath.Join(lang, page), version)
+			}
+		}
+	}
+}

@@ -163,12 +163,12 @@ okf graph "$notes" --format mermaid
 
 **Запись файлов.** `okf fmt -w` меняет исходный файл, `okf index` обновляет индексы. Сначала [попробуйте на копии]({{ '/ru/toolkit/' | relative_url }}#graph). Для новых файлов доступны [предпросмотр импорта]({{ '/ru/toolkit/' | relative_url }}#setup) и [выгрузка HTML]({{ '/ru/quickstart/' | relative_url }}#validate).
 
-Для проектов на специальном профиле времени OKF 0.2 с часовым смещением используйте `--temporal-profile instant-0b87c52`. Пример проверки для папки `knowledge/` с этим профилем приведён ниже. Это отдельная конфигурация.
+Для проверки профиля времени `instant-0b87c52` запустите команды из корня репозитория. Они используют отдельный пример OKF 0.2 в `fixtures/v02/positive/minimal/`.
 
 ```sh
-okf validate --path ./knowledge --spec 0.2 --strict --temporal-profile instant-0b87c52 --as-of 2026-09-23T11:00:00Z
-okf parse ./knowledge/minimal.md --temporal-profile instant-0b87c52 --as-of 2026-09-23T11:00:00Z --format json
-okf graph ./knowledge --profile skosovsky/okf-v0.2-instant --format ntriples --as-of 2026-09-23T11:00:00Z
+okf validate --path fixtures/v02/positive/minimal --spec 0.2 --strict --temporal-profile instant-0b87c52 --as-of 2026-09-23T11:00:00Z
+okf parse fixtures/v02/positive/minimal/minimal.md --temporal-profile instant-0b87c52 --as-of 2026-09-23T11:00:00Z --format json
+okf graph fixtures/v02/positive/minimal --profile skosovsky/okf-v0.2-instant --format ntriples --as-of 2026-09-23T11:00:00Z
 ```
 
 Для воспроизводимой оценки устаревания явно задавайте `--as-of`. Разбор, форматирование, индексация и построение графа не мигрируют происхождение данных, не добавляют автора или время, не создают проверки и не повышают `okf_version`. Неизвестные данные сохраняются без потерь в поддерживаемых изменениях, опирающихся на парсер. Законченные сценарии приведены в [руководстве по инструментам]({{ '/ru/toolkit/' | relative_url }}).

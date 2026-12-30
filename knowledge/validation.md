@@ -4,19 +4,19 @@ title: Validation policy
 description: Which findings are conformance errors and which checks are optional policy.
 status: draft
 sources:
-  - id: matrix
-    resource: https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/contracts/okf-v0.2-conformance.md
-    title: OKF v0.2 conformance matrix
+  - id: spec
+    resource: https://github.com/skosovsky/okf/blob/929b72effc8d38d6a9838b54a12a12b19721897a/fixtures/v03/SPEC.md
+    title: OKF 0.3 specification
   - id: toolkit
-    resource: https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/toolkit.md
+    resource: https://github.com/skosovsky/okf/blob/929b72effc8d38d6a9838b54a12a12b19721897a/docs/toolkit.md
     title: Toolkit guide
 ---
 
 # Does a warning make a bundle nonconformant?
 
-Base errors concern concept frontmatter and `type`, plus structure of present reserved `index.md` and `log.md`. Optional provenance, lifecycle, computation and unknown extension fields do not become base errors solely because they are absent or unfamiliar.[^matrix] Strict validation checks present v0.2 families as guidance; links and orphan checks are opt-in. Staleness needs an explicit reference time, making CI results reproducible.[^toolkit]
+A warning alone does not make a bundle nonconformant. OKF 0.3 requires frontmatter to parse as YAML mappings and reserved files to follow their structure rules. A Markdown file without frontmatter or without `type` is not a concept.[^spec]
 
-The source of truth for a diagnostic code is the [conformance matrix](https://github.com/skosovsky/okf/blob/ed7ddc28cd127682023bd150ee377906b817e099/docs/contracts/okf-v0.2-conformance.md). See [Version resolution](versions.md) before interpreting a bundle.
+Use `--strict` for additional diagnostics. Link and orphan checks are opt-in. CI uses an explicit reference date for staleness and sets `--max-warnings=0`, so a warning can fail that policy check.[^toolkit] See [Version resolution](versions.md) before interpreting a bundle.
 
-[^matrix]: Conformance matrix, base and strict diagnostic boundaries.
+[^spec]: OKF 0.3, section 11.1 on bundle conformance.
 [^toolkit]: Toolkit guide, validation commands and flags.

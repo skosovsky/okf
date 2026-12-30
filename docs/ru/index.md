@@ -58,6 +58,6 @@ permalink: /ru/
     <h2 id="validation">Что проверяет OKF</h2>
     <p>Валидатор находит ошибки структуры и ссылок. Сверьте утверждение с первоисточником, прежде чем отмечать его как проверенное.</p>
     <a href="{{ '/demo/knowledge.html#architecture' | relative_url }}">Изучить архитектуру проекта →</a>
-    <small>OKF 0.2 · на английском</small>
+    <small>OKF 0.3 · на английском</small>
   </div>
 </section>

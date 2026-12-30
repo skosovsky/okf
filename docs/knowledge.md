@@ -16,7 +16,7 @@ permalink: /knowledge/
 
 Open the [root index](https://github.com/skosovsky/okf/blob/main/knowledge/index.md). For the write boundary, read `mutation` and `store`; for platforms, `platforms`; for versions, `versions`. Inspect the linked contract or Go file before making a change.
 
-The notes have `status: draft`. Open [version resolution]({{ '/demo/knowledge.html#versions' | relative_url }}) to see which documents refer to it. The version, package, MCP, graph and release notes cite [revision 7ebcd84](https://github.com/skosovsky/okf/tree/7ebcd8478339f0f1798e22fa48f7183e8f4fc068). The bundle itself remains an OKF 0.2 example. Check the linked material against current code.
+The notes have `status: draft`. Open [version resolution]({{ '/demo/knowledge.html#versions' | relative_url }}) to see which documents refer to it. The version, package, MCP, graph and release notes cite [revision 7ebcd84](https://github.com/skosovsky/okf/tree/7ebcd8478339f0f1798e22fa48f7183e8f4fc068). This bundle uses OKF 0.3. Check the linked material against current code.
 
 ## Validate and view {#validate}
 

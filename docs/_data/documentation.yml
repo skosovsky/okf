@@ -1833,6 +1833,10 @@
   ],
   "exclusions": [
     {
+      "path": "docs/tasks/0053-knowledge-version.md",
+      "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
+    },
+    {
       "path": "docs/tasks/0052-review-impact.md",
       "reason": "Contributor instructions and internal engineering records, outside the bilingual site."
     },

@@ -58,6 +58,6 @@ permalink: /
     <h2 id="validation">What OKF checks</h2>
     <p>Validation catches broken structure and links. Read the cited source before marking a claim as verified.</p>
     <a href="{{ '/demo/knowledge.html#architecture' | relative_url }}">Explore the architecture of OKF in a real bundle →</a>
-    <small>OKF 0.2 · English</small>
+    <small>OKF 0.3 · English</small>
   </div>
 </section>

@@ -163,12 +163,12 @@ okf graph "$notes" --format mermaid
 
 **Writing files.** `okf fmt -w` modifies a file and `okf index` updates indexes. [Try them on a copy]({{ '/toolkit/' | relative_url }}#graph) first. See also the [import preview]({{ '/toolkit/' | relative_url }}#setup) and [HTML export]({{ '/quickstart/' | relative_url }}#validate).
 
-For an OKF 0.2 folder using the offset-based time profile, use `--temporal-profile instant-0b87c52`. These commands assume you have such a folder named `knowledge/` with a `minimal.md` concept.
+To try the `instant-0b87c52` time profile, run these commands from the repository root. They use the separate OKF 0.2 example in `fixtures/v02/positive/minimal/`.
 
 ```sh
-okf validate --path ./knowledge --spec 0.2 --strict --temporal-profile instant-0b87c52 --as-of 2026-09-23T11:00:00Z
-okf parse ./knowledge/minimal.md --temporal-profile instant-0b87c52 --as-of 2026-09-23T11:00:00Z --format json
-okf graph ./knowledge --profile skosovsky/okf-v0.2-instant --format ntriples --as-of 2026-09-23T11:00:00Z
+okf validate --path fixtures/v02/positive/minimal --spec 0.2 --strict --temporal-profile instant-0b87c52 --as-of 2026-09-23T11:00:00Z
+okf parse fixtures/v02/positive/minimal/minimal.md --temporal-profile instant-0b87c52 --as-of 2026-09-23T11:00:00Z --format json
+okf graph fixtures/v02/positive/minimal --profile skosovsky/okf-v0.2-instant --format ntriples --as-of 2026-09-23T11:00:00Z
 ```
 
 Use an explicit `--as-of` for reproducible staleness. Parsing, formatting, indexing and graph projection do not migrate provenance, stamp producers or timestamps, add verification, or bump `okf_version`. Unknown data remains lossless within supported parser-backed changes. See the [toolkit guide]({{ '/toolkit/' | relative_url }}) for complete workflows.

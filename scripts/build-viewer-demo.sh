@@ -24,5 +24,5 @@ fi
 
 cd "$repo"
 go run ./cmd/okf validate --path knowledge --spec auto --strict --check-links --check-orphans --as-of 2026-12-26 --max-warnings=0
-go run ./cmd/okf view knowledge --output "$output" --spec auto --temporal-profile date-3fcbb9f --as-of 2026-12-26
+go run ./cmd/okf view knowledge --output "$output" --spec 0.3 --as-of 2026-12-26
 echo "prepared offline demo: $output"

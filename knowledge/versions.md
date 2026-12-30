@@ -18,7 +18,7 @@ The root `index.md` declares the OKF document version with `okf_version`. The Go
 
 The reader records the declared version, effective version, selection source and compatibility mode separately. Without a declaration it defaults to 0.3. For an undeclared 0.2 bundle, explicitly select 0.2. A selector conflicting with a supported declaration fails. An unknown future version remains visible while the reader uses 0.3 on a best-effort basis.[^version-code]
 
-This bundle declares `0.2` in its root index. See [Validation policy](validation.md) for malformed declarations.
+This bundle declares `0.3` in its root index. See [Validation policy](validation.md) for malformed declarations.
 
 [^version-code]: `bundle/version.go`, `VersionResolution` and `ResolveVersion`.
 [^toolkit]: Toolkit reference, version axes and resolution rules.
